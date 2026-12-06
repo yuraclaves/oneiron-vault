@@ -1,0 +1,20 @@
+# dépendances et secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# journaux et caches d'outils
+*.log
+.cache/
+.npm/
+__pycache__/
+*.pyc
+
+# captures d'écran de contrôle (lourdes, pas nécessaires au runtime)
+docs/captures/
+
+# images sources téléchargées pour extraire les silhouettes (© Square Enix)
+docs/sources/
+tools/sources/
+/tmp/

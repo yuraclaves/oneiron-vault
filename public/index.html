@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1b6b">
+  <title>Taverne d'Eorzéa · Jeux entre potes</title>
+  <meta name="description" content="Petits jeux entre amis autour de Final Fantasy XIV. Sans compte : crée une room, partage le lien.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b1b6b'/%3E%3Cpath d='M16 4 26 16 16 28 6 16Z' fill='%23f5c53a' stroke='%231a1238' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 4 16 28 6 16Z' fill='%23ffe9a0'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/lilita-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-glow"></div>
+    <div class="scene-sils">
+      <div class="track" style="--y:8%;--s:52px;--d:170s;--delay:-40s;--cross:crossR;--x:18vw;--ar:0.6"><span class="bob" style="--b:8s;--bdelay:-0.0s"><i class="sil mog-a" style="--o:0.07"></i></span></div>
+      <div class="track" style="--y:78%;--s:36px;--d:140s;--delay:-90s;--cross:crossR;--x:70vw;--ar:0.8"><span class="bob" style="--b:1.1s;--bdelay:-1.7s"><i class="sil chocobo-c" style="--o:0.06"></i></span></div>
+      <div class="track" style="--y:55%;--s:48px;--d:190s;--delay:-120s;--cross:crossL;--x:84vw;--ar:0.558"><span class="bob" style="--b:9s;--bdelay:-3.4s"><i class="sil mog-c" style="--o:0.07"></i></span></div>
+      <div class="track" style="--y:30%;--s:44px;--d:160s;--delay:-20s;--cross:crossR;--x:40vw;--ar:0.918"><span class="bob" style="--b:1.4s;--bdelay:-5.1s"><i class="sil chocobo-b" style="--o:0.06"></i></span></div>
+      <div class="track hide-s" style="--y:88%;--s:42px;--d:200s;--delay:-150s;--cross:crossR;--x:8vw;--ar:0.622"><span class="bob" style="--b:7.5s;--bdelay:-6.8s"><i class="sil mog-b" style="--o:0.06"></i></span></div>
+      <div class="track" style="--y:18%;--s:88px;--d:110s;--delay:-60s;--cross:crossL;--x:62vw;--ar:0.622"><span class="bob" style="--b:7s;--bdelay:-8.5s"><i class="sil mog-b" style="--o:0.09"></i></span></div>
+      <div class="track" style="--y:70%;--s:80px;--d:95s;--delay:-30s;--cross:crossR;--x:26vw;--ar:0.835"><span class="bob" style="--b:1.6s;--bdelay:-10.2s"><i class="sil chocobo-a" style="--o:0.08"></i></span></div>
+      <div class="track" style="--y:45%;--s:72px;--d:120s;--delay:-90s;--cross:crossR;--x:50vw;--ar:0.6"><span class="bob" style="--b:8.5s;--bdelay:-11.9s"><i class="sil mog-a" style="--o:0.08"></i></span></div>
+      <div class="track flip hide-s" style="--y:50%;--s:64px;--d:110s;--delay:-70s;--cross:crossL;--x:78vw;--ar:0.835"><span class="bob" style="--b:1.5s;--bdelay:-13.6s"><i class="sil chocobo-a" style="--o:0.07"></i></span></div>
+      <div class="track hide-s" style="--y:88%;--s:56px;--d:85s;--delay:-50s;--cross:crossR;--x:92vw;--ar:0.8"><span class="bob" style="--b:1.1s;--bdelay:-15.3s"><i class="sil chocobo-c" style="--o:0.08"></i></span></div>
+      <div class="track hide-s" style="--y:2%;--s:70px;--d:130s;--delay:-10s;--cross:crossL;--x:34vw;--ar:0.558"><span class="bob" style="--b:6.5s;--bdelay:-17.0s"><i class="sil mog-c" style="--o:0.08"></i></span></div>
+      <div class="track" style="--y:62%;--s:120px;--d:80s;--delay:-55s;--cross:crossR;--x:12vw;--ar:0.6"><span class="bob" style="--b:9s;--bdelay:-18.7s"><i class="sil mog-a" style="--o:0.1"></i></span></div>
+      <div class="track" style="--y:36%;--s:110px;--d:70s;--delay:-20s;--cross:crossR;--x:58vw;--ar:0.918"><span class="bob" style="--b:1.4s;--bdelay:-20.4s"><i class="sil chocobo-b" style="--o:0.1"></i></span></div>
+      <div class="track hide-s" style="--y:10%;--s:100px;--d:95s;--delay:-70s;--cross:crossL;--x:76vw;--ar:0.558"><span class="bob" style="--b:7.5s;--bdelay:-22.1s"><i class="sil mog-c" style="--o:0.09"></i></span></div>
+    </div>
+    <div class="scene-vignette"></div>
+  </div>
+  <div id="app"><p class="boot">Chargement…</p></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="boot">Ce site a besoin de JavaScript pour fonctionner.</p></noscript>
+  <footer class="foot">Projet de fans, non affilié à Square Enix. FINAL FANTASY est une marque de SQUARE ENIX CO., LTD.</footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
