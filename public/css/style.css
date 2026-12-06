@@ -748,3 +748,124 @@ button.vote-tile:focus-visible { outline: 3px solid var(--yellow); outline-offse
   .acct span:last-child { display: none; }
   .acct { padding-right: 4px; }
 }
+
+/* =====================================================================
+   Écran de partie : une rangée de plaques, rien d'autre
+   ===================================================================== */
+.stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 4px; min-height: calc(100vh - 150px); }
+.code-chip.mini { border: 0; cursor: pointer; font-size: 13px; padding: 3px 10px 2px 12px; box-shadow: 0 3px 0 #c4901a; }
+.code-chip.mini:hover { filter: brightness(1.08); }
+
+.wordpill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 4px 3px 14px; border-radius: 999px;
+  background: #221760; border: 2px solid #4535b0; box-shadow: inset 0 0 14px rgba(130, 100, 255, 0.3);
+  font-size: 14px; color: var(--muted); font-weight: 700;
+}
+.wordpill b { font-family: var(--font-title); font-weight: 400; font-size: 17px; color: #fff; letter-spacing: 0.02em; }
+.wordpill b.hidden { letter-spacing: 0.2em; color: var(--muted); }
+.wordpill button { border: 0; border-radius: 999px; background: #33269c; color: #d8cffa; font-size: 12px; font-weight: 700; padding: 3px 10px; cursor: pointer; box-shadow: 0 2px 0 #1d1370; }
+.wordpill button:hover { background: #4a3bbd; }
+
+.statusline { font-family: var(--font-title); font-size: 24px; letter-spacing: 0.02em; text-align: center; color: #fff; text-shadow: 0 3px 12px rgba(10, 4, 50, 0.6); line-height: 1.15; }
+.statusline b { color: var(--yellow); font-weight: 400; }
+.statusline.big { font-size: 34px; }
+.statusline .muted { font-family: var(--font-ui); font-size: 15px; font-weight: 700; }
+
+.plates {
+  --pw: 210px; list-style: none; margin: 0; padding: 0; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px 18px;
+  margin-top: clamp(6px, 4vh, 40px);
+}
+.plates.size-m { --pw: 178px; }
+.plates.size-s { --pw: 148px; }
+.plate {
+  position: relative; flex: 0 1 var(--pw); width: var(--pw); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: transform 0.2s var(--ease-pop), opacity 0.2s, filter 0.2s;
+}
+.pl-head {
+  position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px 10px;
+  border: 3px solid transparent; border-radius: 26px; background: #3a2caa; color: #fff; font: inherit; text-align: center;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.25), 0 5px 0 #1d1370, 0 14px 22px rgba(4, 0, 30, 0.35);
+  transition: transform 0.18s var(--ease-pop), box-shadow 0.18s, border-color 0.14s, background 0.14s;
+}
+.plate .av { --sz: 84px; }
+.plates.size-m .av { --sz: 72px; }
+.plates.size-s .av { --sz: 60px; }
+.pl-name { font-family: var(--font-title); font-size: 20px; letter-spacing: 0.02em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; }
+.pl-tags { display: flex; gap: 4px; justify-content: center; min-height: 20px; }
+.plate.is-now .pl-head {
+  transform: translateY(-10px) scale(1.05); background: #5646d8; border-color: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(255, 208, 77, 0.28), 0 0 34px rgba(255, 208, 77, 0.45), 0 5px 0 #2b1f84, 0 18px 26px rgba(4, 0, 30, 0.4);
+}
+.plate.is-now .pl-name { color: var(--yellow); }
+.plate.is-off:not(.is-out) .pl-head { opacity: 0.6; }
+.plate.is-out { opacity: 0.55; filter: grayscale(0.85); }
+.plate.is-out .pl-name { text-decoration: line-through; text-decoration-color: var(--bad); }
+.plate.is-victim { opacity: 0.9; filter: grayscale(0.6); animation: dropOut 0.5s var(--ease-pop); }
+@keyframes dropOut { from { transform: scale(1.12); filter: none; } }
+
+/* vote : la plaque se clique */
+button.pl-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.pl-head:hover { transform: translateY(-5px) scale(1.04); box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.18), 0 8px 0 #1d1370, 0 18px 26px rgba(4, 0, 30, 0.4); background: #4636c4; }
+button.pl-head:active { transform: translateY(1px); }
+button.pl-head:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.plate.is-picked .pl-head { border-color: var(--pink); background: #4d2a9e; box-shadow: 0 0 0 5px rgba(255, 134, 189, 0.3), 0 0 28px rgba(255, 134, 189, 0.4), 0 5px 0 #1d1370; }
+.pl-check {
+  position: absolute; top: -8px; right: -6px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; z-index: 2;
+  background: var(--good); color: #0e3a24; font-weight: 900; font-size: 15px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+.pl-pick, .pl-count {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 2;
+  font-family: var(--font-title); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 11px 2px; border-radius: 999px;
+}
+.pl-pick { background: var(--pink); color: #3a0d27; box-shadow: 0 3px 0 #b84d81; }
+.pl-count { background: var(--yellow); color: #231558; box-shadow: 0 3px 0 #c4901a; }
+.pl-pick ~ .pl-count { display: none; }
+
+/* indices sous la plaque */
+.pl-body { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pl-clues { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 5px; align-items: stretch; }
+.pc {
+  display: flex; align-items: center; justify-content: center; gap: 7px; text-align: center; padding: 3px 12px; min-height: 28px;
+  border-radius: 999px; background: #2a1d82; color: #cfc5f8; font-size: 14px; overflow-wrap: anywhere; line-height: 1.15;
+  animation: pop 0.25s var(--ease-pop);
+}
+.pc i { font-style: normal; font-family: var(--font-title); font-size: 10px; letter-spacing: 0.06em; opacity: 0.6; flex: none; }
+.pc.latest { background: #fff; color: #231558; font-weight: 800; font-size: 16px; min-height: 34px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
+.pc.latest i { opacity: 0.5; }
+.pc.skip { font-style: italic; }
+.pc.wait { background: transparent; color: var(--muted); font-style: italic; box-shadow: none; }
+.pc.wait .dots::after { content: ''; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+.pl-skip { text-align: center; list-style: none; }
+.pl-form { width: 100%; display: flex; flex-direction: column; gap: 8px; animation: pop 0.25s var(--ease-pop); }
+.pl-form input { text-align: center; border-color: var(--yellow); box-shadow: var(--field-shadow), 0 0 0 4px rgba(255, 208, 77, 0.2); }
+.pl-form .btn { width: 100%; }
+.pl-word { font-family: var(--font-title); font-size: 17px; background: #2a1d82; padding: 3px 14px 2px; border-radius: 999px; color: #fff; }
+
+.stage-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 12px; }
+.stage-foot .row { justify-content: center; }
+.endwords { display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: center; color: var(--muted); font-weight: 700; }
+.endwords b { color: #fff; font-family: var(--font-title); font-weight: 400; font-size: 20px; }
+.stage details.history { width: min(560px, 100%); margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .stage { min-height: 0; }
+  .statusline { font-size: 19px; }
+  .statusline.big { font-size: 26px; }
+  .plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; margin-top: 14px; }
+  .plate, .plates.size-m .plate, .plates.size-s .plate { width: auto; flex: none; }
+  .plates .av, .plates.size-m .av, .plates.size-s .av { --sz: 58px; }
+  .pl-name { font-size: 17px; }
+  .pl-head { padding: 12px 6px 8px; border-radius: 22px; }
+  .plate.is-now .pl-head { transform: translateY(-6px) scale(1.03); }
+  .pc.latest { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .pc, .pl-form, .plate.is-victim, .pc.wait .dots::after { animation: none; } }
+.brand { white-space: nowrap; }
+@media (max-width: 640px) {
+  body:has(.stage) .topbar-right [data-act=open-auth] { display: none; }
+  body:has(.stage) .topbar-right .acct { display: none; }
+}
+.plate.is-excluded { opacity: 0.5; }

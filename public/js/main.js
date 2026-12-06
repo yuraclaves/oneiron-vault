@@ -377,8 +377,11 @@ function roomView() {
     </section>`;
 
   const main = gameUI ? gameUI.render(r.game, ctx) : '';
-  const right = `<span class="code-chip" title="Code de la room">${esc(r.code)}</span><button class="btn sm ghost" data-act="leave">Quitter</button>`;
+  const right = inGame
+    ? `<button class="code-chip mini" data-act="copy-link" title="Copier le lien d'invitation">${esc(r.code)}</button><button class="btn sm ghost" data-act="leave">Quitter</button>`
+    : `<span class="code-chip" title="Code de la room">${esc(r.code)}</span><button class="btn sm ghost" data-act="leave">Quitter</button>`;
 
+  if (inGame) return shell(`<div class="stage">${main}</div>`, right);
   return shell(`<div class="room-grid">
       <div class="main">${inGame ? '' : share}${main}</div>
       <aside>${playersPanel}${inGame ? share : picker}</aside>

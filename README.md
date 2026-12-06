@@ -82,7 +82,7 @@ data/undercover-words.json   paires de mots
 data/undercover-hints.json   indices liés à chaque mot (bots)
 supabase/schema.sql          schéma de la base des comptes
 test/undercover.test.js
-docs/shoot_v2.py             captures d'écran de contrôle (Playwright)
+docs/shoot_v3.py             captures d'écran de contrôle (Playwright)
 ```
 
 ### Ajouter un jeu

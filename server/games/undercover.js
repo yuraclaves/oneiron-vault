@@ -155,10 +155,8 @@ function startRound(room, st) {
   st.round += 1;
   st.result = null;
   st.vote = null;
-  // même ordre toute la manche ; chaque nouvelle manche commence par le joueur suivant
-  const alive = aliveIds(st);
-  const shift = (st.round - 1) % alive.length;
-  st.order = alive.slice(shift).concat(alive.slice(0, shift));
+  // ordre fixe (celui des plaques à l'écran, de gauche à droite) : les survivants dans l'ordre de la partie
+  st.order = aliveIds(st);
   st.tour = 1;
   st.turn = 0;
   st.phase = 'clues';
