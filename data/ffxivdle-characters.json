@@ -1,0 +1,2327 @@
+{
+ "version": 1,
+ "vocab": {
+  "genre": [
+   "Homme",
+   "Femme"
+  ],
+  "apparition": [
+   "ARR",
+   "HW",
+   "SB",
+   "ShB",
+   "EW",
+   "DT"
+  ],
+  "regions": {
+   "La Noscea": "Eorzéa",
+   "Thanalan": "Eorzéa",
+   "Sombrelinceul": "Eorzéa",
+   "Coerthas": "Eorzéa",
+   "Dravania": "Eorzéa",
+   "Gyr Abania": "Eorzéa",
+   "Doma": "Othard",
+   "Steppe d'Azim": "Othard",
+   "Sharlayan": "Nord",
+   "Garlemald": "Ilsabard",
+   "Tural": "Tural",
+   "Premier Monde": "Premier Monde",
+   "Treizième": "Treizième",
+   "Étheirys antique": "Étheirys antique",
+   "Inconnue": null
+  },
+  "groupes": [
+   "Scions",
+   "Empire garlemaldais",
+   "Asciens",
+   "Convocation des Quatorze",
+   "Télophoroï",
+   "Ishgard",
+   "Ul'dah",
+   "Limsa Lominsa",
+   "Gridania",
+   "Ala Mhigo",
+   "Doma",
+   "Steppe d'Azim",
+   "Sharlayan",
+   "Fils de Saint-Coinach",
+   "Ateliers Garlond",
+   "Hérétiques",
+   "Cristarium",
+   "Eulmore",
+   "Guerriers des Ténèbres",
+   "Bénis de la Nuit",
+   "Tuliyollal",
+   "Alexandria",
+   "Dragons",
+   "Guildes & commerces",
+   "Aucun"
+  ]
+ },
+ "characters": [
+  {
+   "id": "alphinaud",
+   "name": "Alphinaud",
+   "aliases": [
+    "Alphinaud Leveilleur"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Arcaniste",
+    "Érudit",
+    "Sage"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Alphinaud",
+    "fandom": "Alphinaud Leveilleur"
+   },
+   "note": null
+  },
+  {
+   "id": "alisaie",
+   "name": "Alisaie",
+   "aliases": [
+    "Alisaie Leveilleur"
+   ],
+   "genre": "Femme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Mage rouge",
+    "Arcaniste"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Alisaie",
+    "fandom": "Alisaie Leveilleur"
+   },
+   "note": null
+  },
+  {
+   "id": "yshtola",
+   "name": "Y'shtola",
+   "aliases": [
+    "Y'shtola Rhul",
+    "Yshtola"
+   ],
+   "genre": "Femme",
+   "race": "Miqo'te",
+   "raceFamily": "Miqo'te",
+   "classes": [
+    "Élémentaliste",
+    "Occultiste",
+    "Mage noir"
+   ],
+   "groupes": [
+    "Scions",
+    "Bénis de la Nuit"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Y'shtola",
+    "fandom": "Y'shtola Rhul"
+   },
+   "note": "Domicile Fandom : Arrière-pays dravanien / Sharlayan → dernier listé."
+  },
+  {
+   "id": "thancred",
+   "name": "Thancred",
+   "aliases": [
+    "Thancred Waters"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Gladiateur",
+    "Surineur",
+    "Pistosabreur"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "La Noscea",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Thancred",
+    "fandom": "Thancred Waters"
+   },
+   "note": "Domicile Fandom : Limsa Lominsa."
+  },
+  {
+   "id": "urianger",
+   "name": "Urianger",
+   "aliases": [
+    "Urianger Augurelt"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Arcaniste",
+    "Astromancien"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Urianger",
+    "fandom": "Urianger Augurelt"
+   },
+   "note": "Affiliation absente de l’infobox Fandom ; Scions d’après l’intro de l’article."
+  },
+  {
+   "id": "tataru",
+   "name": "Tataru",
+   "aliases": [
+    "Tataru Taru"
+   ],
+   "genre": "Femme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [
+    "Couturier",
+    "Arcaniste"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Tataru",
+    "fandom": "Tataru Taru"
+   },
+   "note": "Domicile non renseigné."
+  },
+  {
+   "id": "krile",
+   "name": "Krile",
+   "aliases": [
+    "Krile Mayer Baldesion",
+    "Krile Baldesion"
+   ],
+   "genre": "Femme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [
+    "Élémentaliste",
+    "Pictomancien"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Inconnue",
+   "apparition": "HW",
+   "patch": "3.1",
+   "src": {
+    "cgw": "Krile",
+    "fandom": "Krile (consolegameswiki)"
+   },
+   "note": "cgw indique race « Milalla » (coquille) avec clan Plainsfolk = Lalafell. Domicile non renseigné."
+  },
+  {
+   "id": "estinien",
+   "name": "Estinien",
+   "aliases": [
+    "Estinien Varlineau"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Chevalier dragon"
+   ],
+   "groupes": [
+    "Ishgard",
+    "Scions"
+   ],
+   "region": "Coerthas",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Estinien",
+    "fandom": "Estinien Varlineau"
+   },
+   "note": "Domicile : Ferndale (naissance) / Ishgard."
+  },
+  {
+   "id": "graha",
+   "name": "G'raha Tia",
+   "aliases": [
+    "Graha Tia",
+    "Exarque de Cristal",
+    "Crystal Exarch"
+   ],
+   "genre": "Homme",
+   "race": "Miqo'te",
+   "raceFamily": "Miqo'te",
+   "classes": [
+    "Archer",
+    "Mage noir",
+    "Paladin",
+    "Mage blanc"
+   ],
+   "groupes": [
+    "Scions",
+    "Sharlayan",
+    "Fils de Saint-Coinach"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.1",
+   "src": {
+    "cgw": "G'raha Tia",
+    "fandom": "G'raha Tia"
+   },
+   "note": "Domicile : Corvos (naissance) / Sharlayan → dernier listé. « Étudiants de Baldesion » rangé sous Sharlayan."
+  },
+  {
+   "id": "minfilia",
+   "name": "Minfilia",
+   "aliases": [
+    "Minfilia Warde"
+   ],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Mineur"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Minfilia Warde",
+    "fandom": "Minfilia Warde"
+   },
+   "note": "Infobox Fandom sans affiliation ; dirigeante des Scions d’après l’intro."
+  },
+  {
+   "id": "papalymo",
+   "name": "Papalymo",
+   "aliases": [
+    "Papalymo Totolymo"
+   ],
+   "genre": "Homme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [
+    "Occultiste"
+   ],
+   "groupes": [
+    "Scions",
+    "Ala Mhigo"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Papalymo",
+    "fandom": "Papalymo Totolymo"
+   },
+   "note": null
+  },
+  {
+   "id": "lyse",
+   "name": "Lyse",
+   "aliases": [
+    "Lyse Hext",
+    "Yda",
+    "Yda Hext"
+   ],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Pugiliste"
+   ],
+   "groupes": [
+    "Scions",
+    "Ala Mhigo"
+   ],
+   "region": "Gyr Abania",
+   "apparition": "HW",
+   "patch": "3.56",
+   "src": {
+    "cgw": "Lyse",
+    "fandom": "Lyse Hext"
+   },
+   "note": "Patch cgw 3.56 = apparition sous le nom de Lyse (elle se faisait passer pour Yda avant)."
+  },
+  {
+   "id": "moenbryda",
+   "name": "Moenbryda",
+   "aliases": [
+    "Moenbryda Wilfsunnwyn"
+   ],
+   "genre": "Femme",
+   "race": "Roegadyn",
+   "raceFamily": "Roegadyn",
+   "classes": [
+    "Maraudeur"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.4",
+   "src": {
+    "cgw": "Moenbryda",
+    "fandom": "Moenbryda Wilfsunnwyn"
+   },
+   "note": "Cercle du Savoir compté comme Scions."
+  },
+  {
+   "id": "louisoix",
+   "name": "Louisoix",
+   "aliases": [
+    "Louisoix Leveilleur"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Élémentaliste"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ARR",
+   "patch": "2.2",
+   "src": {
+    "cgw": "Louisoix Leveilleur",
+    "fandom": "Louisoix Leveilleur"
+   },
+   "note": "Cercle du Savoir (prédécesseur des Scions) compté comme Scions."
+  },
+  {
+   "id": "cid",
+   "name": "Cid",
+   "aliases": [
+    "Cid nan Garlond",
+    "Cid Garlond"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Ateliers Garlond"
+   ],
+   "region": "Garlemald",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Cid",
+    "fandom": "Cid Garlond"
+   },
+   "note": "Domicile vide sur Fandom ; Garlemald = nation d’origine (Garlemaldais)."
+  },
+  {
+   "id": "jessie",
+   "name": "Jessie",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Ateliers Garlond"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.3",
+   "src": {
+    "cgw": "Jessie",
+    "fandom": "Jessie (Final Fantasy XIV)"
+   },
+   "note": null
+  },
+  {
+   "id": "biggs",
+   "name": "Biggs",
+   "aliases": [
+    "Biggs III"
+   ],
+   "genre": "Homme",
+   "race": "Roegadyn",
+   "raceFamily": "Roegadyn",
+   "classes": [],
+   "groupes": [
+    "Ateliers Garlond"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Biggs",
+    "fandom": "Biggs (consolegameswiki)"
+   },
+   "note": "Ingénieur des Ateliers Garlond (cgw : profession Engineer)."
+  },
+  {
+   "id": "wedge",
+   "name": "Wedge",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Ateliers Garlond"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Wedge",
+    "fandom": "Wedge (consolegameswiki)"
+   },
+   "note": "Ingénieur des Ateliers Garlond (cgw : profession Engineer)."
+  },
+  {
+   "id": "nero",
+   "name": "Nero",
+   "aliases": [
+    "Nero tol Scaeva"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [
+    "Maraudeur",
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Empire garlemaldais",
+    "Ateliers Garlond"
+   ],
+   "region": "Garlemald",
+   "apparition": "ARR",
+   "patch": "2.1",
+   "src": {
+    "cgw": "Nero tol Scaeva",
+    "fandom": "Nero tol Scaeva"
+   },
+   "note": "Garlemald = nation d’origine."
+  },
+  {
+   "id": "gaius",
+   "name": "Gaius",
+   "aliases": [
+    "Gaius van Baelsar"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Garlemald",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Gaius van Baelsar",
+    "fandom": "Gaius van Baelsar"
+   },
+   "note": "Garlemald = nation d’origine."
+  },
+  {
+   "id": "livia",
+   "name": "Livia",
+   "aliases": [
+    "Livia sas Junius"
+   ],
+   "genre": "Femme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [
+    "Pugiliste"
+   ],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Garlemald",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Livia sas Junius",
+    "fandom": "Livia sas Junius"
+   },
+   "note": "Garlemald = nation d’origine."
+  },
+  {
+   "id": "rhitahtyn",
+   "name": "Rhitahtyn",
+   "aliases": [
+    "Rhitahtyn sas Arvina"
+   ],
+   "genre": "Homme",
+   "race": "Roegadyn",
+   "raceFamily": "Roegadyn",
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Rhitahtyn sas Arvina",
+    "fandom": "Rhitahtyn sas Arvina"
+   },
+   "note": null
+  },
+  {
+   "id": "regula",
+   "name": "Regula",
+   "aliases": [
+    "Regula van Hydrus"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Garlemald",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Regula van Hydrus",
+    "fandom": "Regula van Hydrus"
+   },
+   "note": null
+  },
+  {
+   "id": "varis",
+   "name": "Varis",
+   "aliases": [
+    "Varis zos Galvus"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Garlemald",
+   "apparition": "ARR",
+   "patch": "2.4",
+   "src": {
+    "cgw": "Varis zos Galvus",
+    "fandom": "Varis zos Galvus"
+   },
+   "note": null
+  },
+  {
+   "id": "zenos",
+   "name": "Zenos",
+   "aliases": [
+    "Zenos yae Galvus"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [
+    "Samouraï",
+    "Faucheur"
+   ],
+   "groupes": [
+    "Empire garlemaldais",
+    "Télophoroï"
+   ],
+   "region": "Garlemald",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Zenos",
+    "fandom": "Zenos yae Galvus"
+   },
+   "note": null
+  },
+  {
+   "id": "asahi",
+   "name": "Asahi",
+   "aliases": [
+    "Asahi sas Brutus"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Samouraï"
+   ],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Doma",
+   "apparition": "SB",
+   "patch": "4.2",
+   "src": {
+    "cgw": "Asahi",
+    "fandom": "Asahi sas Brutus"
+   },
+   "note": "Domicile vide sur Fandom ; Doma d’après l’article (Doman, frère adoptif de Yotsuyu)."
+  },
+  {
+   "id": "yotsuyu",
+   "name": "Yotsuyu",
+   "aliases": [
+    "Yotsuyu goe Brutus"
+   ],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Doma",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Yotsuyu",
+    "fandom": "Yotsuyu goe Brutus"
+   },
+   "note": null
+  },
+  {
+   "id": "fordola",
+   "name": "Fordola",
+   "aliases": [
+    "Fordola rem Lupis"
+   ],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Empire garlemaldais",
+    "Ala Mhigo"
+   ],
+   "region": "Gyr Abania",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Fordola",
+    "fandom": "Fordola rem Lupis"
+   },
+   "note": null
+  },
+  {
+   "id": "emetselch",
+   "name": "Emet-Selch",
+   "aliases": [
+    "Solus",
+    "Hadès",
+    "Hades"
+   ],
+   "genre": "Homme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [
+    "Mage noir",
+    "Chevalier noir"
+   ],
+   "groupes": [
+    "Asciens",
+    "Convocation des Quatorze",
+    "Empire garlemaldais"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Emet-Selch",
+    "fandom": "Emet-Selch"
+   },
+   "note": "Patch cgw 5.0 (il apparaît déjà sous les traits de Solus en 4.5)."
+  },
+  {
+   "id": "lahabrea",
+   "name": "Lahabrea",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Asciens",
+    "Convocation des Quatorze"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Lahabrea",
+    "fandom": "Lahabrea"
+   },
+   "note": null
+  },
+  {
+   "id": "igeyorhm",
+   "name": "Igeyorhm",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Asciens"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Igeyorhm",
+    "fandom": "Igeyorhm"
+   },
+   "note": "Région : Ancienne (race), domicile non renseigné."
+  },
+  {
+   "id": "elidibus",
+   "name": "Elidibus",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Asciens",
+    "Convocation des Quatorze"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "ARR",
+   "patch": "2.1",
+   "src": {
+    "cgw": "Elidibus",
+    "fandom": "Elidibus (Final Fantasy XIV)"
+   },
+   "note": null
+  },
+  {
+   "id": "fandaniel",
+   "name": "Fandaniel",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Asciens",
+    "Télophoroï"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "ShB",
+   "patch": "5.1",
+   "src": {
+    "cgw": "Fandaniel",
+    "fandom": "Fandaniel"
+   },
+   "note": null
+  },
+  {
+   "id": "hythlodaeus",
+   "name": "Hythlodaeus",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [
+    "Barde"
+   ],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Hythlodaeus",
+    "fandom": "Hythlodaeus"
+   },
+   "note": "Domicile : Amaurot."
+  },
+  {
+   "id": "venat",
+   "name": "Venat",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [
+    "Danseur",
+    "Paladin",
+    "Mage blanc"
+   ],
+   "groupes": [
+    "Convocation des Quatorze"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "EW",
+   "patch": "6.0",
+   "src": {
+    "cgw": "Venat",
+    "fandom": "Venat (Final Fantasy XIV)"
+   },
+   "note": null
+  },
+  {
+   "id": "hermes",
+   "name": "Hermès",
+   "aliases": [
+    "Hermes"
+   ],
+   "genre": "Homme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Convocation des Quatorze"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "EW",
+   "patch": "6.0",
+   "src": {
+    "cgw": "Hermes",
+    "fandom": "Hermes (Final Fantasy XIV)"
+   },
+   "note": null
+  },
+  {
+   "id": "meteion",
+   "name": "Météion",
+   "aliases": [
+    "Meteion"
+   ],
+   "genre": "Femme",
+   "race": "Entéléchie",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "EW",
+   "patch": "6.0",
+   "src": {
+    "cgw": "Meteion",
+    "fandom": "Meteion"
+   },
+   "note": "Domicile : Elpis / Ultima Thulé."
+  },
+  {
+   "id": "nanamo",
+   "name": "Nanamo Ul Namo",
+   "aliases": [
+    "Nanamo"
+   ],
+   "genre": "Femme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Ul'dah"
+   ],
+   "region": "Thanalan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Nanamo Ul Namo",
+    "fandom": "Nanamo Ul Namo"
+   },
+   "note": null
+  },
+  {
+   "id": "raubahn",
+   "name": "Raubahn",
+   "aliases": [
+    "Raubahn Aldynn"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Ul'dah",
+    "Ala Mhigo"
+   ],
+   "region": "Thanalan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Raubahn",
+    "fandom": "Raubahn Aldynn"
+   },
+   "note": "Domicile : Coldhearth (Gyr Abania) / Ul’dah → dernier listé."
+  },
+  {
+   "id": "merlwyb",
+   "name": "Merlwyb",
+   "aliases": [
+    "Merlwyb Bloefhiswyn"
+   ],
+   "genre": "Femme",
+   "race": "Roegadyn",
+   "raceFamily": "Roegadyn",
+   "classes": [],
+   "groupes": [
+    "Limsa Lominsa"
+   ],
+   "region": "La Noscea",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Merlwyb",
+    "fandom": "Merlwyb Bloefhiswyn"
+   },
+   "note": null
+  },
+  {
+   "id": "kanesenna",
+   "name": "Kan-E-Senna",
+   "aliases": [
+    "Kan E Senna"
+   ],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Mage blanc"
+   ],
+   "groupes": [
+    "Gridania"
+   ],
+   "region": "Sombrelinceul",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Kan-E-Senna",
+    "fandom": "Kan-E-Senna"
+   },
+   "note": "Affiliation vide sur Fandom ; Gridania d’après l’intro (Élue des Sylphes / Elder Seedseer)."
+  },
+  {
+   "id": "lolorito",
+   "name": "Lolorito",
+   "aliases": [
+    "Lolorito Nanarito"
+   ],
+   "genre": "Homme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Ul'dah"
+   ],
+   "region": "Thanalan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Lolorito",
+    "fandom": "Lolorito Nanarito"
+   },
+   "note": null
+  },
+  {
+   "id": "teledji",
+   "name": "Teledji",
+   "aliases": [
+    "Teledji Adeledji"
+   ],
+   "genre": "Homme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Ul'dah"
+   ],
+   "region": "Thanalan",
+   "apparition": "ARR",
+   "patch": "2.2",
+   "src": {
+    "cgw": "Teledji Adeledji",
+    "fandom": "Teledji Adeledji"
+   },
+   "note": null
+  },
+  {
+   "id": "pipin",
+   "name": "Pipin",
+   "aliases": [
+    "Pipin Tarupin"
+   ],
+   "genre": "Homme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [
+    "Gladiateur",
+    "Chevalier noir"
+   ],
+   "groupes": [
+    "Ul'dah"
+   ],
+   "region": "Thanalan",
+   "apparition": "ARR",
+   "patch": "2.55",
+   "src": {
+    "cgw": "Pipin",
+    "fandom": "Pipin Tarupin"
+   },
+   "note": null
+  },
+  {
+   "id": "aymeric",
+   "name": "Aymeric",
+   "aliases": [
+    "Aymeric de Borel"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Paladin"
+   ],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "ARR",
+   "patch": "2.4",
+   "src": {
+    "cgw": "Aymeric",
+    "fandom": "Aymeric de Borel"
+   },
+   "note": null
+  },
+  {
+   "id": "haurchefant",
+   "name": "Haurchefant",
+   "aliases": [
+    "Haurchefant Greystone"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Haurchefant",
+    "fandom": "Haurchefant Greystone"
+   },
+   "note": null
+  },
+  {
+   "id": "edmont",
+   "name": "Edmont",
+   "aliases": [
+    "Edmont de Fortemps"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Count Edmont de Fortemps",
+    "fandom": "Edmont de Fortemps"
+   },
+   "note": null
+  },
+  {
+   "id": "artoirel",
+   "name": "Artoirel",
+   "aliases": [
+    "Artoirel de Fortemps"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Artoirel",
+    "fandom": "Artoirel de Fortemps"
+   },
+   "note": null
+  },
+  {
+   "id": "emmanellain",
+   "name": "Emmanellain",
+   "aliases": [
+    "Emmanellain de Fortemps"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Emmanellain",
+    "fandom": "Emmanellain de Fortemps"
+   },
+   "note": null
+  },
+  {
+   "id": "honoroit",
+   "name": "Honoroit",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Honoroit",
+    "fandom": "Honoroit"
+   },
+   "note": null
+  },
+  {
+   "id": "ysayle",
+   "name": "Ysayle",
+   "aliases": [
+    "Ysayle Dangoulain",
+    "Iceheart",
+    "Cœur-de-glace"
+   ],
+   "genre": "Femme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Hérétiques"
+   ],
+   "region": "Dravania",
+   "apparition": "ARR",
+   "patch": "2.4",
+   "src": {
+    "cgw": "Ysayle",
+    "fandom": "Ysayle Dangoulain"
+   },
+   "note": null
+  },
+  {
+   "id": "thordan",
+   "name": "Thordan VII",
+   "aliases": [
+    "Thordan"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Thordan VII",
+    "fandom": "Thordan VII"
+   },
+   "note": "Domicile vide ; archevêque d’Ishgard (affiliation Ishgard)."
+  },
+  {
+   "id": "zephirin",
+   "name": "Zéphirin",
+   "aliases": [
+    "Zephirin",
+    "Zephirin de Valhourdin"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Chevalier noir"
+   ],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Ser Zephirin",
+    "fandom": "Zephirin de Valhourdin"
+   },
+   "note": null
+  },
+  {
+   "id": "charibert",
+   "name": "Charibert",
+   "aliases": [
+    "Charibert de Leusignac"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Occultiste"
+   ],
+   "groupes": [
+    "Ishgard"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Ser Charibert",
+    "fandom": "Charibert"
+   },
+   "note": "Domicile vide ; membre de la Garde céleste d’Ishgard."
+  },
+  {
+   "id": "lucia",
+   "name": "Lucia",
+   "aliases": [
+    "Lucia goe Junius",
+    "Lucia de Junius"
+   ],
+   "genre": "Femme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Ishgard",
+    "Empire garlemaldais"
+   ],
+   "region": "Coerthas",
+   "apparition": "ARR",
+   "patch": "2.4",
+   "src": {
+    "cgw": "Lucia",
+    "fandom": "Lucia goe Junius"
+   },
+   "note": "Domicile : Garlemald (avant) / Ishgard. Empire = ancienne affiliation."
+  },
+  {
+   "id": "ilberd",
+   "name": "Ilberd",
+   "aliases": [
+    "Ilberd Feare"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Ala Mhigo"
+   ],
+   "region": "Gyr Abania",
+   "apparition": "ARR",
+   "patch": "2.3",
+   "src": {
+    "cgw": "Ilberd",
+    "fandom": "Ilberd Feare"
+   },
+   "note": null
+  },
+  {
+   "id": "hien",
+   "name": "Hien",
+   "aliases": [
+    "Hien Rijin"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Samouraï"
+   ],
+   "groupes": [
+    "Doma"
+   ],
+   "region": "Doma",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Hien",
+    "fandom": "Hien Rijin"
+   },
+   "note": null
+  },
+  {
+   "id": "yugiri",
+   "name": "Yugiri",
+   "aliases": [
+    "Yugiri Mistwalker"
+   ],
+   "genre": "Femme",
+   "race": "Au Ra",
+   "raceFamily": "Au Ra",
+   "classes": [
+    "Ninja"
+   ],
+   "groupes": [
+    "Doma"
+   ],
+   "region": "Doma",
+   "apparition": "ARR",
+   "patch": "2.2",
+   "src": {
+    "cgw": "Yugiri",
+    "fandom": "Yugiri Mistwalker"
+   },
+   "note": null
+  },
+  {
+   "id": "gosetsu",
+   "name": "Gosetsu",
+   "aliases": [
+    "Gosetsu Everfall"
+   ],
+   "genre": "Homme",
+   "race": "Roegadyn",
+   "raceFamily": "Roegadyn",
+   "classes": [
+    "Élémentaliste",
+    "Samouraï"
+   ],
+   "groupes": [
+    "Doma"
+   ],
+   "region": "Doma",
+   "apparition": "HW",
+   "patch": "3.56",
+   "src": {
+    "cgw": "Gosetsu",
+    "fandom": "Gosetsu Everfall"
+   },
+   "note": "Affiliation vide ; samouraï au service de Doma d’après l’article."
+  },
+  {
+   "id": "sadu",
+   "name": "Sadu",
+   "aliases": [
+    "Sadu Dotharl"
+   ],
+   "genre": "Femme",
+   "race": "Au Ra",
+   "raceFamily": "Au Ra",
+   "classes": [
+    "Occultiste"
+   ],
+   "groupes": [
+    "Steppe d'Azim"
+   ],
+   "region": "Steppe d'Azim",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Sadu",
+    "fandom": "Sadu Dotharl"
+   },
+   "note": null
+  },
+  {
+   "id": "magnai",
+   "name": "Magnai",
+   "aliases": [
+    "Magnai Oronir"
+   ],
+   "genre": "Homme",
+   "race": "Au Ra",
+   "raceFamily": "Au Ra",
+   "classes": [
+    "Guerrier",
+    "Maraudeur"
+   ],
+   "groupes": [
+    "Steppe d'Azim"
+   ],
+   "region": "Steppe d'Azim",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Magnai",
+    "fandom": "Magnai Oronir"
+   },
+   "note": null
+  },
+  {
+   "id": "cirina",
+   "name": "Cirina",
+   "aliases": [
+    "Cirina Mol"
+   ],
+   "genre": "Femme",
+   "race": "Au Ra",
+   "raceFamily": "Au Ra",
+   "classes": [
+    "Archer"
+   ],
+   "groupes": [
+    "Steppe d'Azim"
+   ],
+   "region": "Steppe d'Azim",
+   "apparition": "SB",
+   "patch": "4.0",
+   "src": {
+    "cgw": "Cirina",
+    "fandom": "Cirina Mol"
+   },
+   "note": null
+  },
+  {
+   "id": "mnaago",
+   "name": "M'naago",
+   "aliases": [
+    "Mnaago"
+   ],
+   "genre": "Femme",
+   "race": "Miqo'te",
+   "raceFamily": "Miqo'te",
+   "classes": [
+    "Archer"
+   ],
+   "groupes": [
+    "Ala Mhigo"
+   ],
+   "region": "Gyr Abania",
+   "apparition": "HW",
+   "patch": "3.5",
+   "src": {
+    "cgw": "M'naago",
+    "fandom": "M'naago"
+   },
+   "note": null
+  },
+  {
+   "id": "ryne",
+   "name": "Ryne",
+   "aliases": [
+    "Ryne Waters"
+   ],
+   "genre": "Femme",
+   "race": "Hume",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Surineur"
+   ],
+   "groupes": [
+    "Scions",
+    "Eulmore"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Ryne",
+    "fandom": "Ryne Waters"
+   },
+   "note": "Eulmore = ancienne affiliation (armée d’Eulmore)."
+  },
+  {
+   "id": "gaia",
+   "name": "Gaïa",
+   "aliases": [
+    "Gaia"
+   ],
+   "genre": "Femme",
+   "race": "Hume",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.2",
+   "src": {
+    "cgw": "Gaia",
+    "fandom": "Gaia (Final Fantasy XIV)"
+   },
+   "note": "Domicile : Eulmore (pas d’affiliation)."
+  },
+  {
+   "id": "ardbert",
+   "name": "Ardbert",
+   "aliases": [
+    "Ardbert Hylfyst"
+   ],
+   "genre": "Homme",
+   "race": "Hume",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Guerrier"
+   ],
+   "groupes": [
+    "Guerriers des Ténèbres"
+   ],
+   "region": "Premier Monde",
+   "apparition": "HW",
+   "patch": "3.1",
+   "src": {
+    "cgw": "Ardbert",
+    "fandom": "Ardbert Hylfyst"
+   },
+   "note": "Genre vide sur cgw ; Homme selon Fandom."
+  },
+  {
+   "id": "lyna",
+   "name": "Lyna",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Viis",
+   "raceFamily": "Viéra",
+   "classes": [
+    "Danseur"
+   ],
+   "groupes": [
+    "Cristarium"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Lyna",
+    "fandom": "Lyna"
+   },
+   "note": null
+  },
+  {
+   "id": "vauthry",
+   "name": "Vauthry",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Hume",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Eulmore"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Lord Vauthry",
+    "fandom": "Vauthry"
+   },
+   "note": "Hybride hume/mangeur de péché : race cgw = Hume. Affiliation vide ; seigneur d’Eulmore."
+  },
+  {
+   "id": "chainuzz",
+   "name": "Chai-Nuzz",
+   "aliases": [
+    "Chai Nuzz"
+   ],
+   "genre": "Homme",
+   "race": "Mystel",
+   "raceFamily": "Miqo'te",
+   "classes": [],
+   "groupes": [
+    "Eulmore"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Chai-Nuzz",
+    "fandom": "Chai-Nuzz"
+   },
+   "note": "Affiliation vide ; domicile Eulmore."
+  },
+  {
+   "id": "ranjit",
+   "name": "Ran'jit",
+   "aliases": [
+    "Ranjit"
+   ],
+   "genre": "Homme",
+   "race": "Hume",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Eulmore"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Ran'jit",
+    "fandom": "Ran'jit"
+   },
+   "note": "Affiliation vide ; domicile Eulmore."
+  },
+  {
+   "id": "runar",
+   "name": "Runar",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Ronso",
+   "raceFamily": "Hrothgar",
+   "classes": [],
+   "groupes": [
+    "Bénis de la Nuit"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Runar",
+    "fandom": "Runar"
+   },
+   "note": null
+  },
+  {
+   "id": "lamitt",
+   "name": "Lamitt",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Nain",
+   "raceFamily": "Lalafell",
+   "classes": [
+    "Mage blanc"
+   ],
+   "groupes": [
+    "Guerriers des Ténèbres"
+   ],
+   "region": "Premier Monde",
+   "apparition": "HW",
+   "patch": "3.1",
+   "src": {
+    "cgw": "Lamitt",
+    "fandom": "Lamitt"
+   },
+   "note": null
+  },
+  {
+   "id": "seto",
+   "name": "Seto",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Amaro",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Premier Monde",
+   "apparition": "ShB",
+   "patch": "5.0",
+   "src": {
+    "cgw": "Seto",
+    "fandom": "Seto (Final Fantasy XIV)"
+   },
+   "note": "Genre vide sur cgw ; Homme selon Fandom. Domicile Wolekdorf (Il Mheg)."
+  },
+  {
+   "id": "fourchenault",
+   "name": "Fourchenault",
+   "aliases": [
+    "Fourchenault Leveilleur"
+   ],
+   "genre": "Homme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Sage"
+   ],
+   "groupes": [
+    "Sharlayan"
+   ],
+   "region": "Sharlayan",
+   "apparition": "ShB",
+   "patch": "5.55",
+   "src": {
+    "cgw": "Fourchenault",
+    "fandom": "Fourchenault Leveilleur"
+   },
+   "note": null
+  },
+  {
+   "id": "ameliance",
+   "name": "Ameliance",
+   "aliases": [
+    "Ameliance Leveilleur"
+   ],
+   "genre": "Femme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Sharlayan"
+   ],
+   "region": "Sharlayan",
+   "apparition": "EW",
+   "patch": "6.0",
+   "src": {
+    "cgw": "Ameliance",
+    "fandom": "Ameliance Leveilleur"
+   },
+   "note": null
+  },
+  {
+   "id": "matoya",
+   "name": "Matoya",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Sharlayan"
+   ],
+   "region": "Dravania",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Matoya",
+    "fandom": "Matoya (Final Fantasy XIV)"
+   },
+   "note": "Domicile : Sharlayan / grotte de l’Arrière-pays dravanien → dernier listé. Sharlayan = ancienne affiliation."
+  },
+  {
+   "id": "zero",
+   "name": "Zéro",
+   "aliases": [
+    "Zero"
+   ],
+   "genre": "Femme",
+   "race": "Démon du Néant",
+   "raceFamily": null,
+   "classes": [
+    "Faucheur",
+    "Paladin"
+   ],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Treizième",
+   "apparition": "EW",
+   "patch": "6.2",
+   "src": {
+    "cgw": "Zero (NPC)",
+    "fandom": "Zero (Final Fantasy XIV)"
+   },
+   "note": "Race cgw : Voidsent (Fandom : hybride hyur/démon) → Démon du Néant."
+  },
+  {
+   "id": "golbez",
+   "name": "Golbez",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Démon du Néant",
+   "raceFamily": null,
+   "classes": [
+    "Chevalier noir"
+   ],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Treizième",
+   "apparition": "EW",
+   "patch": "6.1",
+   "src": {
+    "cgw": "Golbez",
+    "fandom": "Golbez (Final Fantasy XIV)"
+   },
+   "note": "Race cgw : Voidsent (ancien Hyur) → Démon du Néant."
+  },
+  {
+   "id": "wuklamat",
+   "name": "Wuk Lamat",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Xbr'aal",
+   "raceFamily": "Hrothgar",
+   "classes": [
+    "Guerrier"
+   ],
+   "groupes": [
+    "Tuliyollal"
+   ],
+   "region": "Tural",
+   "apparition": "EW",
+   "patch": "6.5",
+   "src": {
+    "cgw": "Wuk Lamat",
+    "fandom": "Wuk Lamat"
+   },
+   "note": "Domicile : Iq Br’aax (naissance) / Tuliyollal."
+  },
+  {
+   "id": "koana",
+   "name": "Koana",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Hhetsarro",
+   "raceFamily": "Miqo'te",
+   "classes": [
+    "Machiniste"
+   ],
+   "groupes": [
+    "Tuliyollal"
+   ],
+   "region": "Tural",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Koana",
+    "fandom": "Koana"
+   },
+   "note": null
+  },
+  {
+   "id": "zoraalja",
+   "name": "Zoraal Ja",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Mamool Ja",
+   "raceFamily": null,
+   "classes": [
+    "Rôdeur vipère"
+   ],
+   "groupes": [
+    "Tuliyollal",
+    "Alexandria"
+   ],
+   "region": "Tural",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Zoraal Ja",
+    "fandom": "Zoraal Ja (Final Fantasy XIV)"
+   },
+   "note": null
+  },
+  {
+   "id": "bakooljaja",
+   "name": "Bakool Ja Ja",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Mamool Ja",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Tuliyollal"
+   ],
+   "region": "Tural",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Bakool Ja Ja",
+    "fandom": "Bakool Ja Ja"
+   },
+   "note": null
+  },
+  {
+   "id": "gulooljaja",
+   "name": "Gulool Ja Ja",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Mamool Ja",
+   "raceFamily": null,
+   "classes": [
+    "Rôdeur vipère"
+   ],
+   "groupes": [
+    "Tuliyollal"
+   ],
+   "region": "Tural",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Gulool Ja Ja",
+    "fandom": "Gulool Ja Ja (Final Fantasy XIV)"
+   },
+   "note": "Affiliation vide ; Dawnservant de Tuliyollal."
+  },
+  {
+   "id": "erenville",
+   "name": "Erenville",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Shetona",
+   "raceFamily": "Viéra",
+   "classes": [],
+   "groupes": [
+    "Sharlayan"
+   ],
+   "region": "Tural",
+   "apparition": "EW",
+   "patch": "6.0",
+   "src": {
+    "cgw": "Erenville",
+    "fandom": "Erenville"
+   },
+   "note": "Affiliation : Guilde des glaneurs de Vieille Sharlayan → Sharlayan."
+  },
+  {
+   "id": "hildibrand",
+   "name": "Hildibrand",
+   "aliases": [
+    "Hildibrand Manderville"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.1",
+   "src": {
+    "cgw": "Hildibrand",
+    "fandom": "Hildibrand Manderville"
+   },
+   "note": null
+  },
+  {
+   "id": "godbert",
+   "name": "Godbert",
+   "aliases": [
+    "Godbert Manderville"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Orfèvre"
+   ],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Godbert",
+    "fandom": "Godbert Manderville"
+   },
+   "note": null
+  },
+  {
+   "id": "nashu",
+   "name": "Nashu",
+   "aliases": [
+    "Nashu Mhakaracca"
+   ],
+   "genre": "Femme",
+   "race": "Miqo'te",
+   "raceFamily": "Miqo'te",
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.1",
+   "src": {
+    "cgw": "Nashu",
+    "fandom": "Nashu Mhakaracca"
+   },
+   "note": null
+  },
+  {
+   "id": "rowena",
+   "name": "Rowena",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Guildes & commerces"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Rowena",
+    "fandom": "Rowena"
+   },
+   "note": null
+  },
+  {
+   "id": "momodi",
+   "name": "Momodi",
+   "aliases": [
+    "Momodi Modi"
+   ],
+   "genre": "Femme",
+   "race": "Lalafell",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Guildes & commerces"
+   ],
+   "region": "Thanalan",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Momodi",
+    "fandom": "Momodi Modi"
+   },
+   "note": "Domicile vide ; tient la Guilde des aventuriers à Ul’dah (Les Sables Mouvants)."
+  },
+  {
+   "id": "rammbroes",
+   "name": "Rammbroes",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Roegadyn",
+   "raceFamily": "Roegadyn",
+   "classes": [],
+   "groupes": [
+    "Scions",
+    "Fils de Saint-Coinach"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Rammbroes",
+    "fandom": "Rammbroes"
+   },
+   "note": null
+  },
+  {
+   "id": "hraesvelgr",
+   "name": "Hraesvelgr",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Dragon",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Dragons"
+   ],
+   "region": "Dravania",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Hraesvelgr",
+    "fandom": "Hraesvelgr"
+   },
+   "note": "Domicile : Brumes de Churning (Dravania)."
+  },
+  {
+   "id": "nidhogg",
+   "name": "Nidhogg",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Dragon",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Dragons"
+   ],
+   "region": "Dravania",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Nidhogg",
+    "fandom": "Nidhogg (Final Fantasy XIV)"
+   },
+   "note": null
+  },
+  {
+   "id": "midgardsormr",
+   "name": "Midgardsormr",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Dragon",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Dragons"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.5",
+   "src": {
+    "cgw": "Midgardsormr",
+    "fandom": "Midgardsormr (Final Fantasy XIV)"
+   },
+   "note": "Domicile : l’Étoile des dragons (hors Étheirys) → Inconnue."
+  },
+  {
+   "id": "sidurgu",
+   "name": "Sidurgu",
+   "aliases": [
+    "Sidurgu Orl"
+   ],
+   "genre": "Homme",
+   "race": "Au Ra",
+   "raceFamily": "Au Ra",
+   "classes": [
+    "Chevalier noir"
+   ],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Inconnue",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Sidurgu",
+    "fandom": "Sidurgu Orl"
+   },
+   "note": null
+  },
+  {
+   "id": "rielle",
+   "name": "Rielle",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Élézen",
+   "raceFamily": "Élézen",
+   "classes": [
+    "Élémentaliste"
+   ],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Coerthas",
+   "apparition": "HW",
+   "patch": "3.0",
+   "src": {
+    "cgw": "Rielle",
+    "fandom": "Rielle"
+   },
+   "note": null
+  },
+  {
+   "id": "arenvald",
+   "name": "Arenvald",
+   "aliases": [
+    "Arenvald Lentinus"
+   ],
+   "genre": "Homme",
+   "race": "Hyur",
+   "raceFamily": "Hyur",
+   "classes": [
+    "Gladiateur"
+   ],
+   "groupes": [
+    "Scions"
+   ],
+   "region": "Inconnue",
+   "apparition": "ARR",
+   "patch": "2.0",
+   "src": {
+    "cgw": "Arenvald",
+    "fandom": "Arenvald Lentinus"
+   },
+   "note": null
+  },
+  {
+   "id": "valens",
+   "name": "Valens",
+   "aliases": [
+    "Valens van Varro"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Garlemald",
+   "apparition": "ShB",
+   "patch": "5.2",
+   "src": {
+    "cgw": "Valens van Varro",
+    "fandom": "Valens van Varro"
+   },
+   "note": null
+  },
+  {
+   "id": "jullus",
+   "name": "Jullus",
+   "aliases": [
+    "Jullus pyr Norbanus"
+   ],
+   "genre": "Homme",
+   "race": "Garlemaldais",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Empire garlemaldais"
+   ],
+   "region": "Garlemald",
+   "apparition": "EW",
+   "patch": "6.0",
+   "src": {
+    "cgw": "Jullus",
+    "fandom": "Jullus pyr Norbanus"
+   },
+   "note": null
+  }
+ ]
+}

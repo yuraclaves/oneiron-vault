@@ -1,5 +1,6 @@
 import { esc, avatar } from './util.js';
 import { gameUIs } from './games/index.js';
+import { createDle } from './dle.js';
 
 /* global io */
 const $app = document.getElementById('app');
@@ -91,12 +92,21 @@ function toast(msg, bad = false) {
   toastTimer = setTimeout(() => ($toast.className = 'toast'), 2600);
 }
 
+const dle = createDle({ api, toast, copy: (t, m) => copy(t, m), render: () => render(), getUser: () => S.user });
+
 // ------------------------------------------------------------------ navigation
 function go(path, replace = false) {
   if (location.pathname !== path) history[replace ? 'replaceState' : 'pushState'](null, '', path);
 }
 
 async function route() {
+  if (/^\/eorzeadle\/?$/.test(location.pathname)) {
+    if (S.room) leaveRoomLocal(true);
+    S.screen = 'dle';
+    render();
+    dle.enter();
+    return;
+  }
   const m = location.pathname.match(/^\/room\/([A-Za-z]{4})\/?$/);
   if (!m) {
     if (S.room) leaveRoomLocal(true);
@@ -173,7 +183,7 @@ function setHTML(html) {
     const el = document.getElementById(keepFocus.id);
     if (el) { el.focus(); try { el.setSelectionRange(keepFocus.s, keepFocus.e); } catch { /* ignore */ } }
   } else {
-    const auto = document.getElementById('clue-input') || document.getElementById('modal-focus') || document.getElementById('auto-focus');
+    const auto = document.getElementById('clue-input') || document.getElementById('dle-input') || document.getElementById('modal-focus') || document.getElementById('auto-focus');
     if (auto && !matchMedia('(pointer: coarse)').matches) auto.focus();
   }
 }
@@ -240,6 +250,7 @@ function render() {
     case 'notfound': html = shell(notFoundView()); break;
     case 'replaced': html = shell(replacedView()); break;
     case 'room': html = S.room ? roomView() : shell(''); break;
+    case 'dle': html = shell(dle.view()); break;
     default: html = '<p class="boot">Chargement…</p>';
   }
   setHTML(html);
@@ -292,11 +303,10 @@ function homeView() {
           </div>
         </li>
         <li>
-          <div class="game-card game-wordle is-soon">
-            <span class="game-ribbon">Bientôt</span>
+          <button class="game-card game-dle" data-act="open-dle">
             <span class="game-emblem" aria-hidden="true"></span>
-            <span class="game-body"><b>Wordle FFXIV</b><small>Devine le mot FFXIV du jour</small></span>
-          </div>
+            <span class="game-body"><b>Eorzéadle</b><small>Devine le perso du jour, en solo</small></span>
+          </button>
         </li>
       </ul>
     </section>
@@ -431,6 +441,7 @@ async function onAct(act, el) {
     case 'home':
       if (S.room) leaveRoomLocal(true);
       S.screen = 'home'; S.mode = null; S.error = null; go('/'); render(); return;
+    case 'open-dle': S.mode = null; S.error = null; go('/eorzeadle'); return route();
     case 'mode-create': S.mode = S.mode === 'create' ? null : 'create'; S.error = null; keepPseudo(); render(); return;
     case 'mode-join': S.mode = S.mode === 'join' ? null : 'join'; S.error = null; keepPseudo(); render(); return;
     case 'toggle-word': S.ui.hideWord = !S.ui.hideWord; render(); return;
@@ -443,7 +454,7 @@ async function onAct(act, el) {
     case 'close-modal': S.modal = null; S.modalError = null; render(); return;
     case 'logout':
       await api('POST', '/api/auth/logout');
-      S.user = null; S.modal = null; refreshSocket(); toast('Déconnecté'); render(); return;
+      S.user = null; S.modal = null; refreshSocket(); toast('Déconnecté'); render(); if (S.screen === 'dle') dle.refreshStats(); return;
     case 'delete-account':
       if (!confirm('Supprimer définitivement ton compte et ta photo ?')) return;
       { const r = await api('DELETE', '/api/me'); if (!r.ok) { S.modalError = r.error; render(); return; } }
@@ -458,6 +469,7 @@ async function onAct(act, el) {
     case 'kick': return errToast(await emit('room:kick', { id: d.id }));
     case 'make-host': return errToast(await emit('room:transferHost', { id: d.id }));
     default:
+      if (act.startsWith('dle-')) return dle.act(act, el);
       if (act.startsWith('game:')) return errToast(await emit('game:action', { type: act.slice(5), payload: d }));
   }
 }
@@ -481,6 +493,7 @@ async function onSubmit(name, form) {
     if (!r.ok) { S.modalError = r.error; render(); return; }
     S.user = r.user; S.modal = name === 'signup' ? 'profile' : null; store.name = r.user.pseudo;
     refreshSocket();
+    if (S.screen === 'dle') dle.refreshStats();
     toast(name === 'signup' ? 'Compte créé ! Ajoute une photo ?' : `Re-bonjour ${r.user.pseudo} !`);
     render();
     return;
@@ -520,6 +533,7 @@ async function onSubmit(name, form) {
     store.setToken(res.code, res.token);
     return;
   }
+  if (name === 'dle-guess') return dle.submit();
   if (name.startsWith('game:')) {
     const res = await emit('game:action', { type: name.slice(5), payload: data });
     errToast(res);
@@ -551,9 +565,13 @@ document.addEventListener('change', async (e) => {
   }
   S.busy = false; render();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.modal) { S.modal = null; render(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.target && e.target.id === 'dle-input') dle.keydown(e);
+  if (e.key === 'Escape' && S.modal) { S.modal = null; render(); }
+});
 document.addEventListener('input', (e) => {
   if (e.target.id === 'pseudo') store.name = e.target.value.trim();
+  if (e.target.id === 'dle-input') dle.input(e.target.value);
   if (e.target.classList && e.target.classList.contains('code')) e.target.value = e.target.value.toUpperCase().replace(/[^A-Za-z]/g, '');
 });
 

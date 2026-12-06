@@ -6,6 +6,7 @@ const { Server } = require('socket.io');
 const { RoomManager } = require('./rooms');
 const { createAccounts } = require('./accounts');
 const { storeFromEnv } = require('./store');
+const { createDleApi } = require('./dle-api');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -26,6 +27,7 @@ function createApp(opts = {}) {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.get('/healthz', (req, res) => res.json({ ok: true, rooms: manager.rooms.size, store: store.kind }));
+  app.use('/api/dle', createDleApi({ accounts, store, secret: opts.sessionSecret || process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'), now: opts.now }));
   app.use('/api', accounts.router);
   app.get('/avatar/:id', accounts.serveAvatar);
   app.get('/api/room/:code', (req, res) => {
@@ -36,6 +38,7 @@ function createApp(opts = {}) {
   const page = (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   app.get('/', page);
   app.get('/room/:code', page);
+  app.get('/eorzeadle', page);
   app.use((req, res) => res.status(404).type('text').send('Page introuvable'));
 
   io.on('connection', (socket) => {

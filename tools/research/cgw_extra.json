@@ -1,0 +1,172 @@
+{
+ "Livia": null,
+ "Tsuyu": null,
+ "Solus zos Galvus": {
+  "gender": "Male",
+  "race": "Garlean",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "2.0",
+  "location": "",
+  "title": "His Radiance<br>The Founding Father<br>First Emperor of Garlemald",
+  "_page": "Solus zos Galvus"
+ },
+ "Biggs": {
+  "gender": "Male",
+  "race": "Roegadyn",
+  "clan": "Sea Wolves",
+  "class": "",
+  "job": "",
+  "patch": "2.0",
+  "location": "",
+  "title": "",
+  "_page": "Biggs"
+ },
+ "Wedge": {
+  "gender": "Male",
+  "race": "Lalafell",
+  "clan": "Plainsfolk",
+  "class": "",
+  "job": "",
+  "patch": "2.0",
+  "location": "",
+  "title": "",
+  "_page": "Wedge"
+ },
+ "Midgardsormr": {
+  "gender": "Male",
+  "race": "Dragon",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "2.5",
+  "location": "",
+  "title": "Father of Dragons <br> Keeper of the Lake <br> Bane of the XIVth Legion",
+  "_page": "Midgardsormr"
+ },
+ "Charibert": {
+  "gender": "Male",
+  "race": "Elezen",
+  "clan": "Wildwood",
+  "class": "Thaumaturge",
+  "job": "",
+  "patch": "3.0",
+  "location": "",
+  "title": "The Stern",
+  "_page": "Ser Charibert"
+ },
+ "Gerolt": {
+  "_page": "Gerolt"
+ },
+ "Lucia": {
+  "gender": "Female",
+  "race": "Garlean",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "2.4",
+  "location": "Foundation",
+  "title": "the Radiant",
+  "_page": "Lucia"
+ },
+ "Raubahn": {
+  "gender": "Male",
+  "race": "Hyur",
+  "clan": "Highlander",
+  "class": "Gladiator",
+  "job": "",
+  "patch": "2.0",
+  "location": "",
+  "title": "Flame General<br>Bull of Ala Mhigo",
+  "_page": "Raubahn"
+ },
+ "Rammbroes": {
+  "gender": "Male",
+  "race": "Roegadyn",
+  "clan": "Sea Wolf",
+  "class": "",
+  "job": "",
+  "patch": "2.0",
+  "location": "Mor Dhona",
+  "title": "Archon",
+  "_page": "Rammbroes"
+ },
+ "Gosetsu": {
+  "gender": "Male",
+  "race": "Roegadyn",
+  "clan": "Hellsguard",
+  "class": "Conjurer",
+  "job": "Samurai",
+  "patch": "3.56",
+  "location": "Kugane",
+  "title": "Everfall",
+  "_page": "Gosetsu"
+ },
+ "Ardbert": {
+  "gender": "",
+  "race": "Hume",
+  "clan": "Midlander",
+  "class": "",
+  "job": "Warrior",
+  "patch": "3.1",
+  "location": "",
+  "title": "Warrior of Darkness",
+  "_page": "Ardbert"
+ },
+ "Cirina": {
+  "gender": "Female",
+  "race": "Au Ra",
+  "clan": "Xaela",
+  "class": "Archer",
+  "job": "",
+  "patch": "4.0",
+  "location": "The Azim Steppe",
+  "title": "Cirina of the Laughing Reeds",
+  "_page": "Cirina"
+ },
+ "Hraesvelgr": {
+  "gender": "Male",
+  "race": "Dragon",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "3.0",
+  "location": "",
+  "title": "",
+  "_page": "Hraesvelgr"
+ },
+ "Kai-Shirr": {
+  "gender": "Male",
+  "race": "Mystel",
+  "clan": "Seeker of the Sun",
+  "class": "",
+  "job": "",
+  "patch": "5.0",
+  "location": "Eulmore",
+  "title": "",
+  "_page": "Kai-Shirr"
+ },
+ "Ryne": {
+  "gender": "Female",
+  "race": "Hume",
+  "clan": "Midlander",
+  "class": "rogue",
+  "job": "",
+  "patch": "5.0",
+  "location": "",
+  "title": "Oracle of Light<br>Minfilia",
+  "_page": "Ryne"
+ },
+ "Zephirin": {
+  "gender": "Male",
+  "race": "Elezen",
+  "clan": "Wildwood",
+  "class": "",
+  "job": "Dark Knight",
+  "patch": "3.0",
+  "location": "",
+  "title": "The Just, Very Reverened Archimandrite",
+  "_page": "Ser Zephirin"
+ }
+}

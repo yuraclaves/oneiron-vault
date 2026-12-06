@@ -12,6 +12,7 @@ class MemoryStore {
     this.kind = 'memory';
     this.users = new Map(); // id -> user (avec password_hash)
     this.avatars = new Map(); // id -> { mime, data: Buffer, updated_at }
+    this.dle = new Map(); // id -> stats Eorzéadle
   }
   pub(u) {
     return u && { id: u.id, pseudo: u.pseudo, avatar_url: u.avatar_url, created_at: u.created_at };
@@ -55,7 +56,17 @@ class MemoryStore {
   }
   async deleteUser(id) {
     this.avatars.delete(id);
+    this.dle.delete(id);
     return this.users.delete(id);
+  }
+  async getDleStats(id) {
+    const s = this.dle.get(id);
+    return s ? JSON.parse(JSON.stringify(s)) : null;
+  }
+  async putDleStats(id, stats) {
+    if (!this.users.has(id)) return false;
+    this.dle.set(id, JSON.parse(JSON.stringify(stats)));
+    return true;
   }
 }
 
@@ -97,6 +108,12 @@ class SupabaseStore {
   }
   deleteUser(id) {
     return this.rpc('ov_user_delete', { p_id: id });
+  }
+  getDleStats(id) {
+    return this.rpc('ov_dle_get', { p_id: id });
+  }
+  putDleStats(id, stats) {
+    return this.rpc('ov_dle_put', { p_id: id, p_data: stats });
   }
 }
 

@@ -1,7 +1,7 @@
 # Oneiron Vault — mini-jeux entre potes autour de FFXIV
 
 On crée une room, on partage le lien (ou le code à 4 lettres) et c'est parti. **Le compte est facultatif** : un pseudo suffit pour jouer ; le compte (pseudo + mot de passe, sans e-mail) sert à garder son pseudo et sa photo de profil.
-Premier jeu : **Undercover FFXIV**. D'autres (Wordle, etc.) pourront s'ajouter facilement.
+Jeux : **Undercover FFXIV** (en room, entre potes) et **Eorzéadle** (solo, devine le perso du jour façon LoLdle).
 
 > Projet de fans, non affilié à Square Enix. Aucune image du jeu n'est utilisée.
 
@@ -33,6 +33,19 @@ npm start          # http://localhost:3000
 **Bots** : ils ont des noms de PNJ, un avatar par défaut et l'étiquette BOT. Ils écrivent un indice lié à leur mot secret après 1,5 à 3 s (liste `data/undercover-hints.json`, sinon un indice générique) et votent tout seuls (au hasard, avec un penchant pour les indices qui collent le moins à leur mot).
 
 Détails utiles : un jeton est gardé dans le navigateur, donc un rafraîchissement ou une coupure ramène au même joueur ; si l'hôte part, un autre joueur devient hôte ; un joueur qui arrive en pleine partie regarde et joue la suivante.
+
+## Eorzéadle (devine le perso)
+
+Page `/eorzeadle`, accessible depuis la carte de l'accueil. Jeu solo, sans room.
+- Tape un nom (autocomplétion), chaque essai ajoute une ligne : Genre, Race, Classes, Groupes, Région, Apparition.
+  Vert = juste, orange = en partie (même famille de race, une classe/un groupe en commun, même continent), rouge = faux.
+  Apparition : flèche ↑ si le perso cherché est plus récent (ARR < HW < SB < ShB < EW < DT), ↓ s'il est plus ancien.
+- Essais illimités, indice (première lettre) à partir de 5 essais, résultat à copier en emojis.
+- **Du jour** : même perso pour tout le monde, change à minuit (heure de Paris), progression gardée dans le navigateur ;
+  série et victoires enregistrées sur le compte si on est connecté (table privée `app.dle_stats`, voir `supabase/dle.sql`).
+- **Partie libre** : perso au hasard, rejouable. La cible voyage dans un jeton chiffré : le navigateur ne la connaît jamais.
+- Données : `data/ffxivdle-characters.json` (sources et règles dans `docs/ffxivdle-sources.md`, script `tools/research/build_dataset.py`).
+- Captures : `python3 docs/shoot_dle.py` (serveur local sur le port 3112).
 
 ## Comptes et photos de profil
 
