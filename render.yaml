@@ -1,7 +1,7 @@
 # Blueprint Render (optionnel) : "New > Blueprint" sur Render lit ce fichier.
 services:
   - type: web
-    name: taverne-deorzea
+    name: oneiron-vault
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev
