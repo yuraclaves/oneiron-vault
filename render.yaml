@@ -7,3 +7,12 @@ services:
     buildCommand: npm install --omit=dev
     startCommand: npm start
     healthCheckPath: /healthz
+    envVars: # valeurs saisies dans le tableau de bord Render (jamais dans le dépôt)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: APP_DB_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false

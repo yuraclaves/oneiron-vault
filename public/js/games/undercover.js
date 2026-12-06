@@ -1,6 +1,6 @@
-import { esc } from '../util.js';
+import { esc, avatar } from '../util.js';
 
-const ROLE = { civil: 'Civil', undercover: 'Undercover', mrwhite: 'Mr. White' };
+const ROLE = { civil: 'Civil', undercover: 'Undercover' };
 const tag = (role) => `<span class="tag ${role}">${ROLE[role] || ''}</span>`;
 const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
 
@@ -12,31 +12,42 @@ export default {
   },
 };
 
+function toursPicker(current, host, choices = [2, 3]) {
+  return `<div class="seg" role="radiogroup" aria-label="Nombre de tours">${choices
+    .map((t) => `<button type="button" role="radio" aria-checked="${t === current}" class="${t === current ? 'is-on' : ''}" ${host ? `data-act="game:config" data-tours="${t}"` : 'disabled'}>${t} tours</button>`)
+    .join('')}</div>`;
+}
+
 // ------------------------------------------------------------------ salon
 function lobby(g, ctx) {
   const n = ctx.room.players.filter((p) => p.connected).length;
-  const { undercovers, mrwhite } = g.config;
-  const civils = Math.max(0, n - undercovers - (mrwhite ? 1 : 0));
+  const bots = ctx.room.players.filter((p) => p.bot).length;
+  const { undercovers, tours } = g.config;
+  const civils = Math.max(0, n - undercovers);
   const host = ctx.isHost;
   return `
   <section class="panel">
-    <h2 class="panel-title">Undercover <small>${n} joueur${n > 1 ? 's' : ''} · ${g.wordPairs} paires de mots</small></h2>
-    <p class="muted">Tout le monde reçoit un mot proche, sauf les imposteurs. À toi de les démasquer… ou de te fondre dans la masse.</p>
+    <h2 class="panel-title">Undercover <small>${plural(n, 'joueur', 'joueurs')} · ${g.wordPairs} paires de mots</small></h2>
+    <p class="muted">Tout le monde reçoit un mot, sauf que les Undercover ont un mot voisin. Indices à tour de rôle, puis vote : démasque-les… ou fonds-toi dans la masse.</p>
     <div class="spacer"></div>
     <div class="setting">
       <div><b>Undercover</b><small>Reçoivent un mot voisin du vôtre</small></div>
       <div class="stepper">
-        <button type="button" data-act="game:config" data-undercovers="${undercovers - 1}" ${!host || undercovers <= 0 ? 'disabled' : ''} aria-label="Moins">−</button>
+        <button type="button" data-act="game:config" data-undercovers="${undercovers - 1}" ${!host || undercovers <= 1 ? 'disabled' : ''} aria-label="Moins">−</button>
         <output>${undercovers}</output>
         <button type="button" data-act="game:config" data-undercovers="${undercovers + 1}" ${!host || undercovers >= g.limits.maxImpostors ? 'disabled' : ''} aria-label="Plus">+</button>
       </div>
     </div>
     <div class="setting">
-      <div><b>Mr. White</b><small>N'a aucun mot, doit bluffer</small></div>
-      <button type="button" class="switch" role="switch" aria-checked="${mrwhite}" data-act="game:config" data-mrwhite="${!mrwhite}" ${host ? '' : 'disabled'} aria-label="Mr. White"></button>
+      <div><b>Tours d'indices</b><small>Par manche, avant chaque vote</small></div>
+      ${toursPicker(tours, host, g.tourChoices)}
+    </div>
+    <div class="setting">
+      <div><b>Bots</b><small>${bots ? `${plural(bots, 'bot', 'bots')} dans la room` : 'Pour tester seul ou compléter la table'}</small></div>
+      ${host ? `<button type="button" class="btn sm" data-act="add-bot">+ Ajouter un bot</button>` : `<span class="muted small">${bots}</span>`}
     </div>
     <p class="summary" style="margin-top:12px">
-      ${n >= 3 ? `Avec ${plural(n, 'joueur', 'joueurs')} : <b>${plural(civils, 'Civil', 'Civils')}</b>, <b>${plural(undercovers, 'Undercover', 'Undercover')}</b>${mrwhite ? ', <b>1 Mr. White</b>' : ''}.` : 'Il faut au moins 3 joueurs. Partage le lien !'}
+      ${n >= 3 ? `Avec ${plural(n, 'joueur', 'joueurs')} : <b>${plural(civils, 'Civil', 'Civils')}</b>, <b>${plural(undercovers, 'Undercover', 'Undercover')}</b>, ${tours} tours d'indices par manche.` : `Il faut au moins 3 joueurs. Partage le lien${host ? ' ou ajoute des bots' : ''} !`}
     </p>
     ${g.problem && n >= 3 ? `<p class="notice warn" style="margin-top:10px">${esc(g.problem)}</p>` : ''}
     <div class="btns">
@@ -49,11 +60,10 @@ function lobby(g, ctx) {
     <details class="rules">
       <summary>Rappel des règles</summary>
       <ol>
-        <li>Chaque joueur voit un mot en haut de son écran. Les Civils ont le même mot, les Undercover un mot voisin, Mr. White rien du tout.</li>
-        <li>À tour de rôle, donne un indice sur ton mot sans le dire. Tu peux l'écrire ici ou le dire sur Discord.</li>
-        <li>Ensuite, tout le monde vote pour éliminer un suspect. Son rôle est révélé.</li>
-        <li>Les Civils gagnent quand tous les imposteurs sont éliminés. Les imposteurs gagnent quand ils sont aussi nombreux que les Civils.</li>
-        <li>Mr. White éliminé a une dernière chance : deviner le mot des Civils.</li>
+        <li>Chaque joueur voit un mot en haut de son écran. Les Civils ont tous le même, les Undercover un mot voisin (ils ne savent pas qu'ils sont Undercover !).</li>
+        <li>Chacun écrit un indice sur son mot, à tour de rôle : joueur 1, 2, 3… puis on recommence, pendant ${tours} tours.</li>
+        <li>Ensuite, tout le monde vote en cliquant sur le joueur le plus suspect. Son rôle est révélé.</li>
+        <li>Les Civils gagnent quand tous les Undercover sont éliminés. Les Undercover gagnent quand ils sont aussi nombreux que les Civils.</li>
       </ol>
     </details>
   </section>`;
@@ -67,17 +77,13 @@ function guide(g, ctx) {
   switch (g.phase) {
     case 'clues': {
       const mine = g.turn.id === ctx.me.id;
-      step += ' · Indices';
-      what = mine ? 'À toi : donne un indice !' : `${esc(nm(g.turn.id))} donne son indice`;
+      step += ` · Tour ${g.turn.tour}/${g.tours}`;
+      what = mine ? 'À toi : écris ton indice !' : `${esc(nm(g.turn.id))} écrit son indice…`;
       break;
     }
     case 'vote':
       step += ' · Vote';
-      what = !g.me.isPlayer ? 'Les joueurs votent' : !g.me.alive ? 'Les autres votent' : g.vote.myVote ? 'Vote pris en compte (tu peux changer)' : 'Vote pour le joueur le plus suspect';
-      break;
-    case 'whiteGuess':
-      step += ' · Mr. White';
-      what = g.result.canGuess ? 'Devine le mot des Civils !' : 'Mr. White tente de deviner le mot…';
+      what = !g.vote.canVote ? 'Les joueurs votent' : g.vote.myVote ? 'Vote pris en compte (tu peux changer d\'avis)' : 'Clique sur le joueur le plus suspect';
       break;
     case 'result':
       step += ' · Résultat';
@@ -85,7 +91,7 @@ function guide(g, ctx) {
       break;
     case 'end':
       step = 'Fin de partie';
-      what = g.end.winner.side === 'civilians' ? 'Victoire des Civils' : 'Victoire des imposteurs';
+      what = g.end.winner.side === 'civilians' ? 'Victoire des Civils' : 'Victoire des Undercover';
       break;
   }
   return `<section class="panel tight"><div class="guide"><span class="step">${step}</span><span class="what">${what}</span></div></section>`;
@@ -97,14 +103,8 @@ function wordCard(g, ctx) {
     return `<section class="panel tight"><div class="wordcard"><div><span class="lbl">Spectateur</span><span class="word none">Tu rejoindras la prochaine partie.</span></div></div></section>`;
   }
   const hidden = ctx.ui.hideWord;
-  let body;
-  if (me.isWhite) {
-    body = `<span class="lbl">Tu es Mr. White</span><span class="word none">Tu n'as pas de mot : écoute les autres et bluffe.</span>`;
-  } else {
-    body = `<span class="lbl">${me.alive || g.phase === 'end' ? 'Ton mot' : 'Ton mot (tu es éliminé)'}</span><span class="word ${hidden ? 'hidden' : ''}">${hidden ? '••••••' : esc(me.word)}</span>`;
-  }
-  const toggle = me.isWhite ? '' : `<button class="btn sm ghost" data-act="toggle-word">${hidden ? 'Afficher' : 'Masquer'}</button>`;
-  return `<section class="panel tight"><div class="wordcard"><div>${body}</div>${toggle}</div></section>`;
+  const body = `<span class="lbl">${me.alive || g.phase === 'end' ? 'Ton mot' : 'Ton mot (tu es éliminé)'}</span><span class="word ${hidden ? 'hidden' : ''}">${hidden ? '••••••' : esc(me.word)}</span>`;
+  return `<section class="panel tight"><div class="wordcard"><div>${body}</div><button class="btn sm ghost" data-act="toggle-word">${hidden ? 'Afficher' : 'Masquer'}</button></div></section>`;
 }
 
 // ------------------------------------------------------------------ phases
@@ -112,47 +112,54 @@ function phase(g, ctx) {
   switch (g.phase) {
     case 'clues': return clues(g, ctx);
     case 'vote': return vote(g, ctx);
-    case 'whiteGuess':
     case 'result': return result(g, ctx);
     case 'end': return end(g, ctx);
     default: return '';
   }
 }
 
-function clueFor(g, id, round) {
-  return g.clues.find((c) => c.id === id && c.round === round);
+const playerOf = (g, id) => g.players.find((p) => p.id === id) || { id, name: '?' };
+
+/** Tableau des indices de la manche : une ligne par joueur (ordre de parole), une colonne par tour. */
+function clueBoard(g, ctx, { live }) {
+  const tours = g.tours;
+  const head = `<div class="cb-row cb-head"><span></span>${Array.from({ length: tours }, (_, i) => `<span class="${live && g.turn.tour === i + 1 ? 'on' : ''}">Tour ${i + 1}</span>`).join('')}</div>`;
+  const rows = g.order.map((id) => {
+    const p = playerOf(g, id);
+    const cells = [];
+    for (let t = 1; t <= tours; t++) {
+      const c = g.clues.find((x) => x.id === id && x.round === g.round && x.tour === t);
+      const now = live && g.turn.tour === t && g.turn.id === id;
+      let inner = '';
+      let cls = '';
+      if (c) { inner = c.text ? esc(c.text) : 'passé'; cls = c.text ? 'done' : 'skip'; }
+      else if (now) { inner = p.bot ? 'réfléchit…' : 'écrit…'; cls = 'now'; }
+      cells.push(`<span class="cb-cell ${cls}">${inner}</span>`);
+    }
+    const isNow = live && g.turn.id === id;
+    return `<div class="cb-row ${isNow ? 'is-now' : ''} ${p.connected === false ? 'is-off' : ''}">
+      <span class="cb-who">${avatar(p, 'sm')}<span class="nm">${esc(p.name)}</span>${p.bot ? '<span class="tag bot">Bot</span>' : ''}${id === ctx.me.id ? '<span class="tag dim">toi</span>' : ''}</span>${cells.join('')}</div>`;
+  }).join('');
+  return `<div class="clueboard" style="--tours:${tours}">${head}${rows}</div>`;
 }
 
 function clues(g, ctx) {
   const nm = ctx.nameOf;
+  const cur = playerOf(g, g.turn.id);
   const meTurn = g.turn.id === ctx.me.id;
-  const rows = g.order
-    .map((id, i) => {
-      const c = clueFor(g, id, g.round);
-      const state = i < g.turn.index ? 'done' : i === g.turn.index ? 'now' : 'later';
-      const text = c ? (c.text ? esc(c.text) : 'à l\'oral') : state === 'now' ? 'parle…' : '';
-      return `<li class="${state}"><span class="n">${i + 1}</span><span class="who">${esc(nm(id))}${id === ctx.me.id ? ' <span class="tag dim">toi</span>' : ''}</span><span class="clue ${c && !c.text ? 'oral' : ''}">${text}</span></li>`;
-    })
-    .join('');
-
   const form = meTurn
     ? `<form class="clue-form" data-form="game:clue" autocomplete="off">
          <input id="clue-input" name="text" type="text" maxlength="40" placeholder="Ton indice (un mot ou une courte phrase)" enterkeyhint="send">
          <button class="btn primary">Envoyer</button>
-       </form>
-       <div class="btns" style="margin-top:10px"><button class="btn sm ghost" data-act="game:next">Je l'ai dit à l'oral</button></div>`
+       </form>`
     : '';
-  const hostBtns = ctx.isHost
-    ? `<div class="btns">
-         ${!meTurn ? `<button class="btn sm ghost" data-act="game:next">Passer ${esc(nm(g.turn.id))}</button>` : ''}
-         <button class="btn sm ghost" data-act="game:skipToVote">Passer au vote</button>
-       </div>`
+  const hostSkip = ctx.isHost && !meTurn && !cur.bot && cur.connected === false
+    ? `<div class="btns"><button class="btn sm ghost" data-act="game:skip">Passer ${esc(nm(g.turn.id))} (déconnecté)</button></div>`
     : '';
-
   return `<section class="panel">
-    <h2 class="panel-title">Ordre de parole <small>donne ton indice sans dire ton mot</small></h2>
-    <ol class="order">${rows}</ol>
-    ${form}${hostBtns}
+    <h2 class="panel-title">Indices <small>manche ${g.round} · ${g.tours} tours</small></h2>
+    ${clueBoard(g, ctx, { live: true })}
+    ${form}${hostSkip}
     ${history(g, ctx)}
   </section>`;
 }
@@ -162,69 +169,58 @@ function history(g, ctx) {
   const nm = ctx.nameOf;
   let out = '';
   for (let r = 1; r < g.round; r++) {
-    const items = g.clues.filter((c) => c.round === r).map((c) => `<b>${esc(nm(c.id))}</b> : ${c.text ? esc(c.text) : '<i>oral</i>'}`);
+    const ids = [...new Set(g.clues.filter((c) => c.round === r).map((c) => c.id))];
+    const items = ids.map((id) => `<b>${esc(nm(id))}</b> : ${g.clues.filter((c) => c.round === r && c.id === id).map((c) => (c.text ? esc(c.text) : '<i>passé</i>')).join(', ')}`);
     if (items.length) out += `<h3>Manche ${r}</h3><p>${items.join(' · ')}</p>`;
   }
   return out ? `<details class="rules history" style="margin-top:14px"><summary>Indices des manches précédentes</summary><div style="padding:0 14px 12px">${out}</div></details>` : '';
 }
 
 function vote(g, ctx) {
-  const nm = ctx.nameOf;
   const v = g.vote;
-  const canVote = g.me.isPlayer && g.me.alive;
-  const items = v.candidates
-    .map((id) => {
-      const mine = v.myVote === id;
-      const self = id === ctx.me.id;
-      const inner = `<span>${esc(nm(id))}${self ? ' <span class="tag dim">toi</span>' : ''}</span><span class="check">${mine ? '✓ ton vote' : ''}</span>`;
-      if (!canVote || self) return `<li><div class="menu-item static ${self ? 'is-off' : ''}">${inner}</div></li>`;
-      return `<li><button class="menu-item ${mine ? 'is-on' : ''}" data-act="game:vote" data-target="${id}">${inner}</button></li>`;
-    })
-    .join('');
-  const voters = g.players.filter((p) => p.alive);
-  const chips = voters.map((p) => `<span class="chip ${v.voted.includes(p.id) ? 'ok' : ''}">${esc(p.name)} ${v.voted.includes(p.id) ? '✓' : '…'}</span>`).join('');
+  const tiles = v.candidates.map((id) => {
+    const p = playerOf(g, id);
+    const mine = v.myVote === id;
+    const self = id === ctx.me.id;
+    const voted = v.voted.includes(id);
+    const inner = `${avatar(p, 'xl')}<span class="vt-name">${esc(p.name)}</span>
+      <span class="vt-sub">${self ? 'toi' : p.bot ? 'bot' : ''}</span>
+      ${voted ? '<span class="vt-voted" title="a voté">✓</span>' : ''}
+      ${mine ? '<span class="vt-mine">Ton vote</span>' : ''}`;
+    if (!v.canVote || self) return `<li><div class="vote-tile ${self ? 'is-self' : ''}" aria-disabled="true">${inner}</div></li>`;
+    return `<li><button class="vote-tile ${mine ? 'is-on' : ''}" data-act="game:vote" data-target="${id}" aria-pressed="${mine}">${inner}</button></li>`;
+  }).join('');
+  const waiting = g.players.filter((p) => p.alive && !v.voted.includes(p.id) && p.connected).map((p) => esc(p.name));
   return `<section class="panel">
     <h2 class="panel-title">Vote <small>${v.voted.length}/${v.expected} ont voté</small></h2>
-    ${v.tie ? `<p class="notice" style="margin-bottom:12px">Égalité ! Nouveau vote entre ${v.tie.candidates.map((id) => esc(nm(id))).join(' et ')}.</p>` : ''}
-    <ul class="menu votes">${items}</ul>
-    <div class="voted-list">${chips}</div>
+    ${v.tie ? `<p class="notice" style="margin-bottom:12px">Égalité ! Nouveau vote entre ${v.tie.candidates.map((id) => esc(ctx.nameOf(id))).join(' et ')}.</p>` : ''}
+    <ul class="vote-grid">${tiles}</ul>
+    <p class="muted small" style="margin-top:12px">${waiting.length ? `En attente de : ${waiting.join(', ')}` : 'Tout le monde a voté.'}</p>
     ${ctx.isHost && v.voted.length ? `<div class="btns"><button class="btn sm ghost" data-act="game:closeVote">Clôturer le vote maintenant</button></div>` : ''}
+  </section>
+  <section class="panel">
+    <h2 class="panel-title">Indices de la manche</h2>
+    ${clueBoard(g, ctx, { live: false })}
   </section>`;
 }
 
 function result(g, ctx) {
   const nm = ctx.nameOf;
   const r = g.result;
+  const p = playerOf(g, r.id);
   const votes = r.votes.map((x) => `<li><b>${esc(nm(x.voter))}</b> → ${esc(nm(x.target))}</li>`).join('');
-  const word = r.role === 'mrwhite' ? 'n\'avait aucun mot' : `son mot : <b>${esc(r.word)}</b>`;
-  let extra = '';
-  if (r.pending) {
-    extra = r.canGuess
-      ? `<form class="clue-form" data-form="game:guess" autocomplete="off" style="margin-top:16px">
-           <input id="guess-input" name="text" type="text" maxlength="60" placeholder="Le mot des Civils est…" enterkeyhint="send">
-           <button class="btn primary">Deviner</button>
-         </form>`
-      : `<p class="muted center" style="margin-top:14px">Mr. White réfléchit au mot des Civils…</p>
-         ${ctx.isHost ? `<div class="btns" style="justify-content:center"><button class="btn sm ghost" data-act="game:skipGuess">Passer</button></div>` : ''}`;
-  } else if (r.guess) {
-    extra = r.guess.correct
-      ? `<p class="notice" style="margin-top:14px">Mr. White a répondu « ${esc(r.guess.text)} » : <b>c'est le bon mot !</b></p>`
-      : `<p class="notice" style="margin-top:14px">Mr. White ${r.guess.text ? `a répondu « ${esc(r.guess.text)} » : raté` : 'n\'a pas répondu'}.</p>`;
-  }
-  let next = '';
-  if (!r.pending) {
-    next = ctx.isHost
-      ? `<div class="btns" style="justify-content:center"><button class="btn primary" data-act="game:continue">${r.next === 'end' ? 'Voir le résultat' : 'Manche suivante'}</button></div>`
-      : `<p class="muted center" style="margin-top:14px">En attente de l'hôte…</p>`;
-  }
+  const next = ctx.isHost
+    ? `<div class="btns" style="justify-content:center"><button class="btn primary" data-act="game:continue">${r.next === 'end' ? 'Voir le résultat' : 'Manche suivante'}</button></div>`
+    : `<p class="muted center" style="margin-top:14px">En attente de l'hôte…</p>`;
   return `<section class="panel">
     <div class="reveal">
+      ${avatar(p, 'xl')}
       <div class="who">${esc(nm(r.id))}</div>
-      <p class="was">était ${tag(r.role)} · ${word}</p>
+      <p class="was">était ${tag(r.role)} · son mot : <b>${esc(r.word)}</b></p>
       ${r.random ? '<p class="small muted">Égalité persistante : tirage au sort.</p>' : ''}
     </div>
     <ul class="tally">${votes}</ul>
-    ${extra}${next}
+    ${next}
   </section>`;
 }
 
@@ -232,23 +228,18 @@ function end(g, ctx) {
   const nm = ctx.nameOf;
   const e = g.end;
   const civ = e.winner.side === 'civilians';
-  const why = civ
-    ? 'Tous les imposteurs ont été démasqués.'
-    : e.winner.reason === 'guess'
-      ? 'Mr. White a deviné le mot des Civils !'
-      : 'Les imposteurs sont aussi nombreux que les Civils.';
+  const why = civ ? 'Tous les Undercover ont été démasqués.' : 'Les Undercover sont aussi nombreux que les Civils.';
   const rows = e.roles
     .map((r) => {
-      const p = g.players.find((x) => x.id === r.id);
-      return `<tr><td>${p && p.left ? '<span class="muted">(parti)</span> ' : ''}${esc(nm(r.id))}${r.id === ctx.me.id ? ' <span class="tag dim">toi</span>' : ''}</td><td>${tag(r.role)}</td><td>${r.word ? esc(r.word) : '—'}</td></tr>`;
+      const p = playerOf(g, r.id);
+      return `<tr><td><span class="cell-who">${avatar(p, 'sm')}${p.left ? '<span class="muted">(parti)</span> ' : ''}${esc(nm(r.id))}${r.id === ctx.me.id ? ' <span class="tag dim">toi</span>' : ''}</span></td><td>${tag(r.role)}</td><td>${esc(r.word)}</td></tr>`;
     })
     .join('');
-  const hasU = g.composition.undercover > 0;
   return `<section class="panel">
-    <div class="win"><h2 class="${civ ? 'civilians' : 'impostors'}">${civ ? 'Les Civils gagnent' : 'Les imposteurs gagnent'}</h2><p>${why}</p></div>
+    <div class="win"><h2 class="${civ ? 'civilians' : 'impostors'}">${civ ? 'Les Civils gagnent' : 'Les Undercover gagnent'}</h2><p>${why}</p></div>
     <div class="words">
       <div class="wordcard"><span class="lbl">Mot des Civils</span><span class="word">${esc(e.civilWord)}</span></div>
-      <div class="wordcard"><span class="lbl">${hasU ? 'Mot des Undercover' : 'Mot des Undercover (aucun)'}</span><span class="word">${esc(e.undercoverWord)}</span></div>
+      <div class="wordcard"><span class="lbl">Mot des Undercover</span><span class="word">${esc(e.undercoverWord)}</span></div>
     </div>
     <hr class="sep">
     <table class="roles">${rows}</table>

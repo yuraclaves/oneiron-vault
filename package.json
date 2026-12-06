@@ -1,16 +1,19 @@
 {
-  "name": "taverne-deorzea",
+  "name": "oneiron-vault",
   "version": "0.1.0",
-  "description": "Mini-jeux multijoueur autour de FFXIV (Undercover en premier), sans compte.",
+  "description": "Oneiron Vault : mini-jeux multijoueur autour de FFXIV (Undercover en premier), comptes facultatifs.",
   "main": "server/index.js",
   "private": true,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
+    "bcryptjs": "2.4.3",
     "express": "^4.21.2",
     "socket.io": "^4.8.1"
   },

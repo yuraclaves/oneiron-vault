@@ -4,6 +4,8 @@ const path = require('path');
 const express = require('express');
 const { Server } = require('socket.io');
 const { RoomManager } = require('./rooms');
+const { createAccounts } = require('./accounts');
+const { storeFromEnv } = require('./store');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -12,9 +14,20 @@ function createApp(opts = {}) {
   const server = http.createServer(app);
   const io = new Server(server, { pingInterval: 10000, pingTimeout: 8000 });
   const manager = new RoomManager(io, opts);
+  const store = opts.store || storeFromEnv();
+  const accounts = createAccounts({
+    store,
+    sessionSecret: opts.sessionSecret || process.env.SESSION_SECRET,
+    secureCookies: opts.secureCookies ?? (process.env.NODE_ENV === 'production' || !!process.env.RENDER),
+    limits: opts.limits,
+    onUserChange: (u) => manager.updateUser(u),
+  });
 
   app.disable('x-powered-by');
-  app.get('/healthz', (req, res) => res.json({ ok: true, rooms: manager.rooms.size }));
+  app.set('trust proxy', 1);
+  app.get('/healthz', (req, res) => res.json({ ok: true, rooms: manager.rooms.size, store: store.kind }));
+  app.use('/api', accounts.router);
+  app.get('/avatar/:id', accounts.serveAvatar);
   app.get('/api/room/:code', (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.json(manager.publicInfo(req.params.code));
@@ -29,18 +42,31 @@ function createApp(opts = {}) {
     const reply = (ack, payload) => typeof ack === 'function' && ack(payload);
     const guard = (fn) => (data, ack) => {
       try {
-        fn(data && typeof data === 'object' ? data : {}, ack);
+        const r = fn(data && typeof data === 'object' ? data : {}, ack);
+        if (r && typeof r.catch === 'function') r.catch((e) => { console.error('[socket]', e); reply(ack, { ok: false, error: 'Erreur du serveur.' }); });
       } catch (e) {
         console.error('[socket]', e);
         reply(ack, { ok: false, error: 'Erreur du serveur.' });
       }
     };
 
-    socket.on('room:create', guard((d, ack) => reply(ack, manager.create(socket, d))));
-    socket.on('room:join', guard((d, ack) => reply(ack, manager.join(socket, d))));
+    // le compte (facultatif) est relu depuis le cookie de session à chaque création / entrée
+    const withUser = (fn) => guard(async (d, ack) => {
+      const user = await accounts.userFromCookieHeader(socket.handshake.headers.cookie);
+      try {
+        reply(ack, fn(d, user && accounts.publicUser(user)));
+      } catch (e) {
+        console.error('[socket]', e);
+        reply(ack, { ok: false, error: 'Erreur du serveur.' });
+      }
+    });
+    socket.on('room:create', withUser((d, user) => manager.create(socket, d, user)));
+    socket.on('room:join', withUser((d, user) => manager.join(socket, d, user)));
     socket.on('room:leave', guard((d, ack) => { manager.leave(socket); reply(ack, { ok: true }); }));
     socket.on('room:kick', guard((d, ack) => { const e = manager.kick(socket, d.id); reply(ack, e ? { ok: false, error: e } : { ok: true }); }));
     socket.on('room:transferHost', guard((d, ack) => { const e = manager.transferHost(socket, d.id); reply(ack, e ? { ok: false, error: e } : { ok: true }); }));
+    socket.on('room:addBot', guard((d, ack) => { const e = manager.addBot(socket); reply(ack, e ? { ok: false, error: e } : { ok: true }); }));
+    socket.on('room:removeBot', guard((d, ack) => { const e = manager.removeBot(socket, d.id); reply(ack, e ? { ok: false, error: e } : { ok: true }); }));
     socket.on('room:setGame', guard((d, ack) => { const e = manager.setGame(socket, d.gameId); reply(ack, e ? { ok: false, error: e } : { ok: true }); }));
     socket.on('game:action', guard((d, ack) => { const e = manager.gameAction(socket, d); reply(ack, e ? { ok: false, error: e } : { ok: true }); }));
     socket.on('disconnect', () => {
@@ -48,7 +74,7 @@ function createApp(opts = {}) {
     });
   });
 
-  return { app, server, io, manager };
+  return { app, server, io, manager, accounts, store };
 }
 
 function start(port = process.env.PORT || 3000, opts = {}) {
@@ -62,7 +88,7 @@ function start(port = process.env.PORT || 3000, opts = {}) {
 }
 
 if (require.main === module) {
-  start(process.env.PORT || 3000).then((ctx) => console.log(`Taverne d'Eorzéa → http://localhost:${ctx.port}`));
+  start(process.env.PORT || 3000).then((ctx) => console.log(`Oneiron Vault → http://localhost:${ctx.port} (comptes : ${ctx.store.kind})`));
 }
 
 module.exports = { createApp, start };

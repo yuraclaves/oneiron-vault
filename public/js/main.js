@@ -1,4 +1,4 @@
-import { esc } from './util.js';
+import { esc, avatar } from './util.js';
 import { gameUIs } from './games/index.js';
 
 /* global io */
@@ -6,7 +6,7 @@ const $app = document.getElementById('app');
 const $toast = document.getElementById('toast');
 const socket = io();
 
-// ------------------------------------------------------------------ stockage local (pas de compte : juste un jeton par room)
+// ------------------------------------------------------------------ stockage local (jeton par room ; le compte, facultatif, est un cookie httpOnly)
 const store = {
   get name() { return localStorage.getItem('tavern.name') || ''; },
   set name(v) { localStorage.setItem('tavern.name', v); },
@@ -25,7 +25,57 @@ const S = {
   room: null,
   offline: false,
   ui: { hideWord: false },
+  user: null, // compte connecté (facultatif) : { id, pseudo, avatar }
+  modal: null, // null | 'auth' | 'profile'
+  authTab: 'login',
+  modalError: null,
+  busy: false,
 };
+
+// ------------------------------------------------------------------ comptes (API REST du serveur)
+async function api(method, url, body, raw = false) {
+  try {
+    const res = await fetch(url, {
+      method,
+      credentials: 'same-origin',
+      headers: raw ? { 'content-type': body.type || 'application/octet-stream' } : body ? { 'content-type': 'application/json' } : {},
+      body: raw ? body : body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok && !data.error) data.error = 'Erreur ' + res.status;
+    return { ok: res.ok && data.ok !== false, ...data };
+  } catch {
+    return { ok: false, error: 'Connexion impossible.' };
+  }
+}
+async function loadMe() {
+  const r = await api('GET', '/api/me');
+  S.user = r.ok ? r.user : null;
+}
+/** Après connexion / déconnexion : la socket est relancée pour porter le nouveau cookie. */
+function refreshSocket() {
+  socket.disconnect();
+  socket.connect();
+}
+
+/** Recadre au carré (centre) et redimensionne à 256 px, en WEBP (ou JPEG si non supporté). */
+async function prepareAvatar(file) {
+  if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) throw new Error('Image JPG, PNG ou WEBP uniquement.');
+  if (file.size > 2 * 1024 * 1024) throw new Error('Image trop lourde (2 Mo max).');
+  const bmp = await createImageBitmap(file).catch(() => null);
+  if (!bmp) throw new Error('Image illisible.');
+  const side = Math.min(bmp.width, bmp.height);
+  const size = Math.min(256, side);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+  const toBlob = (type, q) => new Promise((r) => c.toBlob(r, type, q));
+  let blob = await toBlob('image/webp', 0.86);
+  if (!blob || blob.type !== 'image/webp') blob = await toBlob('image/jpeg', 0.88);
+  return blob;
+}
 
 const emit = (ev, data) => new Promise((resolve) => {
   let done = false;
@@ -113,26 +163,73 @@ function setHTML(html) {
   const active = document.activeElement;
   const keepFocus = active && active.id && $app.contains(active) && active.tagName === 'INPUT' ? { id: active.id, s: active.selectionStart, e: active.selectionEnd } : null;
   const vals = {};
-  $app.querySelectorAll('input[id]').forEach((i) => { vals[i.id] = i.value; });
+  $app.querySelectorAll('input[id]:not([type=file]):not([type=radio])').forEach((i) => { vals[i.id] = i.value; });
   $app.innerHTML = html;
   for (const [id, v] of Object.entries(vals)) {
     const el = document.getElementById(id);
-    if (el && el.tagName === 'INPUT') el.value = v;
+    if (el && el.tagName === 'INPUT' && el.type !== 'file') el.value = v;
   }
   if (keepFocus) {
     const el = document.getElementById(keepFocus.id);
     if (el) { el.focus(); try { el.setSelectionRange(keepFocus.s, keepFocus.e); } catch { /* ignore */ } }
   } else {
-    const auto = document.getElementById('clue-input') || document.getElementById('guess-input') || document.getElementById('auto-focus');
+    const auto = document.getElementById('clue-input') || document.getElementById('modal-focus') || document.getElementById('auto-focus');
     if (auto && !matchMedia('(pointer: coarse)').matches) auto.focus();
   }
 }
 
+function accountButton() {
+  return S.user
+    ? `<button class="acct" data-act="open-profile" title="Mon profil">${avatar(S.user, 'sm')}<span>${esc(S.user.pseudo)}</span></button>`
+    : `<button class="btn sm ghost" data-act="open-auth" data-tab="login">Connexion</button>`;
+}
+
 function shell(inner, right = '') {
   return `<header class="topbar">
-    <button class="brand" data-act="home" aria-label="Accueil"><i></i>Taverne d'Eorzéa</button>
-    <div class="topbar-right">${right}</div>
-  </header>${S.offline ? '<p class="banner-offline">Connexion perdue… tentative de reconnexion.</p>' : ''}${inner}`;
+    <button class="brand" data-act="home" aria-label="Accueil"><i></i>Oneiron Vault</button>
+    <div class="topbar-right">${right}${accountButton()}</div>
+  </header>${S.offline ? '<p class="banner-offline">Connexion perdue… tentative de reconnexion.</p>' : ''}${inner}${modalView()}`;
+}
+
+function modalView() {
+  if (!S.modal) return '';
+  const err = S.modalError ? `<p class="err">${esc(S.modalError)}</p>` : '';
+  let body;
+  if (S.modal === 'auth') {
+    const signup = S.authTab === 'signup';
+    body = `<h2 class="panel-title">${signup ? 'Créer un compte' : 'Connexion'}</h2>
+      <div class="seg block" role="tablist">
+        <button type="button" class="${!signup ? 'is-on' : ''}" data-act="auth-tab" data-tab="login">Connexion</button>
+        <button type="button" class="${signup ? 'is-on' : ''}" data-act="auth-tab" data-tab="signup">Inscription</button>
+      </div>
+      <form data-form="${signup ? 'signup' : 'login'}" class="stack" style="margin-top:14px">
+        <label class="field"><span>Pseudo</span><input id="modal-focus" name="pseudo" type="text" maxlength="16" autocomplete="username" value="${esc(S.user ? '' : store.name)}"></label>
+        <label class="field"><span>Mot de passe${signup ? ' (6 caractères min.)' : ''}</span><input id="auth-pwd" name="password" type="password" maxlength="72" autocomplete="${signup ? 'new-password' : 'current-password'}"></label>
+        <button class="btn primary block" ${S.busy ? 'disabled' : ''}>${signup ? 'Créer mon compte' : 'Se connecter'}</button>
+      </form>
+      ${err}
+      <p class="hint">Pas d'e-mail demandé. Le compte est facultatif : il sert à garder ton pseudo et ta photo de profil.</p>`;
+  } else {
+    const u = S.user;
+    body = `<h2 class="panel-title">Mon profil</h2>
+      <div class="profile-head">
+        ${avatar(u, 'xl')}
+        <div class="stack">
+          <label class="btn sm ${S.busy ? 'is-busy' : ''}">Changer la photo<input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <p class="hint">JPG, PNG ou WEBP, 2 Mo max. Recadrée en carré 256 px.</p>
+        </div>
+      </div>
+      <form data-form="profile" class="clue-form" autocomplete="off">
+        <input id="profile-pseudo" name="pseudo" type="text" maxlength="16" value="${esc(u.pseudo)}" aria-label="Pseudo">
+        <button class="btn primary" ${S.busy ? 'disabled' : ''}>Renommer</button>
+      </form>
+      ${err}
+      <div class="btns"><button class="btn sm ghost" data-act="logout">Se déconnecter</button><button class="link danger-link" data-act="delete-account">Supprimer mon compte</button></div>`;
+  }
+  return `<div class="modal-back" data-act="close-modal"></div>
+    <div class="modal" role="dialog" aria-modal="true"><section class="panel">
+      <button class="modal-x" data-act="close-modal" aria-label="Fermer">×</button>${body}
+    </section></div>`;
 }
 
 function render() {
@@ -153,12 +250,15 @@ function homeView() {
   const create = S.mode === 'create';
   const join = S.mode === 'join';
   return `<div class="home">
-    <div class="home-title"><h1>Taverne d'Eorzéa</h1><div class="orn"><i></i></div><p>Petits jeux entre potes, sans compte.</p></div>
+    <div class="home-title"><h1>Oneiron Vault</h1><div class="orn"><i></i></div></div>
     <section class="panel">
       <h2 class="panel-title">Qui es-tu ?</h2>
-      <label class="field"><span>Ton pseudo</span>
+      ${S.user
+        ? `<div class="me-card">${avatar(S.user, 'lg')}<div><b>${esc(S.user.pseudo)}</b><small>connecté avec ton compte</small></div><button class="btn sm ghost" data-act="open-profile">Profil</button></div>`
+        : `<div class="me-row">${avatar({ name: store.name || '?' }, 'lg')}<label class="field grow"><span>Ton pseudo</span>
         <input id="pseudo" type="text" maxlength="16" value="${esc(store.name)}" placeholder="Ex. Y'shtola" autocomplete="nickname" ${!S.mode ? 'autofocus' : ''}>
-      </label>
+      </label></div>
+      <p class="hint">Pas besoin de compte pour jouer. Envie d'une photo de profil ? <button class="link" data-act="open-auth" data-tab="signup">Créer un compte</button> ou <button class="link" data-act="open-auth" data-tab="login">se connecter</button>.</p>`}
       <div class="spacer"></div>
       <ul class="menu">
         <li><button class="menu-item ${create ? 'is-on' : ''}" data-act="mode-create">Créer une room <small>tu es l'hôte</small></button></li>
@@ -167,6 +267,11 @@ function homeView() {
       ${create ? `
         <form data-form="home-create" class="stack" style="margin-top:14px" autocomplete="off">
           <label class="field"><span>Mot de passe (facultatif)</span><input id="pwd-create" name="password" type="password" maxlength="32" placeholder="Laisse vide pour une room ouverte" autocomplete="new-password"></label>
+          <div class="field"><span>Tours d'indices par manche</span>
+            <div class="seg" role="radiogroup">
+              ${[2, 3].map((t) => `<label class="${(S.tours || 2) === t ? 'is-on' : ''}"><input type="radio" name="tours" value="${t}" ${(S.tours || 2) === t ? 'checked' : ''} data-act="pick-tours" data-tours="${t}" hidden>${t} tours</label>`).join('')}
+            </div>
+          </div>
           <button class="btn primary block">Créer la room</button>
         </form>` : ''}
       ${join ? `
@@ -205,7 +310,9 @@ function joinView() {
       <h2 class="panel-title">Rejoindre la room <small>${j.info.players} joueur${j.info.players > 1 ? 's' : ''} connecté${j.info.players > 1 ? 's' : ''}</small></h2>
       <div class="share" style="margin-bottom:16px"><span class="big">${esc(j.code)}</span>${j.info.hasPassword ? '<span class="lock">protégée par mot de passe</span>' : ''}</div>
       <form data-form="join" class="stack" autocomplete="off">
-        <label class="field"><span>Ton pseudo</span><input id="auto-focus" name="name" type="text" maxlength="16" value="${esc(store.name)}" placeholder="Ex. Y'shtola" autocomplete="nickname"></label>
+        ${S.user
+          ? `<div class="me-card">${avatar(S.user, 'lg')}<div><b>${esc(S.user.pseudo)}</b><small>tu entres avec ton compte</small></div></div>`
+          : `<label class="field"><span>Ton pseudo</span><input id="auto-focus" name="name" type="text" maxlength="16" value="${esc(store.name)}" placeholder="Ex. Y'shtola" autocomplete="nickname"></label>`}
         ${j.info.hasPassword ? `<label class="field"><span>Mot de passe</span><input id="pwd-join2" name="password" type="password" maxlength="32" autocomplete="off"></label>` : ''}
         <button class="btn primary block">Entrer</button>
         ${j.info.inProgress ? '<p class="hint">Une partie est en cours : tu regarderas celle-ci et tu joueras la suivante.</p>' : ''}
@@ -280,21 +387,24 @@ function roomView() {
 
 function playerItems(r, inGame, isHost) {
   const gp = new Map((r.game.players || []).map((p) => [p.id, p]));
-  const roles = { civil: 'Civil', undercover: 'Undercover', mrwhite: 'Mr. White' };
+  const roles = { civil: 'Civil', undercover: 'Undercover' };
   return r.players.map((p) => {
     const g = gp.get(p.id);
     const out = inGame && g && !g.alive;
     const tags = [
       p.isHost ? '<span class="tag">Hôte</span>' : '',
+      p.bot ? '<span class="tag bot">Bot</span>' : '',
       p.id === r.me.id ? '<span class="tag dim">Toi</span>' : '',
       inGame && !g ? '<span class="tag dim">Spectateur</span>' : '',
       g && g.left ? '<span class="tag dim">Parti</span>' : g && out && g.role ? `<span class="tag ${g.role}">${roles[g.role]}</span>` : '',
       g && g.role && g.alive ? `<span class="tag ${g.role}">${roles[g.role]}</span>` : '',
     ].join(' ');
     const acts = isHost && !inGame && p.id !== r.me.id
-      ? `<div class="acts"><button class="link" data-act="make-host" data-id="${p.id}" ${p.connected ? '' : 'disabled'}>Donner l'hôte</button><button class="link" data-act="kick" data-id="${p.id}">Expulser</button></div>`
+      ? p.bot
+        ? `<div class="acts"><button class="link" data-act="remove-bot" data-id="${p.id}">Retirer le bot</button></div>`
+        : `<div class="acts"><button class="link" data-act="make-host" data-id="${p.id}" ${p.connected ? '' : 'disabled'}>Donner l'hôte</button><button class="link" data-act="kick" data-id="${p.id}">Expulser</button></div>`
       : '';
-    return `<li class="${out ? 'out' : ''}"><span class="dot ${p.connected ? '' : 'off'}" title="${p.connected ? 'en ligne' : 'déconnecté'}"></span><span class="name">${esc(p.name)}</span>${tags}${acts}</li>`;
+    return `<li class="${out ? 'out' : ''}"><span class="av-wrap">${avatar(p, 'md')}<span class="dot ${p.connected ? '' : 'off'}" title="${p.connected ? 'en ligne' : 'déconnecté'}"></span></span><span class="name">${esc(p.name)}</span>${tags}${acts}</li>`;
   }).join('');
 }
 
@@ -321,6 +431,20 @@ async function onAct(act, el) {
     case 'mode-create': S.mode = S.mode === 'create' ? null : 'create'; S.error = null; keepPseudo(); render(); return;
     case 'mode-join': S.mode = S.mode === 'join' ? null : 'join'; S.error = null; keepPseudo(); render(); return;
     case 'toggle-word': S.ui.hideWord = !S.ui.hideWord; render(); return;
+    case 'pick-tours': S.tours = Number(d.tours) || 2; render(); return;
+    case 'add-bot': return errToast(await emit('room:addBot', {}));
+    case 'remove-bot': return errToast(await emit('room:removeBot', { id: d.id }));
+    case 'open-auth': keepPseudo(); S.modal = 'auth'; S.authTab = d.tab || 'login'; S.modalError = null; render(); return;
+    case 'auth-tab': S.authTab = d.tab; S.modalError = null; render(); return;
+    case 'open-profile': S.modal = 'profile'; S.modalError = null; render(); return;
+    case 'close-modal': S.modal = null; S.modalError = null; render(); return;
+    case 'logout':
+      await api('POST', '/api/auth/logout');
+      S.user = null; S.modal = null; refreshSocket(); toast('Déconnecté'); render(); return;
+    case 'delete-account':
+      if (!confirm('Supprimer définitivement ton compte et ta photo ?')) return;
+      { const r = await api('DELETE', '/api/me'); if (!r.ok) { S.modalError = r.error; render(); return; } }
+      S.user = null; S.modal = null; refreshSocket(); toast('Compte supprimé'); render(); return;
     case 'copy-link': return copy(`${location.origin}/room/${S.room.code}`, 'Lien copié');
     case 'copy-code': return copy(S.room.code, 'Code copié');
     case 'leave':
@@ -347,14 +471,33 @@ function errToast(res) {
 
 async function onSubmit(name, form) {
   const data = Object.fromEntries(new FormData(form).entries());
+  if (name === 'login' || name === 'signup') {
+    S.busy = true; S.modalError = null; render();
+    const r = await api('POST', name === 'login' ? '/api/auth/login' : '/api/auth/signup', { pseudo: data.pseudo, password: data.password });
+    S.busy = false;
+    if (!r.ok) { S.modalError = r.error; render(); return; }
+    S.user = r.user; S.modal = name === 'signup' ? 'profile' : null; store.name = r.user.pseudo;
+    refreshSocket();
+    toast(name === 'signup' ? 'Compte créé ! Ajoute une photo ?' : `Re-bonjour ${r.user.pseudo} !`);
+    render();
+    return;
+  }
+  if (name === 'profile') {
+    S.busy = true; S.modalError = null; render();
+    const r = await api('PATCH', '/api/me', { pseudo: data.pseudo });
+    S.busy = false;
+    if (!r.ok) { S.modalError = r.error; render(); return; }
+    S.user = r.user; store.name = r.user.pseudo; toast('Pseudo mis à jour (prochaine room)'); render();
+    return;
+  }
   if (name === 'home-create' || name === 'home-join') {
-    const pseudo = document.getElementById('pseudo').value.trim();
-    store.name = pseudo;
+    const pseudo = S.user ? S.user.pseudo : document.getElementById('pseudo').value.trim();
+    if (!S.user) store.name = pseudo;
     S.error = null;
     if (!pseudo) { S.error = 'Choisis d\'abord un pseudo.'; render(); return; }
     let res;
     if (name === 'home-create') {
-      res = await emit('room:create', { name: pseudo, password: data.password });
+      res = await emit('room:create', { name: pseudo, password: data.password, tours: Number(data.tours) || S.tours || 2 });
     } else {
       const code = (data.code || '').toUpperCase().replace(/[^A-Z]/g, '');
       S.joinCode = code;
@@ -367,8 +510,8 @@ async function onSubmit(name, form) {
     return;
   }
   if (name === 'join') {
-    const pseudo = (data.name || '').trim();
-    store.name = pseudo;
+    const pseudo = S.user ? S.user.pseudo : (data.name || '').trim();
+    if (!S.user) store.name = pseudo;
     const res = await emit('room:join', { code: S.join.code, name: pseudo, password: data.password });
     if (!res.ok) { S.join.error = res.error; render(); return; }
     store.setToken(res.code, res.token);
@@ -392,9 +535,23 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   onSubmit(form.dataset.form, form);
 });
+document.addEventListener('change', async (e) => {
+  if (e.target.id !== 'avatar-file' || !e.target.files || !e.target.files[0]) return;
+  S.busy = true; S.modalError = null; render();
+  try {
+    const blob = await prepareAvatar(e.target.files[0]);
+    const r = await api('PUT', '/api/me/avatar', blob, true);
+    if (!r.ok) throw new Error(r.error);
+    S.user = r.user; toast('Photo mise à jour');
+  } catch (err) {
+    S.modalError = err.message || 'Échec de l\'envoi.';
+  }
+  S.busy = false; render();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.modal) { S.modal = null; render(); } });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'pseudo') store.name = e.target.value.trim();
   if (e.target.classList && e.target.classList.contains('code')) e.target.value = e.target.value.toUpperCase().replace(/[^A-Za-z]/g, '');
 });
 
-route();
+loadMe().finally(route);

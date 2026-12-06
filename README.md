@@ -1,6 +1,6 @@
-# Taverne d'Eorzéa — jeux à la con autour de FFXIV
+# Oneiron Vault — mini-jeux entre potes autour de FFXIV
 
-Petit site de mini-jeux entre potes, **sans compte** : on crée une room, on partage le lien (ou le code à 4 lettres), chacun met son pseudo et c'est parti.
+On crée une room, on partage le lien (ou le code à 4 lettres) et c'est parti. **Le compte est facultatif** : un pseudo suffit pour jouer ; le compte (pseudo + mot de passe, sans e-mail) sert à garder son pseudo et sa photo de profil.
 Premier jeu : **Undercover FFXIV**. D'autres (Wordle, etc.) pourront s'ajouter facilement.
 
 > Projet de fans, non affilié à Square Enix. Aucune image du jeu n'est utilisée.
@@ -16,20 +16,39 @@ npm start          # http://localhost:3000
 
 - Autre port : `PORT=8080 npm start`
 - Tester sur le réseau local (téléphones, TV) : ouvre `http://<ip-de-ton-pc>:3000`.
-- Lancer les tests automatiques : `npm test` (des faux joueurs jouent des parties complètes).
+- Lancer les tests automatiques : `npm test` (des faux joueurs et des bots jouent des parties complètes, les comptes sont testés en mémoire).
+- Sans variables d'environnement, les comptes sont gardés **en mémoire** (perdus au redémarrage) : parfait pour développer.
 
 ## Comment on joue (Undercover)
 
-1. **Accueil** : écris ton pseudo, puis « Créer une room » (mot de passe facultatif) ou « Rejoindre une room » (code à 4 lettres).
-2. **Salon** : partage le lien `/room/ABCD` ou le code. L'hôte règle le nombre d'**Undercover** et active (ou non) **Mr. White**, puis lance. Il faut 3 joueurs minimum.
-3. **Ton mot** s'affiche en haut de l'écran pendant toute la partie (bouton « Masquer » si tu es en stream). Civils : même mot. Undercover : un mot proche. Mr. White : aucun mot, il le sait.
-4. **Indices** : l'ordre de parole est affiché. À ton tour, tape un indice (visible par tous) ou clique « Je l'ai dit à l'oral » si vous jouez sur Discord. L'hôte peut passer un joueur ou sauter au vote.
-5. **Vote** : chacun vote pour un suspect (modifiable tant que tout le monde n'a pas voté). Égalité : revote entre les ex æquo, puis tirage au sort.
-6. **Élimination** : le rôle est révélé. Si c'est Mr. White, il a une dernière chance de deviner le mot des Civils.
-7. **Victoire** : les Civils gagnent quand tous les imposteurs sont éliminés ; les imposteurs gagnent quand ils sont au moins aussi nombreux que les Civils (ou si Mr. White devine le mot).
+1. **Accueil** : écris ton pseudo (ou connecte-toi), puis « Créer une room » (mot de passe facultatif, **2 ou 3 tours d'indices**) ou « Rejoindre une room ».
+2. **Salon** : partage le lien `/room/ABCD` ou le code. L'hôte règle le nombre d'**Undercover** et de **tours**, peut **ajouter des bots**, puis lance. Il faut 3 joueurs minimum (bots compris : on peut tester seul avec 2 bots).
+3. **Ton mot** s'affiche en haut de l'écran pendant toute la partie (bouton « Masquer » si tu es en stream). Civils : même mot. Undercover : un mot proche.
+4. **Indices** : chacun écrit son indice à son tour — joueur 1, 2, 3… puis retour au joueur 1 — pendant N tours. Tous les indices restent affichés dans un tableau (une ligne par joueur, une colonne par tour). Un joueur déconnecté est passé automatiquement après 20 s (l'hôte peut le passer tout de suite).
+5. **Vote** : clique sur la tuile (avatar + pseudo) du joueur le plus suspect ; tu peux changer d'avis tant que tout le monde n'a pas voté. Égalité : revote entre les ex æquo, puis tirage au sort.
+6. **Élimination** : le rôle du joueur éliminé est révélé. Si la partie continue, nouvelle manche de N tours avec les survivants, puis nouveau vote.
+7. **Victoire** : les Civils gagnent quand tous les Undercover sont éliminés ; les Undercover gagnent quand ils sont au moins aussi nombreux que les Civils.
 8. **Rejouer** garde la room, les joueurs et les réglages (nouvelle paire de mots).
 
-Détails utiles : pas de compte (un jeton est gardé dans le navigateur, donc un rafraîchissement ou une coupure ramène au même joueur) ; si l'hôte part, un autre joueur devient hôte ; un joueur qui arrive en pleine partie regarde et joue la suivante ; un joueur déconnecté voit son tour passé automatiquement après 20 s.
+**Bots** : ils ont des noms de PNJ, un avatar par défaut et l'étiquette BOT. Ils écrivent un indice lié à leur mot secret après 1,5 à 3 s (liste `data/undercover-hints.json`, sinon un indice générique) et votent tout seuls (au hasard, avec un penchant pour les indices qui collent le moins à leur mot).
+
+Détails utiles : un jeton est gardé dans le navigateur, donc un rafraîchissement ou une coupure ramène au même joueur ; si l'hôte part, un autre joueur devient hôte ; un joueur qui arrive en pleine partie regarde et joue la suivante.
+
+## Comptes et photos de profil
+
+- Inscription / connexion : pseudo (unique, sans tenir compte des majuscules) + mot de passe (6 caractères min.). Mot de passe haché avec **bcrypt** sur notre serveur ; session = **cookie httpOnly signé** (30 jours). Connexions limitées (8 essais ratés / 15 min par pseudo, 30 par IP).
+- Photo : JPG, PNG ou WEBP de 2 Mo max, recadrée en carré et réduite à 256 px dans le navigateur, puis servie par `/avatar/<id>`.
+- Invités : avatar par défaut (silhouette de mog ou de chocobo sur un rond coloré).
+- Stockage en production : projet **Supabase** `oneiron-vault` (Francfort). Les tables sont dans un schéma privé `app` (RLS activée, aucune policy) ; le serveur passe uniquement par des fonctions `public.ov_*` qui exigent le secret serveur. Schéma : [`supabase/schema.sql`](supabase/schema.sql).
+
+Variables d'environnement (sur Render, jamais dans le dépôt) — voir `.env.example` :
+
+| Variable | Rôle |
+| --- | --- |
+| `SUPABASE_URL` | URL du projet Supabase |
+| `SUPABASE_KEY` | clé *publishable* du projet (ne donne accès à rien sans le secret) |
+| `APP_DB_SECRET` | secret serveur exigé par les fonctions `ov_*` (la base n'en garde que l'empreinte SHA-256) |
+| `SESSION_SECRET` | clé de signature des cookies de session |
 
 ## Modifier les mots
 
@@ -50,16 +69,20 @@ Les paires sont dans [`data/undercover-words.json`](data/undercover-words.json) 
 ```
 server/
   index.js            Express + Socket.IO (PORT, fichiers statiques, /healthz, /api/room/:code)
-  rooms.js            Rooms, joueurs, jetons, hôte, déconnexions (en mémoire)
+  rooms.js            Rooms, joueurs, bots, jetons, hôte, déconnexions (en mémoire)
+  accounts.js         Comptes : inscription, connexion, cookie signé, limite d'essais, avatars
+  store.js            Stockage des comptes : mémoire (dev/tests) ou Supabase (production)
   games/index.js      Registre des jeux côté serveur
   games/undercover.js Règles d'Undercover
 public/
   index.html, css/style.css, img/sil/, fonts/ (Lilita One + Nunito, hébergées ici)
   js/main.js          Accueil, salon, connexion temps réel
   js/games/           Interface de chaque jeu
-data/undercover-words.json
+data/undercover-words.json   paires de mots
+data/undercover-hints.json   indices liés à chaque mot (bots)
+supabase/schema.sql          schéma de la base des comptes
 test/undercover.test.js
-docs/shoot.py         captures d'écran de contrôle (Playwright)
+docs/shoot_v2.py             captures d'écran de contrôle (Playwright)
 ```
 
 ### Ajouter un jeu
@@ -73,7 +96,7 @@ docs/shoot.py         captures d'écran de contrôle (Playwright)
 2. Sur [render.com](https://render.com) : **New → Web Service** → connecte le dépôt.
 3. Réglages : *Runtime* Node · *Build Command* `npm install --omit=dev` · *Start Command* `npm start` · *Instance Type* **Free**.
    (Ou **New → Blueprint** : le fichier `render.yaml` fait tout ça.)
-4. Pas de variable à ajouter : Render fournit `PORT` tout seul. Les WebSockets fonctionnent sans réglage.
+4. Ajoute les variables `SUPABASE_URL`, `SUPABASE_KEY`, `APP_DB_SECRET`, `SESSION_SECRET` (sinon les comptes restent en mémoire). Render fournit `PORT` tout seul. Les WebSockets fonctionnent sans réglage.
 5. Une fois déployé, tu obtiens une URL `https://….onrender.com` à partager.
 
-À savoir sur l'offre gratuite : le service **s'endort après ~15 min sans visite** (le premier chargement peut prendre ~30-60 s) et les rooms vivent en mémoire, donc elles sont perdues si le service redémarre. Pour une soirée entre potes, ouvrez le site quelques minutes avant pour le réveiller.
+À savoir sur l'offre gratuite : le service **s'endort après ~15 min sans visite** (le premier chargement peut prendre ~30-60 s) et les rooms vivent en mémoire, donc elles sont perdues si le service redémarre (les comptes, eux, sont dans Supabase). Pour une soirée entre potes, ouvrez le site quelques minutes avant pour le réveiller.
