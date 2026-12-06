@@ -294,7 +294,7 @@ function homeView() {
         <li>
           <div class="game-card game-wordle is-soon">
             <span class="game-ribbon">Bientôt</span>
-            <span class="game-emblem" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i></span>
+            <span class="game-emblem" aria-hidden="true"></span>
             <span class="game-body"><b>Wordle FFXIV</b><small>Devine le mot FFXIV du jour</small></span>
           </div>
         </li>

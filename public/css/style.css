@@ -555,19 +555,7 @@ details.rules { background: #2c2085; }
           mask: var(--emblem) center / contain no-repeat;
 }
 .game-undercover { --accent: #ff86bd; --emblem: url(/img/sil/mog-b.svg); }
-.game-wordle { --accent: #5ee0f0; }
-.game-wordle .game-emblem::after { content: none; }
-/* grille 5 cases façon Wordle, en formes simples (pas d'image IA) */
-.game-wordle .game-emblem {
-  display: flex; align-items: center; justify-content: center; gap: 3px;
-  background: #3d6d8a;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.2);
-}
-.game-wordle .tile {
-  width: 8px; height: 11px; border-radius: 2px; background: #9ec9d8;
-}
-.game-wordle .tile:nth-child(2) { background: #ffd04d; }
-.game-wordle .tile:nth-child(4) { background: #6ee0a0; }
+.game-wordle { --accent: #5ee0f0; --emblem: url(/img/sil/chocobo-a.svg); }
 .game-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .game-body b {
   font-family: var(--font-title); font-weight: 400; font-size: 20px; letter-spacing: 0.02em; line-height: 1.1;
