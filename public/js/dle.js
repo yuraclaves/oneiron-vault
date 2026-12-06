@@ -187,6 +187,8 @@ export function createDle({ api, toast, copy, render, getUser }) {
   }
 
   // ------------------------------------------------------------------ vues
+  const MARK = { ok: '✓', part: '≈', no: '✗' };
+  const MARK_LAB = { ok: 'juste', part: 'en partie', no: 'faux' };
   function cell(c, k) {
     let v = Array.isArray(c.v) ? c.v.map(esc).join('<br>') : esc(c.v);
     let extra = '';
@@ -195,7 +197,7 @@ export function createDle({ api, toast, copy, render, getUser }) {
       v = `<b>${esc(c.v)}</b><small>${esc(full)}</small>`;
       if (c.dir) extra = `<i class="dle-arrow ${c.dir}" aria-label="${c.dir === 'up' ? 'plus récent' : 'plus ancien'}">${c.dir === 'up' ? '↑' : '↓'}</i>`;
     }
-    return `<span class="dle-cell s-${c.s}" role="cell">${extra}<span class="dle-v">${v}</span></span>`;
+    return `<span class="dle-cell s-${c.s}" role="cell"><i class="dle-mark" aria-label="${MARK_LAB[c.s]}">${MARK[c.s]}</i>${extra}<span class="dle-v">${v}</span></span>`;
   }
 
   function board() {
@@ -257,7 +259,7 @@ export function createDle({ api, toast, copy, render, getUser }) {
             <button type="button" class="${daily ? 'is-on' : ''}" data-act="dle-mode" data-mode="daily">Du jour</button>
             <button type="button" class="${!daily ? 'is-on' : ''}" data-act="dle-mode" data-mode="free">Partie libre</button>
           </div>
-          <p class="dle-lead">Devine le perso de FFXIV. Chaque essai colore les cases : <span class="lg s-ok">juste</span> <span class="lg s-part">en partie</span> <span class="lg s-no">faux</span></p>
+          <p class="dle-lead">Devine le perso de FFXIV. Chaque essai colore les cases : <span class="lg s-ok"><i class="dle-mark" aria-hidden="true">✓</i>juste</span> <span class="lg s-part"><i class="dle-mark" aria-hidden="true">≈</i>en partie</span> <span class="lg s-no"><i class="dle-mark" aria-hidden="true">✗</i>faux</span></p>
         </div>
         ${st.won ? '' : `<form data-form="dle-guess" class="dle-form" autocomplete="off">
           <div class="dle-input-wrap">

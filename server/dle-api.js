@@ -12,7 +12,7 @@ const dle = require('./games/dle');
 
 const MAX_GUESSES = 200;
 
-function createDleApi({ accounts, store, secret, now = () => new Date() }) {
+function createDleApi({ accounts, store, secret, now = () => new Date(), awardDle } = {}) {
   const router = express.Router();
   const json = express.json({ limit: '16kb' });
   const key = crypto.createHash('sha256').update('eorzeadle:' + secret).digest();
@@ -94,6 +94,10 @@ function createDleApi({ accounts, store, secret, now = () => new Date() }) {
         const stats = dle.applyWin(before, today, rows.length);
         if (!before || before.last !== today) await store.putDleStats(user.id, stats);
         out.stats = { ...stats, streak: dle.liveStreak(stats, today) };
+        if (awardDle) {
+          const sc = await awardDle(user.id, today, rows.length);
+          if (sc && sc.added) out.points = require('./scoring').dlePoints(rows.length);
+        }
       }
     }
     res.json(out);

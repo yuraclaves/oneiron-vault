@@ -47,6 +47,14 @@ Page `/eorzeadle`, accessible depuis la carte de l'accueil. Jeu solo, sans room.
 - Données : `data/ffxivdle-characters.json` (sources et règles dans `docs/ffxivdle-sources.md`, script `tools/research/build_dataset.py`).
 - Captures : `python3 docs/shoot_dle.py` (serveur local sur le port 3112).
 
+## Classement
+
+Panneau à droite de l'accueil (sous les menus sur mobile). Onglets **Cette semaine** (lundi–dimanche, heure de Paris) et **Total**, top 10, plus ta place si tu es connecté. Seuls les comptes apparaissent.
+Les règles (modifiables dans `data/scoring.json`) :
+- Undercover : +3 par victoire, +5 si tu gagnes en Undercover. Parties d'au moins 3 joueurs dont 2 humains (bots et invités ne marquent pas).
+- Eorzéadle du jour : 10 pts au 1er essai, −1 par essai en plus, minimum 1. Une fois par jour.
+Les points sont des événements dans la table privée `app.score_events` (voir `supabase/scores.sql`).
+
 ## Comptes et photos de profil
 
 - Inscription / connexion : pseudo (unique, sans tenir compte des majuscules) + mot de passe (6 caractères min.). Mot de passe haché avec **bcrypt** sur notre serveur ; session = **cookie httpOnly signé** (30 jours). Connexions limitées (8 essais ratés / 15 min par pseudo, 30 par IP).

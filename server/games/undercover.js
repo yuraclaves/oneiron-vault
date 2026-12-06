@@ -297,6 +297,12 @@ function finishGame(room, st, winner) {
   room.clearTimer('turn');
   st.phase = 'end';
   st.end = { winner };
+  if (st.awarded) return;
+  st.awarded = true;
+  const fn = room.opts && room.opts.onGameEnd;
+  if (typeof fn === 'function') {
+    Promise.resolve(fn(room, st, winner)).catch((e) => console.error('[score]', e.message));
+  }
 }
 
 function leaveGame(room, st, player) {

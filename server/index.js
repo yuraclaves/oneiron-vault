@@ -7,6 +7,7 @@ const { RoomManager } = require('./rooms');
 const { createAccounts } = require('./accounts');
 const { storeFromEnv } = require('./store');
 const { createDleApi } = require('./dle-api');
+const { createScoring } = require('./scoring');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -23,11 +24,14 @@ function createApp(opts = {}) {
     limits: opts.limits,
     onUserChange: (u) => manager.updateUser(u),
   });
+  const scoring = createScoring({ store, accounts, now: opts.now, cacheMs: opts.scoreCacheMs });
+  opts.onGameEnd = (room, st, winner) => scoring.awardUndercover(room, st, winner);
 
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.get('/healthz', (req, res) => res.json({ ok: true, rooms: manager.rooms.size, store: store.kind }));
-  app.use('/api/dle', createDleApi({ accounts, store, secret: opts.sessionSecret || process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'), now: opts.now }));
+  app.use('/api/dle', createDleApi({ accounts, store, secret: opts.sessionSecret || process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'), now: opts.now, awardDle: scoring.awardDle }));
+  app.use('/api/scores', scoring.router);
   app.use('/api', accounts.router);
   app.get('/avatar/:id', accounts.serveAvatar);
   app.get('/api/room/:code', (req, res) => {

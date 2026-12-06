@@ -13,6 +13,7 @@ class MemoryStore {
     this.users = new Map(); // id -> user (avec password_hash)
     this.avatars = new Map(); // id -> { mime, data: Buffer, updated_at }
     this.dle = new Map(); // id -> stats Eorzéadle
+    this.scores = []; // événements de points
   }
   pub(u) {
     return u && { id: u.id, pseudo: u.pseudo, avatar_url: u.avatar_url, created_at: u.created_at };
@@ -57,6 +58,7 @@ class MemoryStore {
   async deleteUser(id) {
     this.avatars.delete(id);
     this.dle.delete(id);
+    this.scores = this.scores.filter((e) => e.user_id !== id);
     return this.users.delete(id);
   }
   async getDleStats(id) {
@@ -67,6 +69,33 @@ class MemoryStore {
     if (!this.users.has(id)) return false;
     this.dle.set(id, JSON.parse(JSON.stringify(stats)));
     return true;
+  }
+  async addScoreEvent({ userId, game, points, day, meta }) {
+    if (!this.users.has(userId)) return { added: false };
+    if (game === 'dle' && this.scores.some((e) => e.user_id === userId && e.game === 'dle' && e.day === day)) {
+      return { added: false };
+    }
+    this.scores.push({
+      id: crypto.randomUUID(), user_id: userId, game, points, day, meta: meta || {},
+      created_at: new Date().toISOString(),
+    });
+    return { added: true };
+  }
+  async scoreBoard({ from, to } = {}) {
+    const sum = new Map();
+    for (const e of this.scores) {
+      if (from && e.day < from) continue;
+      if (to && e.day >= to) continue;
+      sum.set(e.user_id, (sum.get(e.user_id) || 0) + e.points);
+    }
+    const rows = [];
+    for (const [id, points] of sum) {
+      const u = this.users.get(id);
+      if (!u) continue;
+      rows.push({ id, pseudo: u.pseudo, avatar_url: u.avatar_url, points });
+    }
+    rows.sort((a, b) => b.points - a.points || a.pseudo.localeCompare(b.pseudo, 'fr'));
+    return rows;
   }
 }
 
@@ -114,6 +143,15 @@ class SupabaseStore {
   }
   putDleStats(id, stats) {
     return this.rpc('ov_dle_put', { p_id: id, p_data: stats });
+  }
+  async addScoreEvent({ userId, game, points, day, meta }) {
+    const r = await this.rpc('ov_score_add', { p_id: userId, p_game: game, p_points: points, p_day: day, p_meta: meta || {} });
+    if (r && r.error) throw new Error(r.error);
+    return r && typeof r.added === 'boolean' ? r : { added: !!r };
+  }
+  async scoreBoard({ from, to } = {}) {
+    const r = await this.rpc('ov_score_board', { p_from: from || null, p_to: to || null });
+    return Array.isArray(r) ? r : [];
   }
 }
 

@@ -31,6 +31,8 @@ const S = {
   authTab: 'login',
   modalError: null,
   busy: false,
+  boardPeriod: 'week', // week | total
+  board: null,
 };
 
 // ------------------------------------------------------------------ comptes (API REST du serveur)
@@ -52,6 +54,16 @@ async function api(method, url, body, raw = false) {
 async function loadMe() {
   const r = await api('GET', '/api/me');
   S.user = r.ok ? r.user : null;
+}
+function frShort(iso) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+async function loadBoard() {
+  const period = S.boardPeriod || 'week';
+  const r = await api('GET', '/api/scores?period=' + period);
+  S.board = r.ok ? r : { entries: [], period, error: r.error };
+  if (S.screen === 'home') render();
 }
 /** Après connexion / déconnexion : la socket est relancée pour porter le nouveau cookie. */
 function refreshSocket() {
@@ -112,6 +124,7 @@ async function route() {
     if (S.room) leaveRoomLocal(true);
     S.screen = 'home';
     render();
+    loadBoard();
     return;
   }
   await openRoom(m[1].toUpperCase());
@@ -262,6 +275,8 @@ function homeView() {
   const join = S.mode === 'join';
   return `<div class="home">
     <div class="home-title"><h1>Oneiron Vault</h1><div class="orn"><i></i></div></div>
+    <div class="home-cols">
+    <div class="home-main">
     <section class="panel">
       <h2 class="panel-title">Qui es-tu ?</h2>
       ${S.user
@@ -310,7 +325,57 @@ function homeView() {
         </li>
       </ul>
     </section>
+    </div>
+    ${boardView()}
+    </div>
   </div>`;
+}
+
+function boardRow(r, meId) {
+  const medal = r.rank <= 3 ? ' r' + r.rank : '';
+  const mine = meId && r.id === meId ? ' is-me' : '';
+  return `<li class="board-row${medal}${mine}">
+    <span class="board-rank">${r.rank}</span>
+    ${avatar({ name: r.pseudo, avatar: r.avatar }, 'sm')}
+    <span class="board-name">${esc(r.pseudo)}</span>
+    <span class="board-pts">${r.points}<small>pts</small></span>
+  </li>`;
+}
+
+function boardView() {
+  const b = S.board || { entries: [], period: S.boardPeriod || 'week' };
+  const period = S.boardPeriod || 'week';
+  const entries = b.entries || [];
+  const me = b.me;
+  const meId = S.user && S.user.id;
+  const tip = esc(b.rulesText || 'Les points se gagnent en partie (Undercover) et à Eorzéadle du jour.');
+  const rows = entries.length
+    ? entries.map((r) => boardRow(r, meId)).join('')
+    : `<li class="board-empty">${S.board ? (period === 'week' ? 'Personne n\'a encore de points cette semaine.' : 'Personne n\'a encore de points.') : 'Chargement…'}</li>`;
+  let foot = '';
+  if (!S.user) {
+    foot = '<p class="hint">Crée un compte pour apparaître au classement</p>';
+  } else if (me && me.rank && !me.inTop) {
+    foot = `<ol class="board-list board-me">${boardRow(me, meId)}</ol>`;
+  } else if (me && !me.rank) {
+    foot = '<p class="hint">Pas encore de points — joue pour apparaître ici.</p>';
+  }
+  let range = '';
+  if (period === 'week' && b.from && b.to) {
+    const [y, m, d] = b.to.split('-').map(Number);
+    const endIso = new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+    range = `<p class="board-range">${esc(frShort(b.from))} – ${esc(frShort(endIso))}</p>`;
+  }
+  return `<aside class="home-board"><section class="panel board-panel">
+    <h2 class="panel-title">Classement<button type="button" class="board-q" data-tip="${tip}" aria-label="Règles du classement">?</button></h2>
+    <div class="seg block" role="tablist">
+      <button type="button" class="${period === 'week' ? 'is-on' : ''}" data-act="board-period" data-period="week">Cette semaine</button>
+      <button type="button" class="${period === 'total' ? 'is-on' : ''}" data-act="board-period" data-period="total">Total</button>
+    </div>
+    ${range}
+    <ol class="board-list">${rows}</ol>
+    ${foot}
+  </section></aside>`;
 }
 
 function joinView() {
@@ -440,7 +505,12 @@ async function onAct(act, el) {
   switch (act) {
     case 'home':
       if (S.room) leaveRoomLocal(true);
-      S.screen = 'home'; S.mode = null; S.error = null; go('/'); render(); return;
+      S.screen = 'home'; S.mode = null; S.error = null; go('/'); render(); loadBoard(); return;
+    case 'board-period':
+      S.boardPeriod = d.period === 'total' ? 'total' : 'week';
+      S.board = null;
+      render();
+      return loadBoard();
     case 'open-dle': S.mode = null; S.error = null; go('/eorzeadle'); return route();
     case 'mode-create': S.mode = S.mode === 'create' ? null : 'create'; S.error = null; keepPseudo(); render(); return;
     case 'mode-join': S.mode = S.mode === 'join' ? null : 'join'; S.error = null; keepPseudo(); render(); return;
@@ -454,11 +524,11 @@ async function onAct(act, el) {
     case 'close-modal': S.modal = null; S.modalError = null; render(); return;
     case 'logout':
       await api('POST', '/api/auth/logout');
-      S.user = null; S.modal = null; refreshSocket(); toast('Déconnecté'); render(); if (S.screen === 'dle') dle.refreshStats(); return;
+      S.user = null; S.modal = null; refreshSocket(); toast('Déconnecté'); render(); if (S.screen === 'dle') dle.refreshStats(); loadBoard(); return;
     case 'delete-account':
       if (!confirm('Supprimer définitivement ton compte et ta photo ?')) return;
       { const r = await api('DELETE', '/api/me'); if (!r.ok) { S.modalError = r.error; render(); return; } }
-      S.user = null; S.modal = null; refreshSocket(); toast('Compte supprimé'); render(); return;
+      S.user = null; S.modal = null; refreshSocket(); toast('Compte supprimé'); render(); loadBoard(); return;
     case 'copy-link': return copy(`${location.origin}/room/${S.room.code}`, 'Lien copié');
     case 'copy-code': return copy(S.room.code, 'Code copié');
     case 'leave':
@@ -494,6 +564,7 @@ async function onSubmit(name, form) {
     S.user = r.user; S.modal = name === 'signup' ? 'profile' : null; store.name = r.user.pseudo;
     refreshSocket();
     if (S.screen === 'dle') dle.refreshStats();
+    loadBoard();
     toast(name === 'signup' ? 'Compte créé ! Ajoute une photo ?' : `Re-bonjour ${r.user.pseudo} !`);
     render();
     return;

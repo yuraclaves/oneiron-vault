@@ -1,0 +1,13 @@
+{
+  "undercover": {
+    "minPlayers": 3,
+    "minHumans": 2,
+    "win": 3,
+    "winAsUndercover": 5
+  },
+  "dle": {
+    "firstGuess": 10,
+    "perExtraGuess": 1,
+    "min": 1
+  }
+}
