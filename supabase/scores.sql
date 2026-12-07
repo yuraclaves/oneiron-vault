@@ -2,7 +2,7 @@
 create table if not exists app.score_events (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references app.users(id) on delete cascade,
-  game text not null check (game in ('undercover', 'dle')),
+  game text not null check (game in ('undercover', 'dle', 'blindtest')),
   points int not null check (points > 0 and points <= 20),
   day date not null,
   meta jsonb not null default '{}'::jsonb,

@@ -6,13 +6,12 @@
  *  3. créer public/js/games/<id>.js et l'enregistrer dans public/js/games/index.js
  */
 const undercover = require('./undercover');
+const blindtest = require('./blindtest');
 
-const games = { [undercover.id]: undercover };
+const games = { [undercover.id]: undercover, [blindtest.id]: blindtest };
 
 // Jeux annoncés dans le salon mais pas encore disponibles.
-const comingSoon = [
-  { id: 'wordle', name: 'Wordle FFXIV', description: 'Devine le mot du jour (bientôt)' },
-];
+const comingSoon = [];
 
 function listForClient() {
   return [

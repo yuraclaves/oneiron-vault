@@ -25,7 +25,9 @@ function createApp(opts = {}) {
     onUserChange: (u) => manager.updateUser(u),
   });
   const scoring = createScoring({ store, accounts, now: opts.now, cacheMs: opts.scoreCacheMs });
-  opts.onGameEnd = (room, st, winner) => scoring.awardUndercover(room, st, winner);
+  // les rooms lisent manager.opts (copie faite à la construction) : on y branche l'attribution des points
+  manager.opts.onGameEnd = (room, st, winner) => scoring.awardUndercover(room, st, winner);
+  manager.opts.onBlindtestEnd = (room, st) => scoring.awardBlindtest(room, st);
 
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -34,6 +36,11 @@ function createApp(opts = {}) {
   app.use('/api/scores', scoring.router);
   app.use('/api', accounts.router);
   app.get('/avatar/:id', accounts.serveAvatar);
+  const blindtestTracks = require('./games/blindtest').publicTracks();
+  app.get('/api/blindtest/tracks', (req, res) => {
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.json(blindtestTracks);
+  });
   app.get('/api/room/:code', (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.json(manager.publicInfo(req.params.code));

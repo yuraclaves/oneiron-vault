@@ -35,6 +35,28 @@ function undercoverAwards(players, winnerSide) {
   return out;
 }
 
+/**
+ * Points d'une partie de Blind test : +win pour le ou les premiers (ex æquo compris, score > 0),
+ * seulement avec au moins minHumans humains et minSongs musiques jouées. Bots et invités ne marquent pas.
+ * players : { id, userId, bot, score }
+ */
+function blindtestAwards(players, songsPlayed) {
+  const R = SCORING.blindtest;
+  const list = Array.isArray(players) ? players : [];
+  if (!R || (Number(songsPlayed) || 0) < R.minSongs) return [];
+  if (list.filter((p) => !p.bot).length < R.minHumans) return [];
+  const top = Math.max(0, ...list.map((p) => p.score || 0));
+  if (top <= 0) return [];
+  const seen = new Set();
+  const out = [];
+  for (const p of list) {
+    if (p.bot || !p.userId || (p.score || 0) !== top || seen.has(p.userId)) continue;
+    seen.add(p.userId);
+    out.push({ userId: p.userId, points: R.win, score: top });
+  }
+  return out;
+}
+
 function addDays(iso, n) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
@@ -48,8 +70,9 @@ function weekRange(date) {
 }
 
 function rulesText() {
-  const u = SCORING.undercover, d = SCORING.dle;
-  return `Undercover : +${u.win} par victoire, +${u.winAsUndercover} si tu gagnes en Undercover. Seulement les parties d'au moins ${u.minPlayers} joueurs dont ${u.minHumans} humains (bots et invités ne marquent pas). Eorzéadle du jour : ${d.firstGuess} pts au 1er essai, −${d.perExtraGuess} par essai en plus, minimum ${d.min}. Une fois par jour. Cette semaine : lundi–dimanche, heure de Paris.`;
+  const u = SCORING.undercover, d = SCORING.dle, b = SCORING.blindtest;
+  const bt = b ? ` Blind test : +${b.win} pour la 1re place (ex æquo compris), parties d'au moins ${b.minSongs} musiques avec ${b.minHumans} humains.` : '';
+  return `Undercover : +${u.win} par victoire, +${u.winAsUndercover} si tu gagnes en Undercover. Seulement les parties d'au moins ${u.minPlayers} joueurs dont ${u.minHumans} humains (bots et invités ne marquent pas).${bt} Eorzéadle du jour : ${d.firstGuess} pts au 1er essai, −${d.perExtraGuess} par essai en plus, minimum ${d.min}. Une fois par jour. Cette semaine : lundi–dimanche, heure de Paris.`;
 }
 
 function rankRows(rows) {
@@ -82,6 +105,20 @@ function createScoring({ store, accounts, now = () => new Date(), cacheMs = 1500
     const day = parisDate(now());
     for (const a of awards) {
       try { await add(a.userId, 'undercover', a.points, day, { role: a.role, side: winner.side }); }
+      catch (e) { console.error('[score]', e.message); }
+    }
+  }
+
+  async function awardBlindtest(room, st) {
+    const players = (st.participants || []).map((id) => {
+      const p = room.players.get(id) || {};
+      return { id, userId: p.userId || null, bot: !!p.bot, score: (st.scores && st.scores[id]) || 0 };
+    });
+    const played = st.history ? st.history.length : 0;
+    const awards = blindtestAwards(players, played);
+    const day = parisDate(now());
+    for (const a of awards) {
+      try { await add(a.userId, 'blindtest', a.points, day, { score: a.score, songs: played }); }
       catch (e) { console.error('[score]', e.message); }
     }
   }
@@ -123,7 +160,7 @@ function createScoring({ store, accounts, now = () => new Date(), cacheMs = 1500
     });
   });
 
-  return { router, awardDle, awardUndercover, invalidate, board, add };
+  return { router, awardDle, awardUndercover, awardBlindtest, invalidate, board, add };
 }
 
-module.exports = { SCORING, dlePoints, undercoverAwards, weekRange, addDays, rulesText, createScoring };
+module.exports = { SCORING, dlePoints, undercoverAwards, blindtestAwards, weekRange, addDays, rulesText, createScoring };

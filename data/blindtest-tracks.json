@@ -1,0 +1,1366 @@
+{
+ "_about": "Musiques du Blind test. yt = identifiant de vidéo YouTube (lecture intégrée uniquement, rien n'est hébergé). Vérifié le 2026-12-07 : vidéo publique, intégrable (playable_in_embed) et oEmbed 200. Sources : chaînes officielles 'Masayoshi Soken - Topic' (distribuée par Square Enix), 'SQUARE ENIX MUSIC Channel', '【公式】植松伸夫TV'. Titres anglais officiels (Final Fantasy Wiki).",
+ "expansions": [
+  {
+   "id": "arr",
+   "short": "ARR",
+   "name": "A Realm Reborn",
+   "patch": "2.x"
+  },
+  {
+   "id": "hw",
+   "short": "HW",
+   "name": "Heavensward",
+   "patch": "3.x"
+  },
+  {
+   "id": "sb",
+   "short": "SB",
+   "name": "Stormblood",
+   "patch": "4.x"
+  },
+  {
+   "id": "shb",
+   "short": "ShB",
+   "name": "Shadowbringers",
+   "patch": "5.x"
+  },
+  {
+   "id": "ew",
+   "short": "EW",
+   "name": "Endwalker",
+   "patch": "6.x"
+  },
+  {
+   "id": "dt",
+   "short": "DT",
+   "name": "Dawntrail",
+   "patch": "7.x"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "arr-prelude-discoveries",
+   "exp": "arr",
+   "title": "Prelude – Discoveries",
+   "context": "Création de personnage",
+   "yt": "KkNNM0uM1N8",
+   "duration": 631,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-answers",
+   "exp": "arr",
+   "title": "Answers",
+   "context": "Thème de la 1.0 et de la Calamité",
+   "yt": "98XSpU9fhkE",
+   "duration": 429,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "arr-torn-from-the-heavens",
+   "exp": "arr",
+   "title": "Torn from the Heavens",
+   "context": "Combats de FATE et rangs S",
+   "yt": "QK-kOJs3aso",
+   "duration": 312,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-a-new-hope",
+   "exp": "arr",
+   "title": "A New Hope",
+   "context": "Ul'dah (jour)",
+   "yt": "rF4t-x8xN3E",
+   "duration": 684,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-i-am-the-sea",
+   "exp": "arr",
+   "title": "I Am the Sea",
+   "context": "Limsa Lominsa (jour)",
+   "yt": "B-tDrYUaAns",
+   "duration": 839,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-wailers-and-waterwheels",
+   "exp": "arr",
+   "title": "Wailers and Waterwheels",
+   "context": "Gridania (jour)",
+   "yt": "5N5Zjgh0AwA",
+   "duration": 687,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-dance-of-the-fireflies",
+   "exp": "arr",
+   "title": "Dance of the Fireflies",
+   "context": "Gridania (nuit)",
+   "yt": "gCu9Vq2TbUE",
+   "duration": 264,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-on-westerly-winds",
+   "exp": "arr",
+   "title": "On Westerly Winds",
+   "context": "Noscea (zones)",
+   "yt": "M69fgk13Dg0",
+   "duration": 319,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-the-waking-sands",
+   "exp": "arr",
+   "title": "The Waking Sands",
+   "context": "Refuge des Sables",
+   "yt": "GzkVQxK0Q88",
+   "duration": 251,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-primal-judgment",
+   "exp": "arr",
+   "title": "Primal Judgment",
+   "context": "Combat contre Ifrit",
+   "yt": "r1qPdyG_kX8",
+   "duration": 186,
+   "source": "【公式】植松伸夫TV"
+  },
+  {
+   "id": "arr-under-the-weight",
+   "exp": "arr",
+   "title": "Under the Weight",
+   "context": "Combat contre Titan",
+   "yt": "6PGrJczAO-A",
+   "duration": 695,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-fallen-angel",
+   "exp": "arr",
+   "title": "Fallen Angel",
+   "context": "Combat contre Garuda",
+   "yt": "_9EYQ6brwpo",
+   "duration": 271,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-thunderer",
+   "exp": "arr",
+   "title": "Thunderer",
+   "context": "Lahabrea, Twintania",
+   "yt": "wCK7jLGcN7I",
+   "duration": 304,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-ultima",
+   "exp": "arr",
+   "title": "Ultima",
+   "context": "Combat contre Ultima Weapon",
+   "yt": "K-9c17fbTxY",
+   "duration": 430,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-through-the-maelstrom",
+   "exp": "arr",
+   "title": "Through the Maelstrom",
+   "context": "Combat contre Léviathan",
+   "yt": "RGoiFB5SxWI",
+   "duration": 449,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-thunder-rolls",
+   "exp": "arr",
+   "title": "Thunder Rolls",
+   "context": "Combat contre Ramuh",
+   "yt": "Rn8bylpP65c",
+   "duration": 638,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-oblivion",
+   "exp": "arr",
+   "title": "Oblivion",
+   "context": "Combat contre Shiva",
+   "yt": "NdZVse2WKns",
+   "duration": 480,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-rise-of-the-white-raven",
+   "exp": "arr",
+   "title": "Rise of the White Raven",
+   "context": "Nael deus Darnus (Bahamut)",
+   "yt": "ELkj96pZJGc",
+   "duration": 185,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-from-the-ashes",
+   "exp": "arr",
+   "title": "From the Ashes",
+   "context": "Combat contre Phénix",
+   "yt": "VwbL29gmZP8",
+   "duration": 386,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-battle-on-the-big-bridge",
+   "exp": "arr",
+   "title": "Battle on the Big Bridge",
+   "context": "Combat contre Gilgamesh",
+   "yt": "MJVuXfpns4I",
+   "duration": 266,
+   "source": "【公式】植松伸夫TV"
+  },
+  {
+   "id": "arr-good-king-moggle-mog-xii",
+   "exp": "arr",
+   "title": "Good King Moggle Mog XII",
+   "context": "Combat contre le roi Mog",
+   "yt": "8SwPB2-NAVg",
+   "duration": 194,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-four-sided-circle",
+   "exp": "arr",
+   "title": "Four-sided Circle",
+   "context": "Gold Saucer",
+   "yt": "kPTE2UusEIA",
+   "duration": 251,
+   "source": "【公式】植松伸夫TV"
+  },
+  {
+   "id": "arr-agent-of-inquiry",
+   "exp": "arr",
+   "title": "Agent of Inquiry",
+   "context": "Hildibrand",
+   "yt": "xNEKvweJ_zk",
+   "duration": 105,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-eorzea-de-chocobo",
+   "exp": "arr",
+   "title": "Eorzea de Chocobo",
+   "context": "Chocobo de compagnie",
+   "yt": "ayazprlxbyk",
+   "duration": 153,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "arr-hubris",
+   "exp": "arr",
+   "title": "Hubris",
+   "context": "Tour de Cristal",
+   "yt": "Uc2X1WW8u9Q",
+   "duration": 353,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-heavensward",
+   "exp": "hw",
+   "title": "Heavensward",
+   "context": "Thème principal de Heavensward",
+   "yt": "FjOXeanXTcQ",
+   "duration": 259,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-dragonsong",
+   "exp": "hw",
+   "title": "Dragonsong",
+   "context": "Générique de fin 3.0",
+   "yt": "1V3eW5MKfAQ",
+   "duration": 342,
+   "source": "【公式】植松伸夫TV"
+  },
+  {
+   "id": "hw-solid",
+   "exp": "hw",
+   "title": "Solid",
+   "context": "Ishgard, l'Assise (jour)",
+   "yt": "AVpztv1wp4w",
+   "duration": 802,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-night-in-the-brume",
+   "exp": "hw",
+   "title": "Night in the Brume",
+   "context": "Ishgard, l'Assise (nuit)",
+   "yt": "UTRXsHxcvis",
+   "duration": 614,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-against-the-wind",
+   "exp": "hw",
+   "title": "Against the Wind",
+   "context": "Hautes terres du Coerthas occidental (jour)",
+   "yt": "KLcYmGAdihc",
+   "duration": 129,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-borderless",
+   "exp": "hw",
+   "title": "Borderless",
+   "context": "Vol en monture (HW)",
+   "yt": "T9MRfeNVjiE",
+   "duration": 402,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-lost-in-the-clouds",
+   "exp": "hw",
+   "title": "Lost in the Clouds",
+   "context": "L'Écume des cieux d'Abalathia (jour)",
+   "yt": "lIEbvPITYj0",
+   "duration": 262,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-painted-foothills",
+   "exp": "hw",
+   "title": "Painted Foothills",
+   "context": "Avant-pays dravanien (jour)",
+   "yt": "srR-tcTFbmg",
+   "duration": 330,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-landlords",
+   "exp": "hw",
+   "title": "Landlords",
+   "context": "Churning Mists (jour)",
+   "yt": "pKEJb-OVs_8",
+   "duration": 284,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-order-yet-undeciphered",
+   "exp": "hw",
+   "title": "Order Yet Undeciphered",
+   "context": "Azys Lla",
+   "yt": "DH4C8pTW6jI",
+   "duration": 662,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-unbending-steel",
+   "exp": "hw",
+   "title": "Unbending Steel",
+   "context": "Combat contre Ravana",
+   "yt": "wYUADZ_px_w",
+   "duration": 444,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-limitless-blue",
+   "exp": "hw",
+   "title": "Limitless Blue",
+   "context": "Combat contre Bismarck",
+   "yt": "Z4EZ97iyIUs",
+   "duration": 217,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-heroes-never-die",
+   "exp": "hw",
+   "title": "Heroes Never Die",
+   "context": "Combat contre le roi Thordan",
+   "yt": "hbkD2c5_-CU",
+   "duration": 479,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-heroes",
+   "exp": "hw",
+   "title": "Heroes",
+   "context": "Combat contre le roi Thordan (fin)",
+   "yt": "MXFx3dvxXX0",
+   "duration": 229,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-ominous-prognisticks",
+   "exp": "hw",
+   "title": "Ominous Prognisticks",
+   "context": "Boss finaux des donjons (HW)",
+   "yt": "DKZfLGxo32I",
+   "duration": 254,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-melt",
+   "exp": "hw",
+   "title": "Melt",
+   "context": "Combats en extérieur (HW)",
+   "yt": "8uSGdQDuk6o",
+   "duration": 197,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-metal",
+   "exp": "hw",
+   "title": "Metal",
+   "context": "Alexander : le Fardeau du Père",
+   "yt": "YFQbYbpDKgI",
+   "duration": 330,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-locus",
+   "exp": "hw",
+   "title": "Locus",
+   "context": "Alexander (raids)",
+   "yt": "b8JMG-RhL4U",
+   "duration": 536,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-faith-in-her-fury",
+   "exp": "hw",
+   "title": "Faith in Her Fury",
+   "context": "Défense d'Ishgard (Steps of Faith)",
+   "yt": "o8PENa83pjQ",
+   "duration": 513,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-revenge-of-the-horde",
+   "exp": "hw",
+   "title": "Revenge of the Horde",
+   "context": "Combat contre Nidhogg",
+   "yt": "kJ6wCX4P90k",
+   "duration": 215,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-fiend",
+   "exp": "hw",
+   "title": "Fiend",
+   "context": "Combat contre Sephirot",
+   "yt": "MfNoBEb0ul8",
+   "duration": 496,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-equilibrium",
+   "exp": "hw",
+   "title": "Equilibrium",
+   "context": "Combat contre Sophia",
+   "yt": "JhW51WVmugM",
+   "duration": 407,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-infinity",
+   "exp": "hw",
+   "title": "Infinity",
+   "context": "Combat contre Zurvan",
+   "yt": "NrsVADCNt2g",
+   "duration": 200,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-moebius",
+   "exp": "hw",
+   "title": "Moebius",
+   "context": "Alexander : l'Âme du Créateur",
+   "yt": "eMj6q37HhNI",
+   "duration": 261,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "hw-rise",
+   "exp": "hw",
+   "title": "Rise",
+   "context": "Combat contre Alexander Prime",
+   "yt": "XO2F7Oqr4wk",
+   "duration": 259,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-storm-of-blood",
+   "exp": "sb",
+   "title": "Storm of Blood",
+   "context": "Thème principal de Stormblood",
+   "yt": "GI-m8Q2o_Rk",
+   "duration": 238,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-revolutions",
+   "exp": "sb",
+   "title": "Revolutions",
+   "context": "Générique de fin 4.0",
+   "yt": "rk4xBUj30CU",
+   "duration": 424,
+   "source": "【公式】植松伸夫TV"
+  },
+  {
+   "id": "sb-beyond-the-wall",
+   "exp": "sb",
+   "title": "Beyond the Wall",
+   "context": "Les Marges (jour)",
+   "yt": "f5LUgbbFVC8",
+   "duration": 217,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-impact",
+   "exp": "sb",
+   "title": "Impact",
+   "context": "L'Étendue de Rhalgr (jour)",
+   "yt": "D1WDRPk34gs",
+   "duration": 328,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-crimson-sunrise",
+   "exp": "sb",
+   "title": "Crimson Sunrise",
+   "context": "Kugane (jour)",
+   "yt": "UFBpmIXGQs8",
+   "duration": 695,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-liquid-flame",
+   "exp": "sb",
+   "title": "Liquid Flame",
+   "context": "Mer de Rubis (jour)",
+   "yt": "dHCdTMARshk",
+   "duration": 171,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-a-father-s-pride",
+   "exp": "sb",
+   "title": "A Father's Pride",
+   "context": "Yanxia (jour)",
+   "yt": "cN-6TmRGObE",
+   "duration": 172,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-he-rises-above",
+   "exp": "sb",
+   "title": "He Rises Above",
+   "context": "Steppe d'Azim (nuit)",
+   "yt": "aUHd6vF-lnA",
+   "duration": 174,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-songs-of-salt-and-suffering",
+   "exp": "sb",
+   "title": "Songs of Salt and Suffering",
+   "context": "Les Lacs (jour)",
+   "yt": "EH0C6a9xtxM",
+   "duration": 567,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-liberty-or-death",
+   "exp": "sb",
+   "title": "Liberty or Death",
+   "context": "Ala Mhigo (donjon)",
+   "yt": "zbGijc_uJVM",
+   "duration": 186,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-triumph",
+   "exp": "sb",
+   "title": "Triumph",
+   "context": "Boss finaux des donjons (SB)",
+   "yt": "lEKBQR52Tgs",
+   "duration": 196,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-at-both-ends",
+   "exp": "sb",
+   "title": "At Both Ends",
+   "context": "Combat contre Susano",
+   "yt": "TN6tzTASyn0",
+   "duration": 304,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-beauty-s-wicked-wiles",
+   "exp": "sb",
+   "title": "Beauty's Wicked Wiles",
+   "context": "Combat contre Lakshmi",
+   "yt": "U_Ebye5vJi0",
+   "duration": 346,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-the-worm-s-tail",
+   "exp": "sb",
+   "title": "The Worm's Tail",
+   "context": "Combat contre Shinryu",
+   "yt": "kNe-ZNBHWWM",
+   "duration": 298,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-wayward-daughter",
+   "exp": "sb",
+   "title": "Wayward Daughter",
+   "context": "Combat contre Tsukuyomi",
+   "yt": "xx10iSmVMo0",
+   "duration": 351,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-amatsu-kaze",
+   "exp": "sb",
+   "title": "Amatsu Kaze",
+   "context": "Combat contre Byakko",
+   "yt": "JPydZlOCyJU",
+   "duration": 331,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-sunrise",
+   "exp": "sb",
+   "title": "Sunrise",
+   "context": "Combat contre Suzaku",
+   "yt": "YZB3vI6svJ4",
+   "duration": 289,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-from-the-dragon-s-wake",
+   "exp": "sb",
+   "title": "From the Dragon's Wake",
+   "context": "Combat contre Seiryu",
+   "yt": "6yFvNEi9KPw",
+   "duration": 566,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-wicked-winds-whisper",
+   "exp": "sb",
+   "title": "Wicked Winds Whisper",
+   "context": "Eureka",
+   "yt": "awrSq5BTINs",
+   "duration": 233,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-dancing-mad-movement-iv",
+   "exp": "sb",
+   "title": "Dancing Mad - Movement IV",
+   "context": "Combat contre Kefka (Omega)",
+   "yt": "LepoYu7gZGA",
+   "duration": 513,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-final-not-final",
+   "exp": "sb",
+   "title": "Final, Not Final",
+   "context": "Combat contre Néo-Exdeath (Omega)",
+   "yt": "ui7hpUFrpkg",
+   "duration": 241,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-from-the-heavens",
+   "exp": "sb",
+   "title": "From the Heavens",
+   "context": "Combat contre Omega (fin)",
+   "yt": "IRpKZkPjC2g",
+   "duration": 636,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-a-pall-most-murderous",
+   "exp": "sb",
+   "title": "A Pall Most Murderous",
+   "context": "Les Ténèbres de Ghimlyt",
+   "yt": "4zxGLZZ2bck",
+   "duration": 305,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "sb-gates-of-the-moon",
+   "exp": "sb",
+   "title": "Gates of the Moon",
+   "context": "Château de Doma",
+   "yt": "n1_xTUR7d0M",
+   "duration": 301,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-shadowbringers",
+   "exp": "shb",
+   "title": "Shadowbringers",
+   "context": "Thème principal de Shadowbringers",
+   "yt": "6ugtWT_iNqw",
+   "duration": 384,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-tomorrow-and-tomorrow",
+   "exp": "shb",
+   "title": "Tomorrow and Tomorrow",
+   "context": "Thème vocal 5.0",
+   "yt": "_4lJsmCqvCI",
+   "duration": 271,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-the-dark-which-illuminates-the-world",
+   "exp": "shb",
+   "title": "The Dark Which Illuminates the World",
+   "context": "Cristarium (jour)",
+   "yt": "8dB1_38ztdU",
+   "duration": 334,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-knowledge-never-sleeps",
+   "exp": "shb",
+   "title": "Knowledge Never Sleeps",
+   "context": "Cristarium (nuit)",
+   "yt": "J4m105zF9q4",
+   "duration": 517,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-civilizations",
+   "exp": "shb",
+   "title": "Civilizations",
+   "context": "Rak'tika (jour)",
+   "yt": "E1nIlwcMZQQ",
+   "duration": 180,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-fierce-and-free",
+   "exp": "shb",
+   "title": "Fierce and Free",
+   "context": "Il Mheg (jour)",
+   "yt": "uWasGGDHqsw",
+   "duration": 162,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-sands-of-amber",
+   "exp": "shb",
+   "title": "Sands of Amber",
+   "context": "Amh Araeng (jour)",
+   "yt": "skj2Wx6ylvo",
+   "duration": 192,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-the-source",
+   "exp": "shb",
+   "title": "The Source",
+   "context": "Lakeland (jour)",
+   "yt": "3PxHoZ75u1o",
+   "duration": 148,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-unmatching-pieces",
+   "exp": "shb",
+   "title": "Unmatching Pieces",
+   "context": "Kholusia (Lumière éternelle)",
+   "yt": "45P8BsNKIb8",
+   "duration": 456,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-pain-in-pleasure",
+   "exp": "shb",
+   "title": "Pain in Pleasure",
+   "context": "Eulmore (Vauthry)",
+   "yt": "M3ibCPj34Rk",
+   "duration": 250,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-what-angel-wakes-me",
+   "exp": "shb",
+   "title": "What Angel Wakes Me",
+   "context": "Combat contre Titania",
+   "yt": "hUVAJ60Erfo",
+   "duration": 323,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-insanity",
+   "exp": "shb",
+   "title": "Insanity",
+   "context": "Combat contre Innocence",
+   "yt": "cMTRc9oAJog",
+   "duration": 438,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-invincible",
+   "exp": "shb",
+   "title": "Invincible",
+   "context": "Combat contre Hadès",
+   "yt": "ATJwVBcpJ0Q",
+   "duration": 361,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-neath-dark-waters",
+   "exp": "shb",
+   "title": "'Neath Dark Waters",
+   "context": "La Tempête (profondeurs)",
+   "yt": "hNSKDpEXqnM",
+   "duration": 343,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-mortal-instants",
+   "exp": "shb",
+   "title": "Mortal Instants",
+   "context": "Amaurote",
+   "yt": "B_Vfik0OVTk",
+   "duration": 283,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-insatiable",
+   "exp": "shb",
+   "title": "Insatiable",
+   "context": "Boss finaux des donjons (ShB)",
+   "yt": "18q19BPYEJE",
+   "duration": 305,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-rencounter",
+   "exp": "shb",
+   "title": "Rencounter",
+   "context": "Combats en extérieur (ShB)",
+   "yt": "qXq7K0bkNHM",
+   "duration": 197,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-shadows-withal",
+   "exp": "shb",
+   "title": "Shadows Withal",
+   "context": "Akadaemia Anyder",
+   "yt": "JT4QLe_XH2s",
+   "duration": 223,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-a-long-fall",
+   "exp": "shb",
+   "title": "A Long Fall",
+   "context": "The Twinning (donjon)",
+   "yt": "4W2UVwG55Fs",
+   "duration": 293,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-blinding-indigo",
+   "exp": "shb",
+   "title": "Blinding Indigo",
+   "context": "Eden : Léviathan",
+   "yt": "j4PE_UWh4r8",
+   "duration": 444,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-force-your-way",
+   "exp": "shb",
+   "title": "Force Your Way",
+   "context": "Eden (raids)",
+   "yt": "6DyHx3YlYbo",
+   "duration": 483,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-to-the-edge",
+   "exp": "shb",
+   "title": "To the Edge",
+   "context": "Combat contre Elidibus",
+   "yt": "6IiG4vo9k9U",
+   "duration": 452,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-return-to-oblivion",
+   "exp": "shb",
+   "title": "Return to Oblivion",
+   "context": "Eden : Shiva",
+   "yt": "wfgfFKNlRKk",
+   "duration": 336,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "shb-seven-flames",
+   "exp": "shb",
+   "title": "Seven Flames",
+   "context": "Paglth'an",
+   "yt": "uc5Tg3wsZ-A",
+   "duration": 279,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-endwalker-footfalls",
+   "exp": "ew",
+   "title": "Endwalker - Footfalls",
+   "context": "Thème principal de Endwalker",
+   "yt": "aeZvQdF38PM",
+   "duration": 352,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-endwalker",
+   "exp": "ew",
+   "title": "Endwalker",
+   "context": "Générique final 6.0",
+   "yt": "VP4GWCmur_8",
+   "duration": 175,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-the-ewer-brimmeth",
+   "exp": "ew",
+   "title": "The Ewer Brimmeth",
+   "context": "Vieille Sharlayan (jour)",
+   "yt": "blSCmu0CC2s",
+   "duration": 519,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-the-nautilus-knoweth",
+   "exp": "ew",
+   "title": "The Nautilus Knoweth",
+   "context": "Vieille Sharlayan (nuit)",
+   "yt": "mtLko53SB0M",
+   "duration": 352,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-the-labyrinth",
+   "exp": "ew",
+   "title": "The Labyrinth",
+   "context": "Labyrinthos (jour)",
+   "yt": "Pd_d2sLLGBc",
+   "duration": 148,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-divine-words",
+   "exp": "ew",
+   "title": "Divine Words",
+   "context": "Thavnair (jour)",
+   "yt": "XQ5OxtezxJA",
+   "duration": 147,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-vibrant-voices",
+   "exp": "ew",
+   "title": "Vibrant Voices",
+   "context": "Radz-at-Han (jour)",
+   "yt": "AYnlrsis9-w",
+   "duration": 291,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-white-snow-black-steel",
+   "exp": "ew",
+   "title": "White Snow, Black Steel",
+   "context": "Garlemald (jour)",
+   "yt": "awQiWtwbYPA",
+   "duration": 171,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-one-small-step",
+   "exp": "ew",
+   "title": "One Small Step",
+   "context": "Mare Lamentorum",
+   "yt": "sKgDNNGAG4w",
+   "duration": 429,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-sky-unsundered",
+   "exp": "ew",
+   "title": "Sky Unsundered",
+   "context": "Elpis (jour)",
+   "yt": "juP1bNEiifI",
+   "duration": 154,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-stars-long-dead",
+   "exp": "ew",
+   "title": "Stars Long Dead",
+   "context": "Elpis (nuit)",
+   "yt": "HttyJGwqaHw",
+   "duration": 221,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-close-in-the-distance",
+   "exp": "ew",
+   "title": "Close in the Distance",
+   "context": "Ultima Thulé",
+   "yt": "G4IMU-OTIoo",
+   "duration": 449,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-flow",
+   "exp": "ew",
+   "title": "Flow",
+   "context": "Chanson de fin 6.0",
+   "yt": "uN28SHZunfQ",
+   "duration": 328,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-flow-together",
+   "exp": "ew",
+   "title": "Flow Together",
+   "context": "Combat aux côtés de Vénat",
+   "yt": "1gMSB-2IVeM",
+   "duration": 263,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-the-final-day",
+   "exp": "ew",
+   "title": "The Final Day",
+   "context": "Combat final 6.0",
+   "yt": "-R87yV59fW4",
+   "duration": 428,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-with-hearts-aligned",
+   "exp": "ew",
+   "title": "With Hearts Aligned",
+   "context": "Combat final 6.0 (dernière phase)",
+   "yt": "l2lqJ-GN2t0",
+   "duration": 334,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-your-answer",
+   "exp": "ew",
+   "title": "Your Answer",
+   "context": "Combat contre Hydaelyn",
+   "yt": "2N0G2wHcq8o",
+   "duration": 374,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-endcaller",
+   "exp": "ew",
+   "title": "Endcaller",
+   "context": "Combat contre Zodiark",
+   "yt": "GFulM_9OSSg",
+   "duration": 360,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-hic-svnt-leones",
+   "exp": "ew",
+   "title": "Hic Svnt Leones",
+   "context": "Pandæmonium : Hesperos",
+   "yt": "C-x3u7-g5C8",
+   "duration": 277,
+   "source": "SQUARE ENIX MUSIC Channel"
+  },
+  {
+   "id": "ew-unbowed",
+   "exp": "ew",
+   "title": "Unbowed",
+   "context": "Combats en extérieur (EW)",
+   "yt": "kdXL4CUWRII",
+   "duration": 146,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-finality",
+   "exp": "ew",
+   "title": "Finality",
+   "context": "Boss finaux des donjons (EW)",
+   "yt": "ot0ExVeejL8",
+   "duration": 266,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-garlemald-express",
+   "exp": "ew",
+   "title": "Garlemald Express",
+   "context": "Tour de Babil",
+   "yt": "CWmv0JRP-Xc",
+   "duration": 252,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-carrots-of-happiness",
+   "exp": "ew",
+   "title": "Carrots of Happiness",
+   "context": "Smileton (donjon)",
+   "yt": "J1X3u_k4Wik",
+   "duration": 312,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-dedicated-to-moonlight",
+   "exp": "ew",
+   "title": "Dedicated to Moonlight",
+   "context": "Combat contre Menphina",
+   "yt": "h1QY2WXLkx0",
+   "duration": 333,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "ew-ancient-shackles",
+   "exp": "ew",
+   "title": "Ancient Shackles",
+   "context": "Pandæmonium (raids)",
+   "yt": "oIw66A7cTu8",
+   "duration": 393,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-dawntrail",
+   "exp": "dt",
+   "title": "Dawntrail",
+   "context": "Thème principal de Dawntrail",
+   "yt": "TnevVo2JP5k",
+   "duration": 334,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-morrow-s-might",
+   "exp": "dt",
+   "title": "Morrow's Might",
+   "context": "Tuliyollal (jour)",
+   "yt": "UUYzsaJk0Qw",
+   "duration": 563,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-morrow-s-magic",
+   "exp": "dt",
+   "title": "Morrow's Magic",
+   "context": "Tuliyollal (nuit)",
+   "yt": "gBKbDygUWso",
+   "duration": 406,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-windswept-echoes",
+   "exp": "dt",
+   "title": "Windswept Echoes",
+   "context": "Urqopacha (jour)",
+   "yt": "acdpgBPPlI0",
+   "duration": 166,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-of-glittering-wings",
+   "exp": "dt",
+   "title": "Of Glittering Wings",
+   "context": "Kozama'uka (jour)",
+   "yt": "HdeRYEk7fzs",
+   "duration": 166,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-emerald-under-sapphire",
+   "exp": "dt",
+   "title": "Emerald under Sapphire",
+   "context": "Yak T'el (jour)",
+   "yt": "a27Ic6_ULPw",
+   "duration": 164,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-ceruleum-smoke-at-high-noon",
+   "exp": "dt",
+   "title": "Ceruleum Smoke at High Noon",
+   "context": "Shaaloani (jour)",
+   "yt": "MskKgznHGb4",
+   "duration": 199,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-flash-in-the-dark",
+   "exp": "dt",
+   "title": "Flash in the Dark",
+   "context": "Heritage Found (jour)",
+   "yt": "f1xHWNVIOvQ",
+   "duration": 152,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-starless-skyline",
+   "exp": "dt",
+   "title": "Starless Skyline",
+   "context": "Solution Nine",
+   "yt": "hNAG7MNVN0Y",
+   "duration": 305,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-bygone-serenity",
+   "exp": "dt",
+   "title": "Bygone Serenity",
+   "context": "Living Memory",
+   "yt": "WP3zbQqYBuY",
+   "duration": 473,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-the-skyruin",
+   "exp": "dt",
+   "title": "The Skyruin",
+   "context": "Combat contre Valigarmanda",
+   "yt": "yP1skR3eRKI",
+   "duration": 453,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-seeking-purpose",
+   "exp": "dt",
+   "title": "Seeking Purpose",
+   "context": "Combat contre Zoraal Ja",
+   "yt": "Nh69pw1PmyE",
+   "duration": 515,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-paved-in-solitude",
+   "exp": "dt",
+   "title": "Paved in Solitude",
+   "context": "Combat contre la Reine éternelle",
+   "yt": "5lLPH-peQ04",
+   "duration": 464,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-smile",
+   "exp": "dt",
+   "title": "Smile",
+   "context": "Chanson de fin 7.0",
+   "yt": "2ulx4YhvY-k",
+   "duration": 275,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-blade-s-exaltation",
+   "exp": "dt",
+   "title": "Blade's Exaltation",
+   "context": "Combats en extérieur (DT)",
+   "yt": "27AGn_plX4Y",
+   "duration": 150,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-pathmaker",
+   "exp": "dt",
+   "title": "Pathmaker",
+   "context": "Boss finaux des donjons (DT)",
+   "yt": "a2N6ifzmrqk",
+   "duration": 283,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-taco-delight",
+   "exp": "dt",
+   "title": "Taco Delight",
+   "context": "Cinématiques (aventure)",
+   "yt": "S17ghgIzTFA",
+   "duration": 175,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-coffee-break",
+   "exp": "dt",
+   "title": "Coffee Break",
+   "context": "Cinématiques (détente)",
+   "yt": "zaqg4nIzMf4",
+   "duration": 345,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-a-trail-unending",
+   "exp": "dt",
+   "title": "A Trail Unending",
+   "context": "Alexandrie (donjon)",
+   "yt": "9r_pVTwKEzE",
+   "duration": 405,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-lost-in-the-deep",
+   "exp": "dt",
+   "title": "Lost in the Deep",
+   "context": "Le Cénote céleste (donjon)",
+   "yt": "2hD4D2n8ZB4",
+   "duration": 273,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-it-s-showtime",
+   "exp": "dt",
+   "title": "It's Showtime!",
+   "context": "Arcadion : M1",
+   "yt": "9aZDfNsMiyE",
+   "duration": 324,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-bee-my-honey",
+   "exp": "dt",
+   "title": "Bee My Honey",
+   "context": "Arcadion : M2",
+   "yt": "yATUTJPC3XY",
+   "duration": 269,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-give-it-all",
+   "exp": "dt",
+   "title": "Give It All",
+   "context": "Arcadion : M4",
+   "yt": "9Fzso0nXWdg",
+   "duration": 335,
+   "source": "Masayoshi Soken - Topic"
+  },
+  {
+   "id": "dt-prima-vista-orchestra",
+   "exp": "dt",
+   "title": "Prima Vista Orchestra",
+   "context": "Sphène",
+   "yt": "1p-ZExRQes4",
+   "duration": 107,
+   "source": "Masayoshi Soken - Topic"
+  }
+ ]
+}

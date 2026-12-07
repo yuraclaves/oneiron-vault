@@ -152,13 +152,17 @@ class RoomManager {
     return { name: n };
   }
 
-  create(socket, { name, password, tours }, user = null) {
+  create(socket, { name, password, tours, game, exps }, user = null) {
     const v = this.validName(user ? user.pseudo : name, null);
     if (v.error) return { ok: false, error: v.error };
     const pwd = cleanText(password || '', 32) || null;
     const room = new Room(this, this.makeCode(), pwd);
     this.rooms.set(room.code, room);
-    if (room.gameModule.applyRoomOptions) room.gameModule.applyRoomOptions(room.game, { tours });
+    if (typeof game === 'string' && registry.games[game] && game !== room.gameId) {
+      room.gameId = game;
+      room.game = registry.games[game].createState(room, null);
+    }
+    if (room.gameModule.applyRoomOptions) room.gameModule.applyRoomOptions(room.game, { tours, exps });
     const player = this.addPlayer(room, v.name, user);
     room.hostId = player.id;
     this.bindSocket(room, player, socket);

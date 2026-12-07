@@ -104,6 +104,7 @@ function toast(msg, bad = false) {
   toastTimer = setTimeout(() => ($toast.className = 'toast'), 2600);
 }
 
+const blindtestUI = gameUIs.blindtest;
 const dle = createDle({ api, toast, copy: (t, m) => copy(t, m), render: () => render(), getUser: () => S.user });
 
 // ------------------------------------------------------------------ navigation
@@ -196,7 +197,7 @@ function setHTML(html) {
     const el = document.getElementById(keepFocus.id);
     if (el) { el.focus(); try { el.setSelectionRange(keepFocus.s, keepFocus.e); } catch { /* ignore */ } }
   } else {
-    const auto = document.getElementById('clue-input') || document.getElementById('dle-input') || document.getElementById('modal-focus') || document.getElementById('auto-focus');
+    const auto = document.getElementById('clue-input') || document.getElementById('dle-input') || document.getElementById('bt-answer') || document.getElementById('modal-focus') || document.getElementById('auto-focus');
     if (auto && !matchMedia('(pointer: coarse)').matches) auto.focus();
   }
 }
@@ -267,9 +268,14 @@ function render() {
     default: html = '<p class="boot">Chargement…</p>';
   }
   setHTML(html);
+  for (const g of Object.values(gameUIs)) if (g.afterRender) g.afterRender(S.screen === 'room' && S.room && S.room.gameId === g.id ? S.room : null);
 }
 
 // ------------------------------------------------------------------ écrans
+function createGame() {
+  return S.createGame === 'blindtest' ? 'blindtest' : 'undercover';
+}
+
 function homeView() {
   const create = S.mode === 'create';
   const join = S.mode === 'join';
@@ -292,12 +298,18 @@ function homeView() {
       </ul>
       ${create ? `
         <form data-form="home-create" class="stack" style="margin-top:14px" autocomplete="off">
+          <div class="field"><span>Jeu</span>
+            <div class="seg block" role="radiogroup">
+              ${[['undercover', 'Undercover'], ['blindtest', 'Blind test']].map(([id, label]) => `<button type="button" role="radio" aria-checked="${createGame() === id}" class="${createGame() === id ? 'is-on' : ''}" data-act="pick-create-game" data-game="${id}">${label}</button>`).join('')}
+            </div>
+          </div>
           <label class="field"><span>Mot de passe (facultatif)</span><input id="pwd-create" name="password" type="password" maxlength="32" placeholder="Laisse vide pour une room ouverte" autocomplete="new-password"></label>
+          ${createGame() === 'blindtest' ? `<div class="field"><span>Extensions <small>clique pour activer / désactiver</small></span>${blindtestUI.createTiles()}</div>` : `
           <div class="field"><span>Tours d'indices par manche</span>
             <div class="seg" role="radiogroup">
               ${[2, 3].map((t) => `<label class="${(S.tours || 2) === t ? 'is-on' : ''}"><input type="radio" name="tours" value="${t}" ${(S.tours || 2) === t ? 'checked' : ''} data-act="pick-tours" data-tours="${t}" hidden>${t} tours</label>`).join('')}
             </div>
-          </div>
+          </div>`}
           <button class="btn primary block">Créer la room</button>
         </form>` : ''}
       ${join ? `
@@ -312,10 +324,16 @@ function homeView() {
       <h2 class="panel-title">Les jeux</h2>
       <ul class="games">
         <li>
-          <div class="game-card game-undercover">
+          <button class="game-card game-undercover" data-act="create-game" data-game="undercover">
             <span class="game-emblem" aria-hidden="true"></span>
             <span class="game-body"><b>Undercover</b><small>Trouve l'imposteur parmi tes potes</small></span>
-          </div>
+          </button>
+        </li>
+        <li>
+          <button class="game-card game-blindtest" data-act="create-game" data-game="blindtest">
+            <span class="game-emblem" aria-hidden="true"></span>
+            <span class="game-body"><b>Blind test</b><small>Reconnais les OST de FFXIV, façon AMQ</small></span>
+          </button>
         </li>
         <li>
           <button class="game-card game-dle" data-act="open-dle">
@@ -516,6 +534,11 @@ async function onAct(act, el) {
     case 'mode-join': S.mode = S.mode === 'join' ? null : 'join'; S.error = null; keepPseudo(); render(); return;
     case 'toggle-word': S.ui.hideWord = !S.ui.hideWord; render(); return;
     case 'pick-tours': S.tours = Number(d.tours) || 2; render(); return;
+    case 'pick-create-game': S.createGame = d.game === 'blindtest' ? 'blindtest' : 'undercover'; keepPseudo(); render(); return;
+    case 'create-game':
+      S.createGame = d.game === 'blindtest' ? 'blindtest' : 'undercover'; S.mode = 'create'; S.error = null; keepPseudo(); render();
+      { const f = document.querySelector('[data-form="home-create"]'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      return;
     case 'add-bot': return errToast(await emit('room:addBot', {}));
     case 'remove-bot': return errToast(await emit('room:removeBot', { id: d.id }));
     case 'open-auth': keepPseudo(); S.modal = 'auth'; S.authTab = d.tab || 'login'; S.modalError = null; render(); return;
@@ -540,6 +563,7 @@ async function onAct(act, el) {
     case 'make-host': return errToast(await emit('room:transferHost', { id: d.id }));
     default:
       if (act.startsWith('dle-')) return dle.act(act, el);
+      if (act.startsWith('bt-')) return blindtestUI.act(act, el, d);
       if (act.startsWith('game:')) return errToast(await emit('game:action', { type: act.slice(5), payload: d }));
   }
 }
@@ -584,7 +608,9 @@ async function onSubmit(name, form) {
     if (!pseudo) { S.error = 'Choisis d\'abord un pseudo.'; render(); return; }
     let res;
     if (name === 'home-create') {
-      res = await emit('room:create', { name: pseudo, password: data.password, tours: Number(data.tours) || S.tours || 2 });
+      res = createGame() === 'blindtest'
+        ? await emit('room:create', { name: pseudo, password: data.password, game: 'blindtest', exps: blindtestUI.createExps() })
+        : await emit('room:create', { name: pseudo, password: data.password, tours: Number(data.tours) || S.tours || 2 });
     } else {
       const code = (data.code || '').toUpperCase().replace(/[^A-Z]/g, '');
       S.joinCode = code;
@@ -605,6 +631,7 @@ async function onSubmit(name, form) {
     return;
   }
   if (name === 'dle-guess') return dle.submit();
+  if (name === 'bt-answer') return blindtestUI.submit(form);
   if (name.startsWith('game:')) {
     const res = await emit('game:action', { type: name.slice(5), payload: data });
     errToast(res);
@@ -638,12 +665,15 @@ document.addEventListener('change', async (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.target && e.target.id === 'dle-input') dle.keydown(e);
+  if (e.target && e.target.id === 'bt-answer') blindtestUI.keydown(e);
   if (e.key === 'Escape' && S.modal) { S.modal = null; render(); }
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'pseudo') store.name = e.target.value.trim();
   if (e.target.id === 'dle-input') dle.input(e.target.value);
+  if (e.target.id === 'bt-answer' || e.target.id === 'bt-vol') blindtestUI.input(e);
   if (e.target.classList && e.target.classList.contains('code')) e.target.value = e.target.value.toUpperCase().replace(/[^A-Za-z]/g, '');
 });
 
+blindtestUI.init({ emit, render: () => render(), toast });
 loadMe().finally(route);

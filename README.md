@@ -1,9 +1,9 @@
 # Oneiron Vault — mini-jeux entre potes autour de FFXIV
 
 On crée une room, on partage le lien (ou le code à 4 lettres) et c'est parti. **Le compte est facultatif** : un pseudo suffit pour jouer ; le compte (pseudo + mot de passe, sans e-mail) sert à garder son pseudo et sa photo de profil.
-Jeux : **Undercover FFXIV** (en room, entre potes) et **Eorzéadle** (solo, devine le perso du jour façon LoLdle).
+Jeux : **Undercover FFXIV** et **Blind test** (en room, entre potes) et **Eorzéadle** (solo, devine le perso du jour façon LoLdle).
 
-> Projet de fans, non affilié à Square Enix. Aucune image du jeu n'est utilisée.
+> Projet de fans, non affilié à Square Enix. Pas d'image du jeu, sauf les logos des extensions dans le Blind test (voir `docs/CREDITS.md`). Aucune musique n'est hébergée : le Blind test lit les vidéos YouTube officielles.
 
 ## Lancer en local
 
@@ -34,6 +34,19 @@ npm start          # http://localhost:3000
 
 Détails utiles : un jeton est gardé dans le navigateur, donc un rafraîchissement ou une coupure ramène au même joueur ; si l'hôte part, un autre joueur devient hôte ; un joueur qui arrive en pleine partie regarde et joue la suivante.
 
+## Blind test (OST, façon AMQ)
+
+Carte « Blind test » de l'accueil, ou choix du jeu à la création de la room. À la création (et dans le salon), l'hôte choisit les **extensions** en cliquant sur leurs logos (en couleur = activée, grisé = désactivée).
+1. **Écoute** : un extrait d'OST se lance, la vidéo est cachée. Tout le monde répond en même temps pendant le temps imparti : on tape, la liste propose les musiques (titre officiel + lieu/boss en français) et on en choisit une. On peut changer d'avis jusqu'à la fin.
+2. **Révélation** : la vidéo YouTube apparaît, avec le titre, la réponse de chacun et qui a trouvé. **+1 point** par bonne réponse ; scores à gauche.
+3. **Passer** : quand tous les humains ont cliqué, on passe à la suite (pendant l'écoute ou la révélation).
+4. Réglages de l'hôte : nombre de musiques (5 à 40), temps de réponse (10/15/20/30 s), extrait **au hasard** ou **au début** du morceau.
+
+Synchro : le serveur choisit la musique, chaque navigateur la précharge en muet (API YouTube IFrame) et dit « prêt » ; l'extrait démarre pour tout le monde à la même heure serveur (10 s d'attente max). Si la vidéo ne se lance chez aucun joueur, une autre musique la remplace (arrêt après 3 échecs de suite). Si le navigateur bloque le son, un bouton « Activer le son » s'affiche.
+Bots : chacun a un niveau (30 à 65 % de bonnes réponses), répond au hasard pendant l'écoute et passe toujours.
+Données : `data/blindtest-tracks.json` (147 musiques, ~25 par extension, vidéos des chaînes officielles « Masayoshi Soken - Topic », SQUARE ENIX MUSIC et Nobuo Uematsu). Vérifier qu'elles sont toujours lisibles en intégré : `python3 tools/check_blindtest_tracks.py` (yt-dlp). Liste publique sans les vidéos : `GET /api/blindtest/tracks`.
+Limite connue : comme sur AMQ, l'identifiant de la vidéo passe par le navigateur pendant l'écoute (un tricheur motivé peut le lire dans les outils de dev).
+
 ## Eorzéadle (devine le perso)
 
 Page `/eorzeadle`, accessible depuis la carte de l'accueil. Jeu solo, sans room.
@@ -52,8 +65,9 @@ Page `/eorzeadle`, accessible depuis la carte de l'accueil. Jeu solo, sans room.
 Panneau à droite de l'accueil (sous les menus sur mobile). Onglets **Cette semaine** (lundi–dimanche, heure de Paris) et **Total**, top 10, plus ta place si tu es connecté. Seuls les comptes apparaissent.
 Les règles (modifiables dans `data/scoring.json`) :
 - Undercover : +3 par victoire, +5 si tu gagnes en Undercover. Parties d'au moins 3 joueurs dont 2 humains (bots et invités ne marquent pas).
+- Blind test : +3 au meilleur score de la partie (égalité : tous les premiers). Au moins 10 musiques jouées et 2 humains ; il faut au moins 1 bonne réponse, et rien si un bot finit premier.
 - Eorzéadle du jour : 10 pts au 1er essai, −1 par essai en plus, minimum 1. Une fois par jour.
-Les points sont des événements dans la table privée `app.score_events` (voir `supabase/scores.sql`).
+Les points sont des événements dans la table privée `app.score_events` (voir `supabase/scores.sql` ; `supabase/blindtest.sql` ajoute le jeu `blindtest` sur une base existante).
 
 ## Comptes et photos de profil
 
@@ -95,15 +109,18 @@ server/
   store.js            Stockage des comptes : mémoire (dev/tests) ou Supabase (production)
   games/index.js      Registre des jeux côté serveur
   games/undercover.js Règles d'Undercover
+  games/blindtest.js  Blind test : manches, synchro, réponses, bots
 public/
   index.html, css/style.css, img/sil/, fonts/ (Lilita One + Nunito, hébergées ici)
   js/main.js          Accueil, salon, connexion temps réel
   js/games/           Interface de chaque jeu
 data/undercover-words.json   paires de mots
 data/undercover-hints.json   indices liés à chaque mot (bots)
+data/blindtest-tracks.json   musiques du Blind test (YouTube)
 supabase/schema.sql          schéma de la base des comptes
-test/undercover.test.js
+test/undercover.test.js, test/blindtest.test.js
 docs/shoot_v3.py             captures d'écran de contrôle (Playwright)
+docs/shoot_blindtest.py      captures du Blind test
 ```
 
 ### Ajouter un jeu

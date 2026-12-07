@@ -9,5 +9,10 @@
     "firstGuess": 10,
     "perExtraGuess": 1,
     "min": 1
+  },
+  "blindtest": {
+    "minHumans": 2,
+    "minSongs": 10,
+    "win": 3
   }
 }
