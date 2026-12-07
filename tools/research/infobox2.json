@@ -280,5 +280,79 @@
  "Alexander": {
   "page": "Alexander",
   "intro": ""
+ },
+ "Sphene Alexandros XIV": {
+  "page": "Sphene Alexandros XIV",
+  "name": "Sphene Alexandros XIV",
+  "home": "Alexandria",
+  "race": "Hyune",
+  "gender": "Female",
+  "affiliation": "Alexandria",
+  "job": "{{icon|ffxiv|discipline|Zoemancer}}",
+  "occupation": "Queen, Queen of Reason",
+  "type": "party npc"
+ },
+ "Calyx": {
+  "page": "Calyx",
+  "name": "Calyx",
+  "home": "Alexandria",
+  "race": "Hyune (Endless)",
+  "gender": "Male",
+  "affiliation": "Alexandria / Preservation / Winterers",
+  "job": "",
+  "occupation": "Preservation Founder",
+  "type": "npc"
+ },
+ "Shale": {
+  "page": "Shale",
+  "name": "Shale",
+  "home": "Solution Nine",
+  "race": "Eldite",
+  "gender": "Female",
+  "affiliation": "Oblivion",
+  "job": "",
+  "occupation": "Oblivion leader",
+  "type": "npc"
+ },
+ "Gulool Ja": {
+  "page": "Gulool Ja",
+  "name": "Gulool Ja",
+  "home": "Alexandria",
+  "race": "Mamool Ja",
+  "gender": "Male",
+  "affiliation": "Alexandria",
+  "job": "",
+  "occupation": "King of Alexandria",
+  "type": "npc"
+ },
+ "Halmarut": {
+  "page": "Halmarut",
+  "name": "Halmarut",
+  "home": "Etheirys",
+  "race": "Ancient",
+  "gender": "Female",
+  "affiliation": "Convocation of Fourteen / Ascians / Winterers",
+  "job": "",
+  "type": "npc"
+ },
+ "Lumull": {
+  "page": "Lumull",
+  "name": "Lumull",
+  "home": "Treno",
+  "race": "Milalla",
+  "gender": "Male",
+  "affiliation": "",
+  "job": "",
+  "type": "npc"
+ },
+ "Eyaney": {
+  "page": "Eyaney",
+  "name": "Eyaney",
+  "home": "Treno",
+  "race": "Milalla",
+  "gender": "Female",
+  "affiliation": "",
+  "job": "",
+  "type": "npc"
  }
 }

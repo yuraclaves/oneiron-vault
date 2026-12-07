@@ -28,6 +28,9 @@
    "Premier Monde": "Premier Monde",
    "Treizième": "Treizième",
    "Étheirys antique": "Étheirys antique",
+   "Alexandria": "Neuvième",
+   "Solution Nine": "Neuvième",
+   "Treno": "Neuvième",
    "Inconnue": null
   },
   "groupes": [
@@ -53,6 +56,8 @@
    "Bénis de la Nuit",
    "Tuliyollal",
    "Alexandria",
+   "Oblivion",
+   "Preservation",
    "Dragons",
    "Guildes & commerces",
    "Aucun"
@@ -222,7 +227,7 @@
     "Krile Baldesion"
    ],
    "genre": "Femme",
-   "race": "Lalafell",
+   "race": "Milalla",
    "raceFamily": "Lalafell",
    "classes": [
     "Élémentaliste",
@@ -238,7 +243,7 @@
     "cgw": "Krile",
     "fandom": "Krile (consolegameswiki)"
    },
-   "note": "cgw indique race « Milalla » (coquille) avec clan Plainsfolk = Lalafell. Domicile non renseigné."
+   "note": "Race cgw : Milalla (Lalafell de la Neuvième, révélée en 7.4 ; clan Plainsfolk). Domicile non renseigné (naissance : Alexandria sur la Neuvième)."
   },
   {
    "id": "estinien",
@@ -446,26 +451,6 @@
    "note": "Domicile vide sur Fandom ; Garlemald = nation d’origine (Garlemaldais)."
   },
   {
-   "id": "jessie",
-   "name": "Jessie",
-   "aliases": [],
-   "genre": "Femme",
-   "race": "Hyur",
-   "raceFamily": "Hyur",
-   "classes": [],
-   "groupes": [
-    "Ateliers Garlond"
-   ],
-   "region": "Inconnue",
-   "apparition": "ARR",
-   "patch": "2.3",
-   "src": {
-    "cgw": "Jessie",
-    "fandom": "Jessie (Final Fantasy XIV)"
-   },
-   "note": null
-  },
-  {
    "id": "biggs",
    "name": "Biggs",
    "aliases": [
@@ -578,50 +563,6 @@
     "fandom": "Livia sas Junius"
    },
    "note": "Garlemald = nation d’origine."
-  },
-  {
-   "id": "rhitahtyn",
-   "name": "Rhitahtyn",
-   "aliases": [
-    "Rhitahtyn sas Arvina"
-   ],
-   "genre": "Homme",
-   "race": "Roegadyn",
-   "raceFamily": "Roegadyn",
-   "classes": [],
-   "groupes": [
-    "Empire garlemaldais"
-   ],
-   "region": "Inconnue",
-   "apparition": "ARR",
-   "patch": "2.0",
-   "src": {
-    "cgw": "Rhitahtyn sas Arvina",
-    "fandom": "Rhitahtyn sas Arvina"
-   },
-   "note": null
-  },
-  {
-   "id": "regula",
-   "name": "Regula",
-   "aliases": [
-    "Regula van Hydrus"
-   ],
-   "genre": "Homme",
-   "race": "Garlemaldais",
-   "raceFamily": null,
-   "classes": [],
-   "groupes": [
-    "Empire garlemaldais"
-   ],
-   "region": "Garlemald",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Regula van Hydrus",
-    "fandom": "Regula van Hydrus"
-   },
-   "note": null
   },
   {
    "id": "varis",
@@ -791,26 +732,6 @@
     "fandom": "Lahabrea"
    },
    "note": null
-  },
-  {
-   "id": "igeyorhm",
-   "name": "Igeyorhm",
-   "aliases": [],
-   "genre": "Femme",
-   "race": "Ancien",
-   "raceFamily": null,
-   "classes": [],
-   "groupes": [
-    "Asciens"
-   ],
-   "region": "Étheirys antique",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Igeyorhm",
-    "fandom": "Igeyorhm"
-   },
-   "note": "Région : Ancienne (race), domicile non renseigné."
   },
   {
    "id": "elidibus",
@@ -1223,26 +1144,6 @@
    "note": null
   },
   {
-   "id": "honoroit",
-   "name": "Honoroit",
-   "aliases": [],
-   "genre": "Homme",
-   "race": "Élézen",
-   "raceFamily": "Élézen",
-   "classes": [],
-   "groupes": [
-    "Ishgard"
-   ],
-   "region": "Coerthas",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Honoroit",
-    "fandom": "Honoroit"
-   },
-   "note": null
-  },
-  {
    "id": "ysayle",
    "name": "Ysayle",
    "aliases": [
@@ -1287,55 +1188,6 @@
     "fandom": "Thordan VII"
    },
    "note": "Domicile vide ; archevêque d’Ishgard (affiliation Ishgard)."
-  },
-  {
-   "id": "zephirin",
-   "name": "Zéphirin",
-   "aliases": [
-    "Zephirin",
-    "Zephirin de Valhourdin"
-   ],
-   "genre": "Homme",
-   "race": "Élézen",
-   "raceFamily": "Élézen",
-   "classes": [
-    "Chevalier noir"
-   ],
-   "groupes": [
-    "Ishgard"
-   ],
-   "region": "Coerthas",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Ser Zephirin",
-    "fandom": "Zephirin de Valhourdin"
-   },
-   "note": null
-  },
-  {
-   "id": "charibert",
-   "name": "Charibert",
-   "aliases": [
-    "Charibert de Leusignac"
-   ],
-   "genre": "Homme",
-   "race": "Élézen",
-   "raceFamily": "Élézen",
-   "classes": [
-    "Occultiste"
-   ],
-   "groupes": [
-    "Ishgard"
-   ],
-   "region": "Coerthas",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Ser Charibert",
-    "fandom": "Charibert"
-   },
-   "note": "Domicile vide ; membre de la Garde céleste d’Ishgard."
   },
   {
    "id": "lucia",
@@ -1534,30 +1386,6 @@
    "note": null
   },
   {
-   "id": "mnaago",
-   "name": "M'naago",
-   "aliases": [
-    "Mnaago"
-   ],
-   "genre": "Femme",
-   "race": "Miqo'te",
-   "raceFamily": "Miqo'te",
-   "classes": [
-    "Archer"
-   ],
-   "groupes": [
-    "Ala Mhigo"
-   ],
-   "region": "Gyr Abania",
-   "apparition": "HW",
-   "patch": "3.5",
-   "src": {
-    "cgw": "M'naago",
-    "fandom": "M'naago"
-   },
-   "note": null
-  },
-  {
    "id": "ryne",
    "name": "Ryne",
    "aliases": [
@@ -1731,28 +1559,6 @@
    "src": {
     "cgw": "Runar",
     "fandom": "Runar"
-   },
-   "note": null
-  },
-  {
-   "id": "lamitt",
-   "name": "Lamitt",
-   "aliases": [],
-   "genre": "Femme",
-   "race": "Nain",
-   "raceFamily": "Lalafell",
-   "classes": [
-    "Mage blanc"
-   ],
-   "groupes": [
-    "Guerriers des Ténèbres"
-   ],
-   "region": "Premier Monde",
-   "apparition": "HW",
-   "patch": "3.1",
-   "src": {
-    "cgw": "Lamitt",
-    "fandom": "Lamitt"
    },
    "note": null
   },
@@ -2129,27 +1935,6 @@
    "note": "Domicile vide ; tient la Guilde des aventuriers à Ul’dah (Les Sables Mouvants)."
   },
   {
-   "id": "rammbroes",
-   "name": "Rammbroes",
-   "aliases": [],
-   "genre": "Homme",
-   "race": "Roegadyn",
-   "raceFamily": "Roegadyn",
-   "classes": [],
-   "groupes": [
-    "Scions",
-    "Fils de Saint-Coinach"
-   ],
-   "region": "Inconnue",
-   "apparition": "ARR",
-   "patch": "2.0",
-   "src": {
-    "cgw": "Rammbroes",
-    "fandom": "Rammbroes"
-   },
-   "note": null
-  },
-  {
    "id": "hraesvelgr",
    "name": "Hraesvelgr",
    "aliases": [],
@@ -2210,76 +1995,6 @@
    "note": "Domicile : l’Étoile des dragons (hors Étheirys) → Inconnue."
   },
   {
-   "id": "sidurgu",
-   "name": "Sidurgu",
-   "aliases": [
-    "Sidurgu Orl"
-   ],
-   "genre": "Homme",
-   "race": "Au Ra",
-   "raceFamily": "Au Ra",
-   "classes": [
-    "Chevalier noir"
-   ],
-   "groupes": [
-    "Aucun"
-   ],
-   "region": "Inconnue",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Sidurgu",
-    "fandom": "Sidurgu Orl"
-   },
-   "note": null
-  },
-  {
-   "id": "rielle",
-   "name": "Rielle",
-   "aliases": [],
-   "genre": "Femme",
-   "race": "Élézen",
-   "raceFamily": "Élézen",
-   "classes": [
-    "Élémentaliste"
-   ],
-   "groupes": [
-    "Aucun"
-   ],
-   "region": "Coerthas",
-   "apparition": "HW",
-   "patch": "3.0",
-   "src": {
-    "cgw": "Rielle",
-    "fandom": "Rielle"
-   },
-   "note": null
-  },
-  {
-   "id": "arenvald",
-   "name": "Arenvald",
-   "aliases": [
-    "Arenvald Lentinus"
-   ],
-   "genre": "Homme",
-   "race": "Hyur",
-   "raceFamily": "Hyur",
-   "classes": [
-    "Gladiateur"
-   ],
-   "groupes": [
-    "Scions"
-   ],
-   "region": "Inconnue",
-   "apparition": "ARR",
-   "patch": "2.0",
-   "src": {
-    "cgw": "Arenvald",
-    "fandom": "Arenvald Lentinus"
-   },
-   "note": null
-  },
-  {
    "id": "valens",
    "name": "Valens",
    "aliases": [
@@ -2322,6 +2037,152 @@
     "fandom": "Jullus pyr Norbanus"
    },
    "note": null
+  },
+  {
+   "id": "sphene",
+   "name": "Sphene",
+   "aliases": [
+    "Sphene Alexandros XIV",
+    "Reine de la Raison",
+    "Queen of Reason"
+   ],
+   "genre": "Femme",
+   "race": "Hyune",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Alexandria"
+   ],
+   "region": "Alexandria",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Sphene (NPC)",
+    "fandom": "Sphene Alexandros XIV"
+   },
+   "note": "Apparition cgw 7.0 (reine sans-fin de Dawntrail) ; figure centrale de la transi 7.1+. Job Fandom « Zoemancer » ignoré (pas une classe jouable)."
+  },
+  {
+   "id": "calyx",
+   "name": "Calyx",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Hyune",
+   "raceFamily": "Hyur",
+   "classes": [],
+   "groupes": [
+    "Alexandria",
+    "Preservation"
+   ],
+   "region": "Alexandria",
+   "apparition": "DT",
+   "patch": "7.2",
+   "src": {
+    "cgw": "Calyx",
+    "fandom": "Calyx"
+   },
+   "note": "Antagoniste principal de la transi (7.2). Race Hyune = Hyur de la Neuvième. Affiliation Fandom : Alexandria / Preservation / Winterers → Alexandria, Preservation."
+  },
+  {
+   "id": "shale",
+   "name": "Shale",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Eldite",
+   "raceFamily": "Élézen",
+   "classes": [],
+   "groupes": [
+    "Oblivion"
+   ],
+   "region": "Solution Nine",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Shale",
+    "fandom": "Shale"
+   },
+   "note": "Alliée majeure de la transi 7.1–7.3 ; apparition cgw 7.0. Race Eldite = Élézen de la Neuvième (clan Duskwight). Domicile Fandom : Solution Nine. Cheffe d’Oblivion."
+  },
+  {
+   "id": "guloolja",
+   "name": "Gulool Ja",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Mamool Ja",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Alexandria"
+   ],
+   "region": "Alexandria",
+   "apparition": "DT",
+   "patch": "7.0",
+   "src": {
+    "cgw": "Gulool Ja",
+    "fandom": "Gulool Ja"
+   },
+   "note": "Fils de Zoraal Ja, roi d’Alexandria dans la transi ; apparition cgw 7.0, domicile Fandom Alexandria."
+  },
+  {
+   "id": "halmarut",
+   "name": "Halmarut",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Ancien",
+   "raceFamily": null,
+   "classes": [],
+   "groupes": [
+    "Asciens",
+    "Convocation des Quatorze"
+   ],
+   "region": "Étheirys antique",
+   "apparition": "DT",
+   "patch": "7.4",
+   "src": {
+    "cgw": "Halmarut",
+    "fandom": "Halmarut"
+   },
+   "note": "Antagoniste de la transi (7.4). Ascian / Convocation ; affiliation Fandom Winterers non reprise (pas de nom FR sourcé)."
+  },
+  {
+   "id": "lumull",
+   "name": "Lumull",
+   "aliases": [],
+   "genre": "Homme",
+   "race": "Milalla",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Treno",
+   "apparition": "DT",
+   "patch": "7.4",
+   "src": {
+    "cgw": "Lumull",
+    "fandom": "Lumull"
+   },
+   "note": "Cousin de Krile, transi 7.4. Race Milalla (Lalafell de la Neuvième). Domicile Fandom : Treno. Affiliation vide → Aucun."
+  },
+  {
+   "id": "eyaney",
+   "name": "Eyaney",
+   "aliases": [],
+   "genre": "Femme",
+   "race": "Milalla",
+   "raceFamily": "Lalafell",
+   "classes": [],
+   "groupes": [
+    "Aucun"
+   ],
+   "region": "Treno",
+   "apparition": "DT",
+   "patch": "7.4",
+   "src": {
+    "cgw": "Eyaney",
+    "fandom": "Eyaney"
+   },
+   "note": "Cousine de Krile, transi 7.4. Race Milalla. Domicile Fandom : Treno. Profession « Electrope Engineer » ignorée (pas une classe jouable). Affiliation vide → Aucun."
   }
  ]
 }

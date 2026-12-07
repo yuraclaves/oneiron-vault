@@ -89,11 +89,12 @@ export function createDle({ api, toast, copy, render, getUser }) {
     const m = await api('GET', '/api/dle/meta');
     if (!m.ok) { D.loading = false; toast(m.error || 'Impossible de charger le jeu.', true); render(); return; }
     D.meta = m;
+    const known = new Set((m.characters || []).map((c) => c.id));
     const sd = read(LS_DAILY);
     D.daily.date = m.date;
-    D.daily.ids = sd && sd.date === m.date && Array.isArray(sd.ids) ? sd.ids : [];
+    D.daily.ids = sd && sd.date === m.date && Array.isArray(sd.ids) ? sd.ids.filter((id) => known.has(id)) : [];
     const sf = read(LS_FREE);
-    if (sf && sf.token) { D.free.token = sf.token; D.free.ids = Array.isArray(sf.ids) ? sf.ids : []; }
+    if (sf && sf.token) { D.free.token = sf.token; D.free.ids = Array.isArray(sf.ids) ? sf.ids.filter((id) => known.has(id)) : []; }
     await Promise.all([sync('daily'), D.free.token && D.free.ids.length ? sync('free') : null, refreshStats()]);
     D.loading = false;
     render();

@@ -79,7 +79,7 @@ function createDleApi({ accounts, store, secret, now = () => new Date(), awardDl
     const rows = [];
     for (const id of ids) {
       const g = dle.BY_ID.get(id);
-      if (!g) return res.status(400).json({ ok: false, error: 'Perso inconnu.' });
+      if (!g) continue; // perso retiré du jeu (sauvegarde d'une partie en cours)
       rows.push({ id, name: g.name, cells: dle.compare(g, target) });
       if (id === target.id) break; // rien après la bonne réponse
     }

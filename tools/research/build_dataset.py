@@ -18,7 +18,7 @@ TABLE = [
  ('thancred','Thancred',['Thancred Waters'],'Thancred Waters','La Noscea',['Scions'],'Thancred Waters','Domicile Fandom : Limsa Lominsa.'),
  ('urianger','Urianger',['Urianger Augurelt'],'Urianger Augurelt','Sharlayan',['Scions'],'Urianger Augurelt','Affiliation absente de l’infobox Fandom ; Scions d’après l’intro de l’article.'),
  ('tataru','Tataru',['Tataru Taru'],'Tataru Taru','Inconnue',['Scions'],'Tataru Taru','Domicile non renseigné.'),
- ('krile','Krile',['Krile Mayer Baldesion','Krile Baldesion'],'Krile','Inconnue',['Scions'],'Krile (consolegameswiki)','cgw indique race « Milalla » (coquille) avec clan Plainsfolk = Lalafell. Domicile non renseigné.'),
+ ('krile','Krile',['Krile Mayer Baldesion','Krile Baldesion'],'Krile','Inconnue',['Scions'],'Krile (consolegameswiki)','Race cgw : Milalla (Lalafell de la Neuvième, révélée en 7.4 ; clan Plainsfolk). Domicile non renseigné (naissance : Alexandria sur la Neuvième).'),
  ('estinien','Estinien',['Estinien Varlineau'],'Estinien Varlineau','Coerthas',['Ishgard','Scions'],'Estinien Varlineau','Domicile : Ferndale (naissance) / Ishgard.'),
  ('graha',"G'raha Tia",['Graha Tia','Exarque de Cristal','Crystal Exarch'],"G'raha Tia",'Sharlayan',['Scions','Sharlayan','Fils de Saint-Coinach'],"G'raha Tia",'Domicile : Corvos (naissance) / Sharlayan → dernier listé. « Étudiants de Baldesion » rangé sous Sharlayan.'),
  ('minfilia','Minfilia',['Minfilia Warde'],'Minfilia Warde','Inconnue',['Scions'],'Minfilia Warde','Infobox Fandom sans affiliation ; dirigeante des Scions d’après l’intro.'),
@@ -27,14 +27,11 @@ TABLE = [
  ('moenbryda','Moenbryda',['Moenbryda Wilfsunnwyn'],'Moenbryda Wilfsunnwyn','Sharlayan',['Scions'],'Moenbryda Wilfsunnwyn','Cercle du Savoir compté comme Scions.'),
  ('louisoix','Louisoix',['Louisoix Leveilleur'],'Louisoix Leveilleur','Sharlayan',['Scions'],'Louisoix Leveilleur','Cercle du Savoir (prédécesseur des Scions) compté comme Scions.'),
  ('cid','Cid',['Cid nan Garlond','Cid Garlond'],'Cid nan Garlond','Garlemald',['Ateliers Garlond'],'Cid Garlond','Domicile vide sur Fandom ; Garlemald = nation d’origine (Garlemaldais).'),
- ('jessie','Jessie',[],'Jessie','Inconnue',['Ateliers Garlond'],'Jessie (Final Fantasy XIV)',None),
  ('biggs','Biggs',['Biggs III'],'Biggs','Inconnue',['Ateliers Garlond'],'Biggs (consolegameswiki)','Ingénieur des Ateliers Garlond (cgw : profession Engineer).'),
  ('wedge','Wedge',[],'Wedge','Inconnue',['Ateliers Garlond'],'Wedge (consolegameswiki)','Ingénieur des Ateliers Garlond (cgw : profession Engineer).'),
  ('nero','Nero',['Nero tol Scaeva'],'Nero tol Scaeva','Garlemald',['Empire garlemaldais','Ateliers Garlond'],'Nero tol Scaeva','Garlemald = nation d’origine.'),
  ('gaius','Gaius',['Gaius van Baelsar'],'Gaius van Baelsar','Garlemald',['Empire garlemaldais'],'Gaius van Baelsar','Garlemald = nation d’origine.'),
  ('livia','Livia',['Livia sas Junius'],'Livia sas Junius','Garlemald',['Empire garlemaldais'],'Livia sas Junius','Garlemald = nation d’origine.'),
- ('rhitahtyn','Rhitahtyn',['Rhitahtyn sas Arvina'],'Rhitahtyn sas Arvina','Inconnue',['Empire garlemaldais'],'Rhitahtyn sas Arvina',None),
- ('regula','Regula',['Regula van Hydrus'],'Regula van Hydrus','Garlemald',['Empire garlemaldais'],'Regula van Hydrus',None),
  ('varis','Varis',['Varis zos Galvus'],'Varis zos Galvus','Garlemald',['Empire garlemaldais'],'Varis zos Galvus',None),
  ('zenos','Zenos',['Zenos yae Galvus'],'Zenos yae Galvus','Garlemald',['Empire garlemaldais','Télophoroï'],'Zenos yae Galvus',None),
  ('asahi','Asahi',['Asahi sas Brutus'],'Asahi sas Brutus','Doma',['Empire garlemaldais'],'Asahi sas Brutus','Domicile vide sur Fandom ; Doma d’après l’article (Doman, frère adoptif de Yotsuyu).'),
@@ -42,7 +39,6 @@ TABLE = [
  ('fordola','Fordola',['Fordola rem Lupis'],'Fordola rem Lupis','Gyr Abania',['Empire garlemaldais','Ala Mhigo'],'Fordola rem Lupis',None),
  ('emetselch','Emet-Selch',['Solus','Hadès','Hades'],'Emet-Selch','Étheirys antique',['Asciens','Convocation des Quatorze','Empire garlemaldais'],'Emet-Selch','Patch cgw 5.0 (il apparaît déjà sous les traits de Solus en 4.5).'),
  ('lahabrea','Lahabrea',[],'Lahabrea','Étheirys antique',['Asciens','Convocation des Quatorze'],'Lahabrea',None),
- ('igeyorhm','Igeyorhm',[],'Igeyorhm','Étheirys antique',['Asciens'],'Igeyorhm','Région : Ancienne (race), domicile non renseigné.'),
  ('elidibus','Elidibus',[],'Elidibus','Étheirys antique',['Asciens','Convocation des Quatorze'],'Elidibus (Final Fantasy XIV)',None),
  ('fandaniel','Fandaniel',[],'Fandaniel','Étheirys antique',['Asciens','Télophoroï'],'Fandaniel',None),
  ('hythlodaeus','Hythlodaeus',[],'Hythlodaeus','Étheirys antique',['Aucun'],'Hythlodaeus','Domicile : Amaurot.'),
@@ -61,11 +57,8 @@ TABLE = [
  ('edmont','Edmont',['Edmont de Fortemps'],'Edmont de Fortemps','Coerthas',['Ishgard'],'Edmont de Fortemps',None),
  ('artoirel','Artoirel',['Artoirel de Fortemps'],'Artoirel de Fortemps','Coerthas',['Ishgard'],'Artoirel de Fortemps',None),
  ('emmanellain','Emmanellain',['Emmanellain de Fortemps'],'Emmanellain de Fortemps','Coerthas',['Ishgard'],'Emmanellain de Fortemps',None),
- ('honoroit','Honoroit',[],'Honoroit','Coerthas',['Ishgard'],'Honoroit',None),
  ('ysayle','Ysayle',['Ysayle Dangoulain','Iceheart','Cœur-de-glace'],'Ysayle Dangoulain','Dravania',['Hérétiques'],'Ysayle Dangoulain',None),
  ('thordan','Thordan VII',['Thordan'],'Thordan VII','Coerthas',['Ishgard'],'Thordan VII','Domicile vide ; archevêque d’Ishgard (affiliation Ishgard).'),
- ('zephirin','Zéphirin',['Zephirin','Zephirin de Valhourdin'],'Zephirin','Coerthas',['Ishgard'],'Zephirin de Valhourdin',None),
- ('charibert','Charibert',['Charibert de Leusignac'],'Charibert','Coerthas',['Ishgard'],'Charibert','Domicile vide ; membre de la Garde céleste d’Ishgard.'),
  ('lucia','Lucia',['Lucia goe Junius','Lucia de Junius'],'Lucia goe Junius','Coerthas',['Ishgard','Empire garlemaldais'],'Lucia goe Junius','Domicile : Garlemald (avant) / Ishgard. Empire = ancienne affiliation.'),
  ('ilberd','Ilberd',['Ilberd Feare'],'Ilberd Feare','Gyr Abania',['Ala Mhigo'],'Ilberd Feare',None),
  ('hien','Hien',['Hien Rijin'],'Hien Rijin','Doma',['Doma'],'Hien Rijin',None),
@@ -74,7 +67,6 @@ TABLE = [
  ('sadu','Sadu',['Sadu Dotharl'],'Sadu Dotharl',"Steppe d'Azim",["Steppe d'Azim"],'Sadu Dotharl',None),
  ('magnai','Magnai',['Magnai Oronir'],'Magnai Oronir',"Steppe d'Azim",["Steppe d'Azim"],'Magnai Oronir',None),
  ('cirina','Cirina',['Cirina Mol'],'Cirina Mol',"Steppe d'Azim",["Steppe d'Azim"],'Cirina Mol',None),
- ('mnaago',"M'naago",['Mnaago'],"M'naago",'Gyr Abania',['Ala Mhigo'],"M'naago",None),
  ('ryne','Ryne',['Ryne Waters'],'Ryne','Premier Monde',['Scions','Eulmore'],'Ryne Waters','Eulmore = ancienne affiliation (armée d’Eulmore).'),
  ('gaia','Gaïa',['Gaia'],'Gaia','Premier Monde',['Aucun'],'Gaia (Final Fantasy XIV)','Domicile : Eulmore (pas d’affiliation).'),
  ('ardbert','Ardbert',['Ardbert Hylfyst'],'Ardbert','Premier Monde',['Guerriers des Ténèbres'],'Ardbert Hylfyst','Genre vide sur cgw ; Homme selon Fandom.'),
@@ -83,7 +75,6 @@ TABLE = [
  ('chainuzz','Chai-Nuzz',['Chai Nuzz'],'Chai-Nuzz','Premier Monde',['Eulmore'],'Chai-Nuzz','Affiliation vide ; domicile Eulmore.'),
  ('ranjit',"Ran'jit",['Ranjit'],"Ran'jit",'Premier Monde',['Eulmore'],"Ran'jit",'Affiliation vide ; domicile Eulmore.'),
  ('runar','Runar',[],'Runar','Premier Monde',['Bénis de la Nuit'],'Runar',None),
- ('lamitt','Lamitt',[],'Lamitt','Premier Monde',['Guerriers des Ténèbres'],'Lamitt',None),
  ('seto','Seto',[],'Seto','Premier Monde',['Aucun'],'Seto (Final Fantasy XIV)','Genre vide sur cgw ; Homme selon Fandom. Domicile Wolekdorf (Il Mheg).'),
  ('fourchenault','Fourchenault',['Fourchenault Leveilleur'],'Fourchenault Leveilleur','Sharlayan',['Sharlayan'],'Fourchenault Leveilleur',None),
  ('ameliance','Ameliance',['Ameliance Leveilleur'],'Ameliance Leveilleur','Sharlayan',['Sharlayan'],'Ameliance Leveilleur',None),
@@ -101,26 +92,30 @@ TABLE = [
  ('nashu','Nashu',['Nashu Mhakaracca'],'Nashu Mhakaracca','Inconnue',['Aucun'],'Nashu Mhakaracca',None),
  ('rowena','Rowena',[],'Rowena','Inconnue',['Guildes & commerces'],'Rowena',None),
  ('momodi','Momodi',['Momodi Modi'],'Momodi Modi','Thanalan',['Guildes & commerces'],'Momodi Modi','Domicile vide ; tient la Guilde des aventuriers à Ul’dah (Les Sables Mouvants).'),
- ('rammbroes','Rammbroes',[],'Rammbroes','Inconnue',['Scions','Fils de Saint-Coinach'],'Rammbroes',None),
  ('hraesvelgr','Hraesvelgr',[],'Hraesvelgr','Dravania',['Dragons'],'Hraesvelgr','Domicile : Brumes de Churning (Dravania).'),
  ('nidhogg','Nidhogg',[],'Nidhogg','Dravania',['Dragons'],'Nidhogg (Final Fantasy XIV)',None),
  ('midgardsormr','Midgardsormr',[],'Midgardsormr','Inconnue',['Dragons'],'Midgardsormr (Final Fantasy XIV)','Domicile : l’Étoile des dragons (hors Étheirys) → Inconnue.'),
- ('sidurgu','Sidurgu',['Sidurgu Orl'],'Sidurgu Orl','Inconnue',['Aucun'],'Sidurgu Orl',None),
- ('rielle','Rielle',[],'Rielle','Coerthas',['Aucun'],'Rielle',None),
- ('arenvald','Arenvald',['Arenvald Lentinus'],'Arenvald Lentinus','Inconnue',['Scions'],'Arenvald Lentinus',None),
  ('valens','Valens',['Valens van Varro'],'Valens van Varro','Garlemald',['Empire garlemaldais'],'Valens van Varro',None),
  ('jullus','Jullus',['Jullus pyr Norbanus'],'Jullus pyr Norbanus','Garlemald',['Empire garlemaldais'],'Jullus pyr Norbanus',None),
+ ('sphene','Sphene',['Sphene Alexandros XIV','Reine de la Raison','Queen of Reason'],'Sphene (NPC)','Alexandria',['Alexandria'],'Sphene Alexandros XIV','Apparition cgw 7.0 (reine sans-fin de Dawntrail) ; figure centrale de la transi 7.1+. Job Fandom « Zoemancer » ignoré (pas une classe jouable).'),
+ ('calyx','Calyx',[],'Calyx','Alexandria',['Alexandria','Preservation'],'Calyx','Antagoniste principal de la transi (7.2). Race Hyune = Hyur de la Neuvième. Affiliation Fandom : Alexandria / Preservation / Winterers → Alexandria, Preservation.'),
+ ('shale','Shale',[],'Shale','Solution Nine',['Oblivion'],'Shale','Alliée majeure de la transi 7.1–7.3 ; apparition cgw 7.0. Race Eldite = Élézen de la Neuvième (clan Duskwight). Domicile Fandom : Solution Nine. Cheffe d’Oblivion.'),
+ ('guloolja','Gulool Ja',[],'Gulool Ja','Alexandria',['Alexandria'],'Gulool Ja','Fils de Zoraal Ja, roi d’Alexandria dans la transi ; apparition cgw 7.0, domicile Fandom Alexandria.'),
+ ('halmarut','Halmarut',[],'Halmarut','Étheirys antique',['Asciens','Convocation des Quatorze'],'Halmarut','Antagoniste de la transi (7.4). Ascian / Convocation ; affiliation Fandom Winterers non reprise (pas de nom FR sourcé).'),
+ ('lumull','Lumull',[],'Lumull','Treno',['Aucun'],'Lumull','Cousin de Krile, transi 7.4. Race Milalla (Lalafell de la Neuvième). Domicile Fandom : Treno. Affiliation vide → Aucun.'),
+ ('eyaney','Eyaney',[],'Eyaney','Treno',['Aucun'],'Eyaney','Cousine de Krile, transi 7.4. Race Milalla. Domicile Fandom : Treno. Profession « Electrope Engineer » ignorée (pas une classe jouable). Affiliation vide → Aucun.'),
 ]
 # Correctifs explicites quand cgw est vide/contredit Fandom (documentés dans les notes)
 GENDER_FIX = {'ardbert': 'Homme', 'seto': 'Homme'}
-RACE_FIX = {'krile': ('Lalafell', 'Plainsfolk')}
+RACE_FIX = {}
 
 RACE = {'hyur':'Hyur','elezen':'Élézen','lalafell':'Lalafell',"miqo'te":"Miqo'te",'roegadyn':'Roegadyn','au ra':'Au Ra',
  'garlean':'Garlemaldais','ascian':'Ancien','amaurotine':'Ancien','hume':'Hume','mystel':'Mystel','viis':'Viis','ronso':'Ronso',
  'dwarf':'Nain','dragon':'Dragon','entelechy':'Entéléchie','amaro':'Amaro',"xbr'aal":"Xbr'aal",'hhetsarro':'Hhetsarro',
- 'mamool ja':'Mamool Ja','shetona':'Shetona','voidsent':'Démon du Néant'}
+ 'mamool ja':'Mamool Ja','shetona':'Shetona','voidsent':'Démon du Néant',
+ 'hyune':'Hyune','eldite':'Eldite','milalla':'Milalla'}
 # famille jouable (pour le « partiel » orange) : race → famille, puis clan → famille
-RACE_FAMILY = {'Hyur':'Hyur','Hume':'Hyur','Élézen':'Élézen','Lalafell':'Lalafell',"Miqo'te":"Miqo'te",'Mystel':"Miqo'te",
+RACE_FAMILY = {'Hyur':'Hyur','Hume':'Hyur','Hyune':'Hyur','Élézen':'Élézen','Eldite':'Élézen','Lalafell':'Lalafell','Milalla':'Lalafell',"Miqo'te":"Miqo'te",'Mystel':"Miqo'te",
  'Roegadyn':'Roegadyn','Au Ra':'Au Ra','Viis':'Viéra','Ronso':'Hrothgar'}
 CLAN_FAMILY = {'rava':'Viéra','veena':'Viéra','seeker of the sun':"Miqo'te",'seekers of the sun':"Miqo'te",'keepers of the moon':"Miqo'te",
  'helion':'Hrothgar','the lost':'Hrothgar','midlander':'Hyur','highlander':'Hyur','sea wolves':'Roegadyn','sea wolf':'Roegadyn','hellsguard':'Roegadyn',
@@ -130,13 +125,14 @@ JOB = {'arcanist':'Arcaniste','scholar':'Érudit','sage':'Sage','red mage':'Mage
  'archer':'Archer','paladin':'Paladin','white mage':'Mage blanc','pictomancer':'Pictomancien','pugilist':'Pugiliste','marauder':'Maraudeur','miner':'Mineur',
  'weaver':'Couturier','goldsmith':'Orfèvre','samurai':'Samouraï','reaper':'Faucheur','ninja':'Ninja','dark knight':'Chevalier noir','bard':'Barde',
  'dancer':'Danseur','warrior':'Guerrier','viper':'Rôdeur vipère','machinist':'Machiniste'}
-IGNORED_JOBS = {'bastion'}  # titre propre à Rhitahtyn, pas une classe jouable
+IGNORED_JOBS = {'bastion', 'zoemancer'}  # titres hors classes jouables (Bastion, Zoemancer)
 REGIONS = {'La Noscea':'Eorzéa','Thanalan':'Eorzéa','Sombrelinceul':'Eorzéa','Coerthas':'Eorzéa','Dravania':'Eorzéa','Gyr Abania':'Eorzéa',
  'Doma':'Othard',"Steppe d'Azim":'Othard','Sharlayan':'Nord','Garlemald':'Ilsabard','Tural':'Tural','Premier Monde':'Premier Monde',
- 'Treizième':'Treizième','Étheirys antique':'Étheirys antique','Inconnue':None}
+ 'Treizième':'Treizième','Étheirys antique':'Étheirys antique',
+ 'Alexandria':'Neuvième','Solution Nine':'Neuvième','Treno':'Neuvième','Inconnue':None}
 GROUPS = ['Scions','Empire garlemaldais','Asciens','Convocation des Quatorze','Télophoroï','Ishgard',"Ul'dah",'Limsa Lominsa','Gridania','Ala Mhigo',
  'Doma',"Steppe d'Azim",'Sharlayan','Fils de Saint-Coinach','Ateliers Garlond','Hérétiques','Cristarium','Eulmore','Guerriers des Ténèbres',
- 'Bénis de la Nuit','Tuliyollal','Alexandria','Dragons','Guildes & commerces','Aucun']
+ 'Bénis de la Nuit','Tuliyollal','Alexandria','Oblivion','Preservation','Dragons','Guildes & commerces','Aucun']
 EXPANSIONS = ['ARR','HW','SB','ShB','EW','DT']
 
 def expansion(patch):

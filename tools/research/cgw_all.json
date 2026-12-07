@@ -1273,5 +1273,82 @@
   "location": "",
   "title": "The Just, Very Reverened Archimandrite",
   "_page": "Ser Zephirin"
+ },
+ "Sphene (NPC)": {
+  "gender": "female",
+  "race": "Hyune",
+  "clan": "Midlander",
+  "class": "",
+  "job": "",
+  "patch": "7.0",
+  "location": "",
+  "title": "Queen of Reason",
+  "_page": "Sphene (NPC)"
+ },
+ "Gulool Ja": {
+  "gender": "male",
+  "race": "Mamool Ja",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "7.0",
+  "location": "",
+  "title": "",
+  "_page": "Gulool Ja"
+ },
+ "Shale": {
+  "gender": "female",
+  "race": "Eldite",
+  "clan": "Duskwight",
+  "class": "",
+  "job": "",
+  "patch": "7.0",
+  "location": "The Backroom",
+  "title": "",
+  "_page": "Shale"
+ },
+ "Calyx": {
+  "gender": "male",
+  "race": "Hyune",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "7.2",
+  "location": "",
+  "title": "",
+  "_page": "Calyx"
+ },
+ "Eyaney": {
+  "gender": "Female",
+  "race": "Milalla",
+  "clan": "Plainsfolk",
+  "class": "",
+  "job": "",
+  "patch": "7.4",
+  "location": "Treno",
+  "title": "",
+  "_page": "Eyaney"
+ },
+ "Halmarut": {
+  "gender": "Female",
+  "race": "Ascian",
+  "clan": "",
+  "class": "",
+  "job": "",
+  "patch": "7.4",
+  "location": "",
+  "title": "",
+  "_page": "Halmarut"
+ },
+ "Lumull": {
+  "gender": "Male",
+  "race": "Milalla",
+  "clan": "Plainsfolk",
+  "class": "",
+  "job": "",
+  "patch": "7.4",
+  "location": "Treno",
+  "title": "",
+  "_page": "Lumull"
  }
 }

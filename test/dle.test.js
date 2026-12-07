@@ -95,7 +95,7 @@ test('autocomplétion (client) : accents, alias, exclusion des essais', async ()
   const { suggest, norm } = await import('../public/js/dle.js');
   const list = dle.CHARACTERS.map((c) => ({ id: c.id, name: c.name, aliases: c.aliases }));
   assert.strictEqual(norm("Y'shtola"), 'y shtola');
-  assert.strictEqual(suggest(list, 'zeph')[0].id, 'zephirin');
+  assert.strictEqual(suggest(list, 'hildib')[0].id, 'hildibrand');
   assert.strictEqual(suggest(list, 'Hermes')[0].id, 'hermes');
   assert.ok(suggest(list, 'leveilleur').some((c) => c.id === 'alisaie'));
   assert.ok(!suggest(list, 'al', ['alphinaud']).some((c) => c.id === 'alphinaud'));
@@ -145,8 +145,9 @@ test('API : partie du jour complète, indice après 5 essais, stats du compte', 
 
     const dup = await call('POST', '/api/dle/guess', { mode: 'daily', date: meta.date, ids: [wrong[0], wrong[0]] });
     assert.strictEqual(dup.status, 400);
-    const bad = await call('POST', '/api/dle/guess', { mode: 'daily', date: meta.date, ids: ['nimporte'] });
-    assert.strictEqual(bad.status, 400);
+    const stale = await call('POST', '/api/dle/guess', { mode: 'daily', date: meta.date, ids: ['nimporte', wrong[0], 'jessie'] });
+    assert.strictEqual(stale.status, 200);
+    assert.deepStrictEqual(stale.rows.map((x) => x.id), [wrong[0]], 'les ids inconnus (perso retiré) sont ignorés');
 
     r = await call('POST', '/api/dle/guess', { mode: 'daily', date: meta.date, ids: [...wrong, target.id] });
     assert.strictEqual(r.won, true);
