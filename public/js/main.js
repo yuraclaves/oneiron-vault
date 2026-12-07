@@ -332,7 +332,7 @@ function homeView() {
         <li>
           <button class="game-card game-blindtest" data-act="create-game" data-game="blindtest">
             <span class="game-emblem" aria-hidden="true"></span>
-            <span class="game-body"><b>Blind test</b><small>Reconnais les OST de FFXIV, façon AMQ</small></span>
+            <span class="game-body"><b>Blind test</b><small>Reconnais les OST de FFXIV</small></span>
           </button>
         </li>
         <li>

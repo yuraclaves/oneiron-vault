@@ -474,7 +474,7 @@ function publicTracks() {
 module.exports = {
   id: 'blindtest',
   name: 'Blind test',
-  description: 'Les OST de FFXIV façon AMQ : écoute l\'extrait, trouve le titre, découvre la vidéo.',
+  description: 'Les OST de FFXIV : écoute l\'extrait, trouve le titre, découvre la vidéo.',
   minPlayers: 1,
   createState,
   applyRoomOptions,

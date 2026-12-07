@@ -34,7 +34,7 @@ npm start          # http://localhost:3000
 
 Détails utiles : un jeton est gardé dans le navigateur, donc un rafraîchissement ou une coupure ramène au même joueur ; si l'hôte part, un autre joueur devient hôte ; un joueur qui arrive en pleine partie regarde et joue la suivante.
 
-## Blind test (OST, façon AMQ)
+## Blind test (OST)
 
 Carte « Blind test » de l'accueil, ou choix du jeu à la création de la room. À la création (et dans le salon), l'hôte choisit les **extensions** en cliquant sur leurs logos (en couleur = activée, grisé = désactivée).
 1. **Écoute** : un extrait d'OST se lance, la vidéo est cachée. Tout le monde répond en même temps pendant le temps imparti : on tape, la liste propose les musiques (titre officiel + lieu/boss en français) et on en choisit une. On peut changer d'avis jusqu'à la fin.
