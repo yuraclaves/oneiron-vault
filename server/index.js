@@ -45,7 +45,15 @@ function createApp(opts = {}) {
     res.set('Cache-Control', 'no-store');
     res.json(manager.publicInfo(req.params.code));
   });
-  app.use(express.static(PUBLIC_DIR, { maxAge: '1h', index: false }));
+  app.use(express.static(PUBLIC_DIR, {
+    index: false,
+    // JS/CSS/HTML revalidés à chaque chargement (ETag) pour que les mises à jour s'affichent tout de suite ;
+    // polices et images gardent un cache long.
+    setHeaders(res, filePath) {
+      if (/\.(woff2?|ttf|otf|png|jpe?g|webp|svg|ico)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=604800');
+      else res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
   const page = (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   app.get('/', page);
   app.get('/room/:code', page);
